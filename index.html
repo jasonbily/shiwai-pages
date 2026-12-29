@@ -12,7 +12,7 @@
   <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
   <link rel="preload" href="assets/art/jiangxue.webp" as="image" type="image/webp" fetchpriority="high">
   <style>
-@font-face{font-family:ShiwaiSong;src:url("assets/fonts/serif.woff?v=3170f15af1ee") format("woff");font-weight:200 900;font-display:swap}
+@font-face{font-family:ShiwaiSong;src:url("assets/fonts/serif.woff?v=dacfd15c94f5") format("woff");font-weight:200 900;font-display:swap}
 @font-face{font-family:ShiwaiKai;src:url("assets/fonts/ma.woff?v=62eb5e70515a") format("woff");font-display:swap}
 @font-face{font-family:ShiwaiBrush;src:url("assets/fonts/zhi.woff?v=63c6753d0b6d") format("woff");font-display:swap}
 :root {
@@ -377,7 +377,7 @@ details[open]>summary>.icon:last-child{transform:rotate(180deg)}
 .roles{margin-top:9px;font:520 15px/1.7 var(--song);letter-spacing:.15em;color:var(--red)}
 .quotation{margin-top:19px;padding:12px 16px;border-left:2px solid #bd7b60;background:var(--tint);font:530 18px/1.85 var(--song);color:#39372f}
 .quotation cite{display:block;margin-top:5px;font:13px/1.6 var(--sans);color:var(--ash)}
-.essay-head{padding-bottom:23px;border-bottom:1px solid var(--thread);margin-bottom:23px}
+.essay-head{padding-bottom:18px}
 .essay .eyeline,.page-heading .eyeline{font-size:13px;gap:11px}
 .essay .hair,.page-heading .hair{width:25px}
 .essay h2{font-size:clamp(26px,2.1vw,34px);letter-spacing:.028em;line-height:1.52;margin:14px 0 16px;font-weight:680;line-break:strict;text-wrap:balance}
@@ -776,7 +776,7 @@ dialog::backdrop{background:#28272065;backdrop-filter:blur(3.5px)}
   .base-source{margin-top:10px;font-size:12px}
   .essay{padding-top:29px}
   .essay h2{font-size:24px;margin:10px 0 14px}
-  .essay-head{margin-bottom:17px;padding-bottom:17px}
+  .essay-head{padding-bottom:14px}
   .meta{font-size:13px;gap:0 9px}
   .prose{letter-spacing:.01em;line-height:1.99}
   .prose p+p{margin-top:1.05em}
@@ -862,6 +862,9 @@ dialog::backdrop{background:#28272065;backdrop-filter:blur(3.5px)}
 .book-step h3 a:after{content:"";position:absolute;inset:0}
 .book-step:hover h3{color:var(--red)}
 .book-step .bound-ref sup button{position:relative;z-index:1}
+.book-step .book-passage{display:inline-flex;gap:6px;position:relative;padding:7px 0 3px;margin-top:3px;min-height:37px;font-size:14px;color:var(--red)}
+.book-passage small{color:var(--ash);font-size:12px;border-left:1px solid #d2c8b9;line-height:1.15;padding-left:9px;margin-left:3px}
+.book-step .book-passage:hover{color:var(--deep);text-decoration:underline;text-underline-offset:4px}
 .book-list-head h2:focus{outline:none}
 .book-step p{line-height:1.8}
 @media(max-width:1010px){
@@ -908,11 +911,71 @@ dialog::backdrop{background:#28272065;backdrop-filter:blur(3.5px)}
   .book-notes>.book-actions .primary{padding:0 12px}
   .book-notes>.book-actions{gap:8px}
 }
+/* The reader's tools stay beside the essay only, never above the following recommendations. */
+.reading-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:4px;background:var(--paper);border-block:1px solid var(--thread);margin-bottom:1.1em}
+.reading-bar button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:45px;font-size:14px;color:#524d44;scroll-margin-top:-28px}
+.reading-bar button:hover,.chapters button:hover,.trace-book:hover,.trace-text:hover,.source-trace a,.trace-ref:hover{color:var(--red)}
+.reading-bar small{font:16px/1 Georgia,serif;color:var(--red)}
+.essay-body .prose h3{display:flex;align-items:baseline;gap:.6em;font-size:1.18em;line-height:1.6;letter-spacing:.018em;margin:1.6em 0 .65em;text-align:left;color:var(--ink);break-after:avoid}
+.essay-body h3 span,.chapters span{flex:none;color:var(--red);font:italic 1em/1.2 Georgia,serif;letter-spacing:.02em}
+.essay-body .prose :is(h3,p,sup button){scroll-margin-top:40px}
+.essay-body .prose{text-align:start}
+.verse-link{text-decoration:underline dotted #a5523e;text-underline-offset:.22em;text-decoration-thickness:1px;scroll-margin-top:42px;color:#843322}
+.verse-link:hover{text-decoration-style:solid;color:var(--red)}
+.essay-body .prose p{transition:background .55s ease,box-shadow .55s ease;border-radius:3px}
+.essay-body .prose .located{background:#f4e9d7;box-shadow:0 0 0 6px #f4e9d7}
+.essay-body .prose [tabindex]:focus{outline:none}
+.essay-body .prose [tabindex]:focus-visible{box-shadow:-3px 0 var(--red);border-radius:0}
+.reader-panel{padding:32px}
+.reader-panel h2,.peek-poem h2{font-size:23px;letter-spacing:.02em;line-break:strict;text-wrap:balance}
+.reader-panel h2{margin-right:24px}
+.chapters{margin:19px 0 14px;border-bottom:1px solid var(--thread)}
+.chapters button{display:flex;align-items:center;width:100%;border-top:1px solid var(--thread);padding:15px 0;gap:12px;text-align:left;font:560 17px/1.68 var(--song);line-break:strict}
+.chapters button>:first-child{color:var(--red);width:23px;white-space:nowrap}
+.chapters button{text-wrap:pretty}
+.chapters button>:last-child{margin-left:auto;color:var(--dust)}
+.reader-panel>.text-link{min-height:38px}
+.trace-hint{margin:10px 0 18px;color:var(--ash);font-size:14px;line-height:1.8}
+.trace-list li{padding:18px 0 13px;border-top:1px solid var(--thread)}
+.trace-list li:last-child{padding-bottom:0}
+.trace-book{display:flex;justify-content:space-between;align-items:center;gap:8px;font:650 19px/1.6 var(--song);margin-left:-.47em}
+.trace-meta{display:flex;align-items:baseline;gap:9px;font-size:13px;color:var(--ash);margin:6px 0 9px}
+.trace-meta span{flex:none;color:var(--red)}
+.trace-text,.trace-ref{display:block;text-align:left;line-break:strict;width:100%}
+.trace-text{padding:10px 13px;border-radius:6px;background:var(--tint);font:480 16px/1.8 var(--song);color:#3f403b}
+.trace-text svg{color:var(--red)}
+.trace-ref{display:flex;align-items:baseline;gap:5px;font-size:13px;min-height:36px;color:var(--ash);padding-top:9px}
+.trace-ref svg{align-self:flex-start;margin-top:3px}
+.source-trace{font-size:14px;color:var(--ash);margin-top:15px}
+.source-card .trace-back{margin:12px 0 0 15px;min-height:40px}
+.peek-dialog{width:min(94%,520px);background:#fbf7ef}
+.peek-poem{padding:45px 19px 17px;text-align:center}
+.peek-meta{margin:10px 0 20px;font-size:14px;color:var(--ash)}
+.peek-poem p{margin:0 auto 20px;max-width:24em;color:var(--ash);font:500 15px/1.8 var(--song);text-align:justify}
+.peek-stanzas{font:550 min(calc(var(--body-size) + 2px),5.15vw)/2.05 var(--song);letter-spacing:.02em;line-break:strict;text-wrap:balance}
+.peek-actions{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:18px}
+.peek-poem .text-link{color:var(--red);min-height:42px}
+.peek-dialog,.traces-dialog{overflow:hidden}
+.peek-dialog .peek-poem,.traces-dialog .reader-panel{max-height:calc(84dvh - 2px);overflow:auto;overscroll-behavior:contain}
+.peek-dialog .dialog-x,.traces-dialog .dialog-x{box-shadow:0 0 0 1px #87795614}
+@media(max-width:680px){
+  .reading-bar{margin-bottom:.9em}
+  .reading-bar button{font-size:13.5px;gap:5px}
+  .reader-panel{padding:26px 21px 19px}
+  .reader-panel h2,.peek-poem h2{font-size:21px}
+  .trace-book{font-size:18px}
+  .essay-body .prose h3{font-size:1.13em;margin-top:1.5em;gap:.48em}
+}
+@media(max-width:359px){
+  .reading-bar button{gap:3px;font-size:13px}
+  .reading-bar button:nth-child(2) svg{display:none}
+  .peek-poem{padding-inline:12px}
+}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 @media print{
-  #header,#footer,.subnav,.toast,.hint,.variants,.path-ribbon,.jump-essay.text-link,.continue,.poem-books,.meet,.skip,dialog{display:none!important}
+  #header,#footer,.subnav,.toast,.hint,.variants,.path-ribbon,.jump-essay.text-link,.continue,.poem-books,.meet,.skip,dialog,.reading-bar,.book-passage{display:none!important}
   .reading-layout{display:block}
   .wrap{width:100%}
   .original{background:none;border:none;box-shadow:none}
@@ -1319,6 +1382,36 @@ dialog::backdrop{background:#28272065;backdrop-filter:blur(3.5px)}
   .j-row,.j-story-inner,.j-piece,.j-body{break-inside:avoid}
 }
 
+.lotus-invite{display:inline-flex;align-items:center;gap:6px;margin:4px auto 1px;padding:5px 16px;min-height:38px;border:1px solid #7277565c;border-radius:30px;color:#505e3e;font-size:14px;background:#fff9e794}
+.lotus-invite:hover{color:var(--deep);background:#fffcf6}
+.lotus{margin:1.3em auto .5em;max-width:490px;scroll-margin-top:45px;overflow:hidden;border-radius:10px;box-shadow:0 0 0 1px #7a78602d;background:#f8f5ec;break-inside:avoid;line-height:1.5;color:#314839}
+.lotus .pond{display:block;width:100%;height:auto;overflow:hidden}
+.lotus figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 10px;margin:15px 6% 10px}
+.lotus figcaption>span:last-child{color:#556455;font:400 14px/1.6 var(--sans);letter-spacing:.01em}
+.lotus .lotus-verse{font:600 24px/1.6 var(--song);letter-spacing:.08em;white-space:nowrap}
+.lotus-verse b{font-weight:inherit;color:var(--red);border-bottom:1px solid #b4654b}
+.lotus-choices{display:flex;align-items:center;justify-content:space-between;gap:3px;max-width:380px;margin:12px auto 18px;padding:0 6%}
+.lotus-choices button{display:grid;place-items:center;flex-shrink:0;width:46px;height:46px;box-sizing:border-box;line-height:1;background:#fffef9;border:1px solid #c9cbb6;color:#355844;cursor:pointer;border-radius:50%;font:600 21px/1 var(--song);touch-action:manipulation;transition:color .2s,background .2s,border-color .2s}
+.lotus-choices button:hover{border-color:#8a593b;color:var(--red)}
+.lotus-choices button[aria-pressed=true]{background:#a33a28;color:#fffdf3;border-color:#903321;box-shadow:inset 0 0 0 3px #a33a28,inset 0 0 0 4px #f8eec090}
+.pond-ring{opacity:0}
+.pond-ring.rippling ellipse{transform-box:fill-box;transform-origin:center;animation:little-wave .85s ease-out}
+.pond-ring.rippling{opacity:1}
+@keyframes little-wave{from{transform:scale(.45);opacity:.96}to{transform:scale(1.62);opacity:0}}
+.pond-ring ellipse{opacity:0}
+@media(max-width:510px){
+  .lotus figcaption{flex-direction:column;justify-content:center;gap:3px}
+  .lotus .lotus-verse{font-size:22px}
+  .lotus figcaption>span:last-child{font-size:13px}
+  .lotus-choices{padding:0 5%;margin:12px auto 17px}
+  .lotus-choices button{width:44px;height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pond-ring.rippling ellipse{animation:none}
+  .lotus-choices button{transition:none}
+}
+@media print{.lotus,.lotus-invite{display:none}}
+
 </style>
 </head>
 <body>
@@ -1413,9 +1506,9 @@ const SOURCES = {
   },
   "yu": {
     "type": "赏析",
-    "title": "《彩图唐诗三百首》与《中国文学古典精华》",
-    "origin": "商务印书馆（香港） · 中国古诗文精读",
-    "where": "诗文与“欸乃”两解见注释。“导赏”将这首诗与《江雪》并读，区分独钓与放舟。",
+    "title": "柳宗元《渔翁》",
+    "origin": "中国古诗文精读 · 文字导赏据《彩图唐诗三百首》（商务印书馆〔香港〕）",
+    "where": "注释和创作背景另据《中国文学古典精华》。诗文与“欸乃”两解见注释。“导赏”将这首诗与《江雪》并读，区分独钓与放舟。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=漁翁&class=0&lang=cs&p=0"
   },
   "mo": {
@@ -1460,8 +1553,8 @@ const SOURCES = {
   "blue": {
     "type": "赏析",
     "title": "邱镇京、邱宜文《古典诗词鉴赏》",
-    "origin": "文津出版社 · 中国古诗文精读 · 左迁至蓝关示侄孙湘",
-    "where": "原诗采用所录“潮阳”“圣朝”本。“注释”载“潮州”异文。“导赏”分析朝夕对举和横、拥二字。",
+    "origin": "中国古诗文精读 · 文字导赏据邱镇京、邱宜文《古典诗词鉴赏》（文津出版社）",
+    "where": "注释和创作背景另据《中国文学古典精华》。原诗采用所录“潮阳”“圣朝”本。“注释”载“潮州”异文。“导赏”分析朝夕对举和横、拥二字。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=左遷至藍關示姪孫湘&class=0&lang=cs&p=0"
   },
   "dao": {
@@ -1551,8 +1644,8 @@ const SOURCES = {
   "victory": {
     "type": "赏析",
     "title": "邱镇京、邱宜文《古典诗词鉴赏》",
-    "origin": "文津出版社 · 中国古诗文精读 · 闻官军收河南河北",
-    "where": "“导赏”讲一联中的动作与归途想象。“创作背景”记梓州闻捷。",
+    "origin": "中国古诗文精读 · 文字导赏据邱镇京、邱宜文《古典诗词鉴赏》（文津出版社）",
+    "where": "注释和创作背景另据《中国文学古典精华》。“导赏”讲一联中的动作与归途想象。“创作背景”记梓州闻捷。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=聞官軍收河南河北&class=0&lang=cs&p=0"
   },
   "zi": {
@@ -1604,8 +1697,8 @@ const SOURCES = {
   "lu": {
     "type": "赏析",
     "title": "邱镇京、邱宜文《古典诗词鉴赏》",
-    "origin": "文津出版社 · 中国古诗文精读 · 题西林壁",
-    "where": "作者赴汝州途中游庐山的背景，以及由观山位置引申出的认识局限。",
+    "origin": "中国古诗文精读 · 文字导赏据邱镇京、邱宜文《古典诗词鉴赏》（文津出版社）",
+    "where": "注释和创作背景另据《中国文学古典精华》。作者赴汝州途中游庐山的背景，以及由观山位置引申出的认识局限。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=題西林壁&class=0&lang=cs&p=0"
   },
   "suYou": {
@@ -1648,14 +1741,14 @@ const SOURCES = {
   "xinPoem": {
     "type": "赏析",
     "title": "邱镇京、邱宜文《古典诗词鉴赏》",
-    "origin": "文津出版社 · 中国古诗文精读 · 破阵子",
-    "where": "注释收“八百里”“五十弦”“的卢”等典故，另见有关陈亮与恢复之志的说明。",
+    "origin": "中国古诗文精读 · 文字导赏据邱镇京、邱宜文《古典诗词鉴赏》（文津出版社）",
+    "where": "注释和创作背景另据《中国文学古典精华》。注释收“八百里”“五十弦”“的卢”等典故，另见有关陈亮与恢复之志的说明。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=破陣子（醉裏挑燈看劍）&class=0&lang=cs&p=0"
   },
   "autumn": {
     "type": "赏析",
     "title": "邱镇京、邱宜文《古典诗词鉴赏》",
-    "origin": "文津出版社 · 中国古诗文精读 · 丑奴儿",
+    "origin": "中国古诗文精读 · 文字导赏据邱镇京、邱宜文《古典诗词鉴赏》（文津出版社）",
     "where": "见带湖闲居的背景、“尽”字的分量和由忧愁转向谈天气的解读。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=醜奴兒（少年不識愁滋味）&class=0&lang=cs&p=0"
   },
@@ -1699,22 +1792,22 @@ const SOURCES = {
   "pShuzhou": {
     "type": "赏析",
     "title": "王勃《杜少府之任蜀州》",
-    "origin": "中国古诗文精读 · 邱镇京、邱宜文，《古典诗词鉴赏》，文津出版社",
-    "where": "此处作“岐路”。参看页面所列文字导赏，对照“同是宦游人”与颈联的关系。",
+    "origin": "中国古诗文精读 · 文字导赏据邱镇京、邱宜文《古典诗词鉴赏》（文津出版社）",
+    "where": "注释和创作背景另据《中国文学古典精华》。此处作“岐路”。参看页面所列文字导赏，对照“同是宦游人”与颈联的关系。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=杜少府之任蜀州&class=0&lang=cs&p=0"
   },
   "pYuchan": {
     "type": "赏析",
     "title": "骆宾王《在狱咏蝉》",
-    "origin": "中国古诗文精读 · 邱镇京、邱宜文，《古典诗词鉴赏》，文津出版社",
+    "origin": "中国古诗文精读 · 文字导赏据邱镇京、邱宜文《古典诗词鉴赏》（文津出版社）",
     "where": "题下列“南冠”等典故。对照入狱背景，读露、风如何阻碍蝉的行动与声音。本文字句依另列的带序本。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=在獄詠蟬&class=0&lang=cs&p=0"
   },
   "pYouzhou": {
     "type": "赏析",
     "title": "陈子昂《登幽州台歌》",
-    "origin": "中国古诗文精读 · 邱镇京、邱宜文，《古典诗词鉴赏》，文津出版社",
-    "where": "“创作背景”记随军北征、献策未被采纳的经过。燕昭王等人的故事另见《蓟丘览古》。",
+    "origin": "中国古诗文精读 · 文字导赏据邱镇京、邱宜文《古典诗词鉴赏》（文津出版社）",
+    "where": "注释和创作背景另据《中国文学古典精华》。“创作背景”记随军北征和献策未果。邱镇京、邱宜文的文字导赏谈前两句广阔的时间与后两句的孤身处境。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=登幽州臺歌&class=0&lang=cs&p=0"
   },
   "pChunjiang": {
@@ -1727,8 +1820,8 @@ const SOURCES = {
   "pHuaiyuan": {
     "type": "赏析",
     "title": "张九龄《望月怀远》",
-    "origin": "中国古诗文精读 · 《彩图唐诗三百首》，商务印书馆（香港）有限公司",
-    "where": "本页把诗系在张九龄贬官荆州时。对照“情人”“竟夕”两处注释和末联的赠月、入梦。",
+    "origin": "中国古诗文精读 · 文字导赏据《彩图唐诗三百首》（商务印书馆〔香港〕）",
+    "where": "注释和创作背景另据《中国文学古典精华》。本页把诗系在张九龄贬官荆州时。对照“情人”“竟夕”两处注释和末联的赠月、入梦。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=望月懷遠&class=0&lang=cs&p=0"
   },
   "pDongting": {
@@ -1741,43 +1834,43 @@ const SOURCES = {
   "pGuren": {
     "type": "赏析",
     "title": "孟浩然《过故人庄》",
-    "origin": "中国古诗文精读 · 邱镇京、邱宜文，《古典诗词鉴赏》，文津出版社",
-    "where": "从鸡黍、场圃、桑麻等注释读到“还来”的约定，留意开头和末尾是谁在邀请。",
+    "origin": "中国古诗文精读 · 文字导赏据邱镇京、邱宜文《古典诗词鉴赏》（文津出版社）",
+    "where": "注释和创作背景另据《中国文学古典精华》。从鸡黍、场圃、桑麻等注释读到“还来”的约定，留意开头和末尾是谁在邀请。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=過故人莊&class=0&lang=cs&p=0"
   },
   "pChunxiao": {
     "type": "赏析",
     "title": "孟浩然《春晓》",
-    "origin": "中国古诗文精读 · 《彩图唐诗三百首》，商务印书馆（香港）有限公司",
-    "where": "按诗句的顺序核对闻鸟、追忆风雨和惜花，与事情实际发生的先后对照。",
+    "origin": "中国古诗文精读 · 文字导赏据《彩图唐诗三百首》（商务印书馆〔香港〕）",
+    "where": "创作背景另据《中国文学古典精华》。按诗句的顺序核对闻鸟、追忆风雨和惜花，与事情实际发生的先后对照。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=春曉&class=0&lang=cs&p=0"
   },
   "pJiande": {
     "type": "赏析",
     "title": "孟浩然《宿建德江》",
-    "origin": "中国古诗文精读 · 《彩图唐诗三百首》，商务印书馆（香港）有限公司",
-    "where": "参看“移舟”“烟渚”以及末两句的高低、远近如何随船上人的视线而变。",
+    "origin": "中国古诗文精读 · 文字导赏据《彩图唐诗三百首》（商务印书馆〔香港〕）",
+    "where": "注释和创作背景另据《中国文学古典精华》。参看“移舟”“烟渚”以及末两句的高低、远近如何随船上人的视线而变。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=宿建德江&class=0&lang=cs&p=0"
   },
   "pSongyuan": {
     "type": "赏析",
     "title": "王维《渭城曲》",
-    "origin": "中国古诗文精读 · 《彩图唐诗三百首》，商务印书馆（香港）有限公司",
-    "where": "本页题作《渭城曲》。参看“浥”“更尽”的注释、阳关位置及送行情境。叠唱之说另据苏轼笔记。",
+    "origin": "中国古诗文精读 · 文字导赏据《彩图唐诗三百首》（商务印书馆〔香港〕）",
+    "where": "注释和创作背景另据《中国文学古典精华》。本页题作《渭城曲》。参看“浥”“更尽”的注释、阳关位置及送行情境。叠唱之说另据苏轼笔记。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=渭城曲&class=0&lang=cs&p=0"
   },
   "pJiuyue": {
     "type": "赏析",
     "title": "王维《九月九日忆山东兄弟》",
-    "origin": "中国古诗文精读 · 《彩图唐诗三百首》，商务印书馆（香港）有限公司",
-    "where": "参看诗题中“山东”的地望、作者年龄和重阳风俗，留意末两句想象家乡兄弟登高的写法。",
+    "origin": "中国古诗文精读 · 文字导赏据《彩图唐诗三百首》（商务印书馆〔香港〕）",
+    "where": "注释和创作背景另据《中国文学古典精华》。“创作背景”记蒲州与诗下年龄小注。文字导赏从两处“异”字读到回想故乡兄弟登高的视角变化。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=九月九日憶山東兄弟&class=0&lang=cs&p=0"
   },
   "pLuzhai": {
     "type": "赏析",
     "title": "王维《鹿柴》",
-    "origin": "中国古诗文精读 · 《彩图唐诗三百首》，商务印书馆（香港）有限公司",
-    "where": "查辋川地名“鹿柴”的读音，以及“人语响”“返景”写声写光的两层变化。",
+    "origin": "中国古诗文精读 · 文字导赏据《彩图唐诗三百首》（商务印书馆〔香港〕）",
+    "where": "注释和创作背景另据《中国文学古典精华》。查辋川地名“鹿柴”的读音，以及“人语响”“返景”写声写光的两层变化。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=鹿柴&class=0&lang=cs&p=0"
   },
   "pShanqiu": {
@@ -1790,8 +1883,8 @@ const SOURCES = {
   "pGuangling": {
     "type": "赏析",
     "title": "李白《黄鹤楼送孟浩然之广陵》",
-    "origin": "中国古诗文精读 · 《彩图唐诗三百首》，商务印书馆（香港）有限公司",
-    "where": "原文作“碧山尽”，注释另列“碧空尽”，本页选用后者。参看送行地点、时令与帆影。",
+    "origin": "中国古诗文精读 · 文字导赏据《彩图唐诗三百首》（商务印书馆〔香港〕）",
+    "where": "注释和创作背景另据《中国文学古典精华》。原文作“碧山尽”，注释另列“碧空尽”，本页选用后者。参看送行地点、时令与帆影。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=黃鶴樓送孟浩然之廣陵&class=0&lang=cs&p=0"
   },
   "pDuzhuo": {
@@ -1811,35 +1904,35 @@ const SOURCES = {
   "pBaidi": {
     "type": "赏析",
     "title": "李白《早发白帝城》",
-    "origin": "中国古诗文精读 · 《彩图唐诗三百首》，商务印书馆（香港）有限公司",
-    "where": "导赏采用流放遇赦说。该页第三句作“啼不尽”，与本页所据康震引本略异。",
+    "origin": "中国古诗文精读 · 文字导赏据《彩图唐诗三百首》（商务印书馆〔香港〕）",
+    "where": "注释和创作背景另据《中国文学古典精华》。导赏采用流放遇赦说。该页第三句作“啼不尽”，与本页所据康震引本略异。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=早發白帝城&class=0&lang=cs&p=0"
   },
   "pXinglu": {
     "type": "赏析",
     "title": "李白《行路难（其一）》",
-    "origin": "中国古诗文精读 · 邱镇京、邱宜文，《古典诗词鉴赏》，文津出版社",
+    "origin": "中国古诗文精读 · 文字导赏据邱镇京、邱宜文《古典诗词鉴赏》（文津出版社）",
     "where": "本页用“雪满山”“碧溪上”。参看吕尚、伊尹、宗悫三处典故及长安经历。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=行路難（其一）&class=0&lang=cs&p=0"
   },
   "pChusai": {
     "type": "赏析",
     "title": "王昌龄《出塞（其一）》",
-    "origin": "中国古诗文精读 · 邱镇京、邱宜文，《古典诗词鉴赏》，文津出版社",
-    "where": "核对《出塞》组诗、秦汉互文和“飞将”的解释。李广在右北平的经历另查《史记》。",
+    "origin": "中国古诗文精读 · 文字导赏据邱镇京、邱宜文《古典诗词鉴赏》（文津出版社）",
+    "where": "注释和创作背景另据《中国文学古典精华》。核对《出塞》组诗、秦汉互文和“飞将”的解释。李广在右北平的经历另查《史记》。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=出塞（其一）&class=0&lang=cs&p=0"
   },
   "pFurong": {
     "type": "赏析",
     "title": "王昌龄《芙蓉楼送辛渐（其一）》",
-    "origin": "中国古诗文精读 · 邱镇京、邱宜文，《古典诗词鉴赏》，文津出版社",
-    "where": "页中正文首句作“寒雨连天夜入湖”，注中列“寒雨连江夜入吴”。导赏述任江宁丞时的处境。",
+    "origin": "中国古诗文精读 · 文字导赏据邱镇京、邱宜文《古典诗词鉴赏》（文津出版社）",
+    "where": "注释和创作背景另据《中国文学古典精华》。页中正文首句作“寒雨连天夜入湖”，注中列“寒雨连江夜入吴”。导赏述任江宁丞时的处境。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=芙蓉樓送辛漸（其一）&class=0&lang=cs&p=0"
   },
   "pWangyue": {
     "type": "赏析",
     "title": "杜甫《望岳》",
-    "origin": "中国古诗文精读 · 邱镇京、邱宜文，《古典诗词鉴赏》，文津出版社",
+    "origin": "中国古诗文精读 · 文字导赏据邱镇京、邱宜文《古典诗词鉴赏》（文津出版社）",
     "where": "创作背景区分杜甫所写三首《望岳》。此篇咏东岳泰山，参看“割”“眦”“会当”等字词。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=望嶽&class=0&lang=cs&p=0"
   },
@@ -1853,15 +1946,15 @@ const SOURCES = {
   "pDenggao": {
     "type": "赏析",
     "title": "杜甫《登高》",
-    "origin": "中国古诗文精读 · 邱镇京、邱宜文，《古典诗词鉴赏》，文津出版社",
-    "where": "参看重阳登高、夔州时期的处境以及第三联中的羁旅和病老。“十四字八意”另列出处。",
+    "origin": "中国古诗文精读 · 文字导赏据邱镇京、邱宜文《古典诗词鉴赏》（文津出版社）",
+    "where": "注释和创作背景另据《中国文学古典精华》。参看重阳登高、夔州时期的处境以及第三联中的羁旅和病老。“十四字八意”另列出处。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=登高&class=0&lang=cs&p=0"
   },
   "pGuinian": {
     "type": "赏析",
     "title": "杜甫《江南逢李龟年》",
-    "origin": "中国古诗文精读 · 《彩图唐诗三百首》，商务印书馆（香港）有限公司",
-    "where": "查岐王、崔九、李龟年的身份和前后两次相逢的时代，读“寻常”与“又”的关系。",
+    "origin": "中国古诗文精读 · 文字导赏据《彩图唐诗三百首》（商务印书馆〔香港〕）",
+    "where": "注释和创作背景另据《中国文学古典精华》。查岐王、崔九、李龟年的身份和前后两次相逢的时代，读“寻常”与“又”的关系。",
     "url": "https://www.classicalchineseliterature.org/article.php?article=江南逢李龜年&class=0&lang=cs&p=0"
   },
   "pShengsheng": {
@@ -2061,7 +2154,7 @@ const SOURCES = {
     "type": "原典",
     "title": "王国维《人间词话》",
     "origin": "一九二六年本 · 维基文库",
-    "where": "查“古今之成大事业、大学问者”一则，注意三处引词之后作者对这种用法的保留。",
+    "where": "查“古今之成大事业大学问者”及随后一句。另查论“真景物真感情”以及“幼安之佳处在有性情”处。",
     "url": "https://zh.wikisource.org/zh-hans/人間詞話_(1926)",
     "excerpt": "然遽以此意解释诸词，恐晏欧诸公所不许也。",
     "speaker": "王国维《人间词话》"
@@ -2070,7 +2163,7 @@ const SOURCES = {
     "type": "赏析",
     "title": "古诗词赏析《望月怀远》",
     "origin": "澎湃号 · 古诗词赏析",
-    "where": "末联注释引陆机的拟古诗，参看夜中灭烛、披衣、还寝的先后。",
+    "where": "首联注释和赏析对看谢庄《月赋》、苏轼《水调歌头》，末联引陆机的拟古诗。留意灭烛、披衣、还寝的先后。",
     "url": "https://m.thepaper.cn/baijiahao_15930296"
   },
   "huaiNan": {
@@ -2600,14 +2693,14 @@ const SOURCES = {
     "type": "目录",
     "title": "《唐诗三百首鉴赏辞典》新一版",
     "origin": "上海辞书出版社文学鉴赏辞典编纂中心编 · 得到电子书",
-    "where": "见内容简介和全书目录。此书重新编选，篇目不全同于蘅塘退士的选本。",
+    "where": "查编选说明及李白、韩愈、柳宗元名下的相邻篇目。目录可查选篇和次序，诗文、导赏另见各篇出处。",
     "url": "https://www.dedao.cn/ebook/detail?id=lxaVvndNG6D4kgLJ2OKxqVMmE1zXPwV2EQpwAdjyQeYR75vbaBnr9ol8pZERLg1m"
   },
   "tangZha": {
     "type": "书摘",
     "title": "唐圭璋《读李清照词札记》",
     "origin": "《词的真伪与高下》节选 · 生活书店 · 澎湃新闻",
-    "where": "原载《南京师大学报》1984 年第 2 期。参看“晓来”与“晚来”之辨，以及作者怎样分析铺叙。",
+    "where": "原载《南京师大学报》1984 年第 2 期。读“晓来”与“晚来”之辨、铺叙一节，以及“绿肥红瘦”与孟浩然诗同妙一节。",
     "url": "https://www.thepaper.cn/newsDetail_forward_17056508"
   },
   "ningCi": {
@@ -2651,6 +2744,226 @@ const SOURCES = {
     "origin": "杂曲歌辞 · 维基文库",
     "where": "李白《行路难三首》第一首，此卷作“雪暗天”“坐溪上”。页面保留这两处异文，标点依本辑。",
     "url": "https://zh.wikisource.org/zh-hans/樂府詩集/071卷"
+  },
+  "hanStart": {
+    "type": "书摘",
+    "title": "六神磊磊《唐诗寒武纪》选文",
+    "origin": "《文汇报》内文选读 · 〈浪漫的初唐〉",
+    "where": "从苏味道诗中的元夜写到四杰的宴序，后半比较声律的探索与陈子昂追慕建安。分成两路是作者讲诗史的方式。",
+    "url": "https://wenhui.whb.cn/zhuzhan/xinwen/20220908/484814.html"
+  },
+  "hanPeer": {
+    "type": "访谈",
+    "title": "六神磊磊谈怎样看待陈子昂",
+    "origin": "学人·读书 · 澎湃新闻",
+    "where": "读“平视”一节。谈陈子昂身处武周时的身份，以及后人用不同尺度评价官员的现象。",
+    "url": "https://www.thepaper.cn/newsDetail_forward_20382194"
+  },
+  "gmYear": {
+    "type": "书摘",
+    "title": "六神磊磊《唐诗光明顶》开元二十四年一节",
+    "origin": "新经典图文传播繁体版 · 三民网路书店试阅",
+    "where": "见〈盛唐，那个传奇的西元七三六年〉。把望泰山、嵩山宴饮和王维还朝并叙。两诗系年均有别说。",
+    "url": "https://www.sanmin.com.tw/product/index/014379107"
+  },
+  "gmInterview": {
+    "type": "访谈",
+    "title": "六神磊磊谈《唐诗光明顶》的人物和章法",
+    "origin": "香港《文汇报》专访 · 2025 年 6 月 9 日",
+    "where": "从完整写完一人再写下一人，到把几个人放回同一段时间。另引〈与尔同销万古愁〉谈酒席上对朋友说话的口气。",
+    "url": "https://www.tkww.hk/a/202506/09/AP68462bcae4b0fbda9a205886.html"
+  },
+  "gmBoats": {
+    "type": "书讯",
+    "title": "《看六神磊磊如何解读“光明顶”上的盛唐诗人们》",
+    "origin": "湖南日报 · 新湖南",
+    "where": "查该书怎样以北固山下王湾的小船开篇，以暮年杜甫的小船收束。此为全书结构，不据此坐实诗的年代。",
+    "url": "https://m.voc.com.cn/xhn/news/202411/21289062.html"
+  },
+  "gmMaking": {
+    "type": "访谈",
+    "title": "六神磊磊谈六朝的诗歌准备与李杜的声名",
+    "origin": "南方+ · 2024 年 11 月 24 日",
+    "where": "读《文选》、音律、七言诗与山水田园的来路，另可见作者举韩愈诗为李杜并称的例子。",
+    "url": "https://static.nfnews.com/content/202411/24/c10279590.html?enterColumnId=0"
+  },
+  "geTang": {
+    "type": "研究",
+    "title": "葛晓音《走向高潮的初唐诗》",
+    "origin": "爱思想 · 初唐四杰与陈子昂诸节",
+    "where": "“四杰”段引闻一多《四杰》，接着分论王勃与骆宾王，详读对《在狱咏蝉》比兴的解说。",
+    "url": "https://www.aisixiang.com/data/175961.html"
+  },
+  "jinDate": {
+    "type": "考辨",
+    "title": "林拱鑫《李白〈将进酒〉若干问题考论》",
+    "origin": "《绥化学院学报》2013 年第 5 期，第 72—76 页",
+    "where": "据期刊摘要核对开元二十四年、天宝十年及十一年等系年意见，以及“主人”所指的两说。",
+    "url": "https://shsz.cbpt.cnki.net/portal/journal/portal/client/paper/91e20c776c9502271fd02e1100988c9e"
+  },
+  "fengMeet": {
+    "type": "书摘",
+    "title": "冯至《杜甫传》之〈与李白的会合〉",
+    "origin": "澎湃新闻 · 经出版方授权刊载",
+    "where": "刊出标题为〈一往情深的杜甫与海阔天空的李白〉。查洛阳会合前两人的行程、家属、梁宋之游与别后怀念。",
+    "url": "https://www.thepaper.cn/newsDetail_forward_23881163"
+  },
+  "fengChapters": {
+    "type": "目录",
+    "title": "冯至《杜甫传》章节",
+    "origin": "中国作家网 · 书汇",
+    "where": "从青年漫游到乱离、成都、夔州与最后的漂泊，借章节次序连读。年表、论述和附录的作者要分别看。",
+    "url": "https://www.chinawriter.com.cn/n1/2021/0210/c405065-32028096.html"
+  },
+  "moRiver": {
+    "type": "书摘",
+    "title": "莫砺锋《莫砺锋讲唐诗课》选读",
+    "origin": "中国作家网 · 书汇",
+    "where": "文末读〈春江花月夜〉一节，留意问月时的两种时间、楼头“徘徊”与鱼雁不能传书。",
+    "url": "https://www.chinawriter.com.cn/n1/2019/0821/c405074-31307185.html"
+  },
+  "moDu": {
+    "type": "讲述",
+    "title": "莫砺锋《杜甫的意义》",
+    "origin": "人民政协报 · 中国作家网",
+    "where": "文首转述闻一多《杜甫》对杜甫在文化传统中地位的评价。下文从儒家的实践、仁爱与贫富不均讲到《自京赴奉先县咏怀五百字》。",
+    "url": "https://www.chinawriter.com.cn/n1/2019/0805/c404064-31275598.html"
+  },
+  "owenFull": {
+    "type": "原著",
+    "title": "宇文所安《盛唐诗》英文原著",
+    "origin": "Stephen Owen, The Great Age of Chinese Poetry: The High T’ang · 耶鲁大学出版社，1981 年",
+    "where": "作者在哈佛的书目页附原著。若页面访问受限，可用 ISBN 9780300023671 查找英文版。按书中印页查王维（28—29 页）、孟浩然（74—75、86—87 页）、王昌龄（92—93 页）、李白（125—126 页）、高适（150、155 页）、杜甫（187—188 页）。",
+    "url": "https://sowen.scholars.harvard.edu/publications/great-age-chinese-poetry-high-tang"
+  },
+  "yeWind": {
+    "type": "讲述",
+    "title": "叶嘉莹从《定风波》谈苏轼",
+    "origin": "爱思想 · 叶嘉莹专栏",
+    "where": "看“患难中的史感”一节如何从词前小序读到黄州的生活及应对挫折的方式。此处据单篇讲述。",
+    "url": "https://www.aisixiang.com/data/167720.html"
+  },
+  "guBattle": {
+    "type": "词评",
+    "title": "顾随说稼轩词《破阵子》",
+    "origin": "爱思想 · 顾随专栏",
+    "where": "细读其对末句时序的追问，白发是在功业完成之前还是之后。",
+    "url": "https://www.aisixiang.com/data/180926.html"
+  },
+  "duFeng": {
+    "type": "原典",
+    "title": "《全唐诗》卷二一六 · 杜甫早期诗",
+    "origin": "维基文库",
+    "where": "查《望岳》《自京赴奉先县咏怀五百字》，读写幼子、免租及平人的段落。",
+    "url": "https://zh.wikisource.org/zh-hans/全唐詩/卷216"
+  },
+  "duFamily": {
+    "type": "原典",
+    "title": "《全唐诗》卷二一七 · 述怀、羌村与北征",
+    "origin": "维基文库",
+    "where": "《述怀》记到凤翔后设法问家中消息。《羌村》第一首和《北征》写与家人重逢的情景。",
+    "url": "https://zh.wikisource.org/zh-hans/全唐詩/卷217"
+  },
+  "duLetter": {
+    "type": "原典",
+    "title": "《全唐诗》卷二二五 · 得家书",
+    "origin": "维基文库",
+    "where": "从“去凭游客寄”一首读来回传信靠谁、信里报了谁的平安。",
+    "url": "https://zh.wikisource.org/zh-hans/全唐詩/卷225"
+  },
+  "mengYue": {
+    "type": "原典",
+    "title": "孟浩然《自洛之越》《宿桐庐江寄广陵旧游》",
+    "origin": "《全唐诗》卷一六〇 · 维基文库",
+    "where": "同查本卷两首诗。前一首写离开洛阳，后一首从江上孤舟说到“建德非吾土”，接着写所怀的旧友。",
+    "url": "https://zh.wikisource.org/zh-hans/全唐詩/卷160",
+    "excerpt": "风鸣两岸叶，月照一孤舟。建德非吾土，维扬忆旧游。",
+    "speaker": "孟浩然《宿桐庐江寄广陵旧游》节选"
+  },
+  "baiTing": {
+    "type": "原典",
+    "title": "李白《独坐敬亭山》",
+    "origin": "《全唐诗》卷一八二 · 维基文库",
+    "where": "看题目的“独”字，和“相看两不厌”的“两”字，参照《月下独酌》的“三人”。",
+    "url": "https://zh.wikisource.org/zh-hans/獨坐敬亭山",
+    "excerpt": "众鸟高飞尽，孤云独去闲。相看两不厌，只有敬亭山。",
+    "speaker": "李白《独坐敬亭山》"
+  },
+  "wangQi": {
+    "type": "原典",
+    "title": "王昌龄《从军行七首》《出塞二首》《芙蓉楼送辛渐二首》",
+    "origin": "《全唐诗》卷一四三 · 维基文库",
+    "where": "比较《从军行》的“终不还”和《出塞》的“人未还”，再看芙蓉楼组诗另一篇写到的秋色与高楼。",
+    "url": "https://zh.wikisource.org/zh-hans/全唐詩/卷143"
+  },
+  "liuPeak": {
+    "type": "原典",
+    "title": "柳宗元《与浩初上人同看山寄京华亲故》",
+    "origin": "《全唐诗》卷三五一 · 维基文库",
+    "where": "比较“若为化得身千亿”和登柳州城楼所见，留意两首诗所寄的人各在何处。",
+    "url": "https://zh.wikisource.org/zh-hans/全唐詩/卷351",
+    "excerpt": "若为化得身千亿，散上峰头望故乡。",
+    "speaker": "柳宗元《与浩初上人同看山寄京华亲故》"
+  },
+  "hanTiao": {
+    "type": "原典",
+    "title": "韩愈《调张籍》",
+    "origin": "《昌黎先生集》 · 维基文库",
+    "where": "从称道李杜文章的起句，看到诗末邀朋友同飞。对照写给张籍的两首早春诗。",
+    "url": "https://zh.wikisource.org/zh-hans/調張籍"
+  },
+  "liuAnnals": {
+    "type": "史传",
+    "title": "《旧唐书》卷十五 · 宪宗下",
+    "origin": "元和十年三月条 · 维基文库",
+    "where": "查五人由司马出为刺史的记载，及御史中丞裴度因刘禹锡母老请改近地一事。",
+    "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷15"
+  },
+  "yeCliff": {
+    "type": "赏析",
+    "title": "叶嘉莹讲词（二十五）· 小词余力开新境，千古豪苏擅胜场",
+    "origin": "《新华每日电讯》草地周刊 · 南开大学",
+    "where": "读苏轼词的题目，留心“人道是”、上下阕换头和“我”字前后两种停顿。亦可参照她看重苏轼词题的读法，回读密州中秋的小序。",
+    "url": "https://news.nankai.edu.cn/mtnk/system/2025/06/09/030067522.shtml"
+  },
+  "baiAsk": {
+    "type": "原典",
+    "title": "李白《把酒问月》",
+    "origin": "《全唐诗》卷一七九 · 维基文库",
+    "where": "从开头的“几时”读到结尾古人、今人共看明月，和苏轼的中秋词相对。",
+    "url": "https://zh.wikisource.org/zh-hans/把酒問月"
+  },
+  "zhiHu": {
+    "type": "原典",
+    "title": "《诗经·魏风·陟岵》与朱熹《诗集传》",
+    "origin": "《诗集传》卷三 · 维基文库点校本",
+    "where": "查“陟岵”三章与首章注。朱熹把父母兄长的话理解为行役者心中想象。与王维诗对照读，并不据此判断他有意用典。",
+    "url": "https://zh.wikisource.org/zh-hans/詩經集傳_(維基文庫點校本)/卷之三#陟岵",
+    "excerpt": "陟彼冈兮，瞻望兄兮。兄曰嗟予弟行役。",
+    "speaker": "《诗经·魏风·陟岵》第三章节选"
+  },
+  "zhuLi": {
+    "type": "原典",
+    "title": "王维《辋川集·竹里馆》",
+    "origin": "《辋川集》 · 维基文库",
+    "where": "同是深林里的声响和光亮，读《竹里馆》的“独坐”和“人不知”，再辨《鹿柴》的“人语”从哪儿传来。",
+    "url": "https://zh.wikisource.org/zh-hans/竹里館_(王維)",
+    "excerpt": "独坐幽篁里，弹琴复长啸。深林人不知，明月来相照。",
+    "speaker": "王维《竹里馆》"
+  },
+  "yeFeng": {
+    "type": "赏析",
+    "title": "叶嘉莹《谈冯延巳词中“赋、比、兴”的运用》",
+    "origin": "叶嘉莹讲词 · 爱思想",
+    "where": "讲到“风入罗衣贴体寒”时，举《丑奴儿》上阕作对照。本文是另一次讲述。下阕写秋凉的读法另据邱镇京、邱宜文的导赏。",
+    "url": "https://www.aisixiang.com/data/156911.html"
+  },
+  "fengRain": {
+    "type": "赏析",
+    "title": "刘咏涛《杜甫诗歌里的成都》",
+    "origin": "成都《先锋》杂志 · 四川党建网",
+    "where": "开篇转引冯至《杜甫传》论成都草堂。再看《五盘》的还乡之念、初到成都的借宿与营建，及下文写成都春雨一段。",
+    "url": "https://www.scdjw.com.cn/article/61992"
   }
 };
 
@@ -2658,6 +2971,7 @@ const SOURCES = {
 // [key] 对应 sources.js 中的可核对出处。focus 与原诗的每行一一对应。
 // anthology 按本选本中所录篇目的目录次序排列，feature 表示卷首展读次序。
 // groups 是从零开始的分节行号，parallel 收录对读本的独立文本、句注及校记。
+// sections 与 bookReadings 的 at 都是从零开始的赏析段号。source 必须是该段的实际脚注。
 const POEMS = [
   {
     "id": "jiangxue",
@@ -2681,16 +2995,46 @@ const POEMS = [
       "“蓑”是披在身上的雨衣，“笠”是戴在头上的斗笠。诗里把“孤”给了舟，把“独”留给人的动作。[snow]"
     ],
     "reading": [
-      "把四句开头的字连起来读一遍。“千”和“万”写山多、路多，可山再多，也寻不到一只飞鸟。路再多，也找不到一个行人。等读到“孤”和“独”，目光从满山遍野收回到一条小船上。写到这里，江上偏偏还有一个人在钓鱼。[snow]",
-      "这首诗通常被认为写于柳宗元贬居永州期间。永贞元年（805），他参与的政治革新失败，先被贬为邵州刺史，还没到任，途中又改贬永州司马。到永州后，等着他的是一个没有实权的闲职。[liuLife][snow2]",
-      "在《始得西山宴游记》里，柳宗元写贬居时的日子，说自己“恒惴栗”，心里常常不安。可同一篇文章写到登高远望，他又说“心凝形释，与万化冥合”。山水也曾让这个惴惴不安的人，一时忘了自身的拘束。[xiShan]",
-      "再看那个“钓”字。江水这样冷，鱼都潜伏起来了，还能钓到什么？后人从这份坚持中，读出过“知其不可而为之”的意味。追到《论语·宪问》，这原是石门的守门人听子路说起孔子时，反问他的一句话。[snow][stone]",
-      "这样读，江上的人像极了身处逆境仍有持守的柳宗元。也可以从他身上读出另一种自在。四周的踪迹都消失了，江心却还有人独自垂钓。直到末尾一个“雪”字落下，千山万径一片寂静，这一点生机反倒格外分明。[snow][snow2]"
+      "下雪了。山上没有一只鸟，路上没有一个脚印。要是也给你一张这样空的画，最后一笔准备添什么？柳宗元添了一条船，船上的人偏挑了这样的天气，出来钓鱼。[snow][snow2]",
+      "把四句开头的字连起来念一遍。“千、万、孤、独”。山有千座，路有万条，这么多本该有鸟飞、有人走的地方，却接连落下一个“绝”、一个“灭”。数目越大，空得越厉害。[snow][snow2]",
+      "再看后两句。只有一条船，船上只有一个人。先见他身上披着蓑衣，头上戴着斗笠，最后才看清手上在做什么。“人踪灭”的江山里，这个“钓”字竟还在动。[snow][snow2]",
+      "翻开《唐诗三百首鉴赏辞典》里与它挨着的《渔翁》，又看见一个驾船的人。那人会汲水、燃竹，天一亮就走远了。雪里的这一个，从头读到尾都没挪地方。钓到了鱼没有？诗人也没有写。[ciShu][yu][snow]",
+      "这首诗通常系在柳宗元贬居永州的岁月。805年，他参与的政治革新失败，先贬为邵州刺史，还在路上，又被改派去永州做司马。听来还有官职，实际上没有实权，初到时连住的官舍也没有。[liuLife][snow]",
+      "在永州写《始得西山宴游记》，他用了“恒惴栗”三个字说自己的日子，心里总是不安。一有空，他就同人上山、入林，沿着溪水走到尽头。有一回坐在西山上，天渐渐黑下来，远处什么也看不见了，他还不肯回去。[xiShan]",
+      "同一篇游记，到末尾竟说“心凝形释，与万化冥合”。心安定下来，身体像解开了束缚，人和天地间的变化融在一起。这个在官场上处处受限的人，走进山水，也曾得过这样的自在。[xiShan]",
+      "早先有人评这首诗，说江水这么冷，鱼都潜下去了，这位老人真在意钓不钓得着鱼吗？后来有读者从这件事读出一种难得的坚持，又把它和《论语》里一句话连在一起。[snow][stone]",
+      "那句话原来是个问题。子路在石门过夜，清晨守门人问他从哪儿来。听他说从孔子那里来，便说，是那位明知做不到还要去做的人吗？从“知其不可而为之”回望江心，最醒目的就成了那个还在继续的“钓”字。[stone][snow]",
+      "也有人在这一江雪里读到了自由。一个人留在水上，没有谁能打扰他。两种读法的分岔处，恰好是诗没有替我们说破的地方。路都已看不见了，这个人为什么还愿意留在这里？[snow][snow2][xiShan]"
     ],
     "related": [
       "yuweng",
       "languan"
-    ]
+    ],
+    "sections": [
+      {
+        "at": 1,
+        "title": "山上找不到，江心有一个"
+      },
+      {
+        "at": 4,
+        "title": "那几年，他怎样走进山里"
+      },
+      {
+        "at": 7,
+        "title": "明知难钓，何必还钓"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "cishu",
+        "at": 3,
+        "kind": "选本对照",
+        "source": "ciShu"
+      }
+    ],
+    "companions": {
+      "渔翁": "yuweng"
+    }
   },
   {
     "id": "yuweng",
@@ -2716,15 +3060,58 @@ const POEMS = [
       "“下中流”写船顺流远去。诗里又留出回望的时间，岸上白云相逐。[yu][mo]"
     ],
     "reading": [
-      "入夜还有个人傍着岩石停船过宿，天一亮，又见他打水、生火。等到日头出来，照理最该看清的时候，诗里却忽然说“不见人”。[yu]",
-      "眼睛一时找不到渔翁，耳朵先找到了他。“欸乃”可以是摇橹声，也有人解作棹歌。随着那一声响，日光下的青山绿水一下子显了出来。[yu]",
-      "在这里停一停，试着把“绿”当作结尾。这正是苏轼题跋引出的读法。声音一落，舟往哪里去、人有多自在，都留在诗外。再读回末两句，船已经顺流远下，岩上还有白云追逐。收得快，声色格外鲜明。收得慢，才有回望的余裕。这两种读法，宋代就有了分歧。[mo]",
-      "和《江雪》一样，这首诗也写于柳宗元的永州岁月。雪里的人守着一处，晨光里的人却已行远。两首放在一起读，独钓令人想到贬居时的孤寂，放舟远去，便多了一层挣脱拘束的向往。[yu]"
+      "这首诗一共有六句。先用手遮住末两句，只读到“欸乃一声山水绿”。等一等，再把手拿开。你喜欢在哪儿停？宋代读这首诗的人，为这个结尾认真争论过。[yu][mo]",
+      "入夜，渔翁把船靠在西岩旁过夜。清早去汲湘江的水，拿当地的竹子生火。前两句把几个动作写得很实在，天色尚暗，我们倒一直知道渔翁在哪儿、正忙什么。[yu]",
+      "“烟销日出”，按说这时视线最清楚。偏偏接下来是“不见人”。从天黑到天亮，刚才一直看得到的那个人，在哪一刻把船划开了？中间少写的这几下动作，要靠下一句听出来。[yu][mo]",
+      "“欸乃”读作ǎi nǎi，可以解作摇橹声，也有人读作划船时唱的一声船歌。耳朵先把渔翁找回来，眼睛看到的却是青山绿水。明明是太阳照亮了它们，读起来却像那一声响落下去，山和水才一齐绿起来。[yu][mo]",
+      "苏轼读出这里的奇趣，题跋中说后两句即使不要也可以。真的停在这里试试，刚听见声音，整片颜色就亮到眼前。船后来怎么走，那位自在的渔翁去了哪里，读者尽可以在这一片绿中接着想。[mo][yu]",
+      "再把末两句还回去。船已经下到江心，视线却还会回到岩上，看两片白云无心地追逐。开头过夜的那面岩壁又出现了。渔人已经远去，云还在缓缓移动。[yu][mo]",
+      "宋末的刘辰翁珍惜的恰好是这段余波。读四句，“一声”和一个“绿”字挨得紧，收得突然。读六句，多出一个“回看”的时间，连整首诗的呼吸也跟着慢下来。[mo]",
+      "新编《唐诗三百首鉴赏辞典》里，《江雪》和《渔翁》前后相接。上一个渔人在江面守着一个钓处，雪连人的脚印都遮住了。这一个借着晨光渐渐远去，留给山间的是一声欸乃。[ciShu][snow][yu]",
+      "两首通常都放在柳宗元被贬永州时读。他在这里做的是闲职，远离朝廷，行止受着限制。从雪中的孤舟，可以读到独处的处境。从日出后的放舟，又能看见一个人想往哪里去便往哪里去的自在。[yu][liuLife][xiShan]",
+      "现在再试一次。想把那声橹响和突然亮起来的山水留在耳目间，就先停在“绿”字。想陪渔翁一直去到江心，看山岩怎样退到身后，就让最后两句慢慢过去。[mo][yu]"
     ],
     "related": [
       "jiangxue",
       "liuzhou"
-    ]
+    ],
+    "sections": [
+      {
+        "at": 1,
+        "title": "等太阳出来，人却不见了"
+      },
+      {
+        "at": 4,
+        "title": "在“绿”字上停一次"
+      },
+      {
+        "at": 7,
+        "title": "再看永州水上的另一条船"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "tangke",
+        "at": 6,
+        "kind": "作者另文",
+        "source": "mo"
+      },
+      {
+        "book": "cishu",
+        "at": 7,
+        "kind": "选本对照",
+        "source": "ciShu"
+      },
+      {
+        "book": "caitu",
+        "at": 8,
+        "kind": "逐篇导赏",
+        "source": "yu"
+      }
+    ],
+    "companions": {
+      "江雪": "jiangxue"
+    }
   },
   {
     "id": "liuzhou",
@@ -2752,10 +3139,17 @@ const POEMS = [
       "“音书”即音信、书信。身处南方的五位朋友，消息仍然难通。[towerLife][tower2]"
     ],
     "reading": [
-      "一个“寄”字后面，连着四个州名。元和十年（815），柳宗元被召回长安，旋即又远赴柳州。同他一起遭贬的韩泰、韩晔、陈谏、刘禹锡也各自去往南方。登楼本为望远，远处却只剩下茫茫海天。[towerLife]",
-      "近处倒看得真切。水上荷花被急风吹得乱颤，密雨斜打在爬满薜荔的墙上。柳宗元谈自己怎样学写文章时，曾说“参之《离骚》以致其幽”。沿着他亲自指明的这条线索，能在《离骚》里找到这两种植物。[wei][sao]",
+      "题目里数得出五个州。一个柳州是寄信的地方，后面四个州各有一位他想捎信的老朋友。好容易爬上城里高楼，柳宗元为什么连个望得远的地方也找不到？[towerLife][tower2]",
+      "805年，柳宗元因参与永贞革新而被贬永州。十年后，他和当年一同被贬的几位朋友终于接到召命，回到长安。只待了很短一阵，新的任命又来了，人人都得向南走。[liuLife][towerLife][mapLiuHeng]",
+      "柳宗元去柳州，韩泰去漳州，韩晔去汀州，陈谏去封州，刘禹锡去连州。这份名单差一点和诗题不一样。韩愈在给柳宗元写的墓志里，记下了他们出发前的一件事。[towerLife][mu][liuAnnals]",
+      "刘禹锡原来要去的是播州。柳宗元惦记朋友的老母还在堂，怎经得起母子一同去那样远的地方？他愿意拿柳州和朋友换，哪怕因此再获罪。后来御史中丞裴度也以刘母年迈为由，请求朝廷改派一个近些的地方。刘禹锡这才改去了连州。[mu][liuAnnals]",
+      "这一回两人还同路走到衡阳。后来刘禹锡回忆湘江边分手，他上岸，柳宗元登船。一个人的马在林边嘶鸣，另一个人的船帆转过山就不见了。读城楼上的诗，不妨记住这片把船帆遮住的山。[mapLiuHeng]",
+      "上了高楼，海天一片茫茫。近处倒看得分明，风掀动水上芙蓉，雨斜打在长满薜荔的墙上。“飐”是被风吹得颤动。一个“乱”，一个“侵”，连花叶也难安稳。[tower2][towerLife]",
+      "柳宗元给年轻人讲自己怎样读书作文，说到《诗》《礼》《春秋》，也说旁参诸子。他特意写了一句“参之《离骚》以致其幽”。有些幽深难说的心事，可以去屈原的辞里找一种说法。[wei]",
       "屈原写过拿芙蓉做衣裳，也写过把薜荔的落花串起来佩戴。这些芳洁之物到了柳州城下，都正经受风雨。沿着这层比兴去读，“乱飐”“斜侵”写出了眼前的天气，也让人联想到几位友人共同的遭遇。[sao][tower2]",
-      "再往远处看，山岭上树木重重，遮不尽曲折的江流。原来，眼前的山和水也是朋友们互通音信要走的路。陆路隔着山岭，水路九曲回环。读到末句才明白，大家明明一起来到南方，连一封信也难以送到彼此手中。[tower2][towerLife]"
+      "同一部新选唐诗里，紧挨这首之前，是《与浩初上人同看山寄京华亲故》。那一回，他想把一个自己化成千千万万个，散到每座峰顶望故乡。这一次，想望见的却是同来南方的几位朋友。[ciShu][liuPeak][towerLife]",
+      "山岭上树木重重，把目光遮断了。还看得见江流，偏又曲折得像人愁肠百转。刚才登高所见的山和水，正是书信去往各州必须穿行的路。[tower2][towerLife]",
+      "“共来”，是十年后同被召回、同向南去。“犹自”，是明明都到了南方，竟还各滞一地，音信难通。读到这里，再念一遍题目里连在一起的四个州名，便知道人虽已分开，登楼的这一个，还在挨个惦念他们。[towerLife][tower2][mapLiuHeng]"
     ],
     "related": [
       "jiangxue",
@@ -2763,6 +3157,28 @@ const POEMS = [
     ],
     "aliases": [
       "登柳州城楼寄漳汀封连四州刺史"
+    ],
+    "sections": [
+      {
+        "at": 1,
+        "title": "同回长安，同往南方"
+      },
+      {
+        "at": 5,
+        "title": "眼前两种草木，早在《离骚》里相识"
+      },
+      {
+        "at": 8,
+        "title": "为什么偏偏写信给四个人"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "cishu",
+        "at": 8,
+        "kind": "选本对照",
+        "source": "ciShu"
+      }
     ]
   },
   {
@@ -2789,16 +3205,52 @@ const POEMS = [
       "“汝”指远道而来的侄孙韩湘。“好收吾骨”是请他日后替自己收葬。[blue]"
     ],
     "reading": [
-      "从早到晚，从朝廷到八千里外的贬所。诗的头两句把时间压得极短，把路程拉得极长。改变这一切的“一封”，就是韩愈任刑部侍郎时递给唐宪宗的《论佛骨表》。[blue]",
-      "元和十四年（819），朝廷要把佛骨从凤翔迎入宫中。韩愈在表里写到，百姓见天子如此崇奉，便会争相仿效，散钱、弃业，甚至灼伤身体。他请皇帝制止此事，还引用了《论语·雍也》里的“敬鬼神而远之”。[fo][lun][ning]",
-      "他为什么把这件事看得这样重？在《原道》中，韩愈把自己所说的“道”从尧舜一路追到孔子、孟子。他说“轲之死，不得其传焉”，担忧孟子之后传承中断，又把这条传承与佛老之学分开。再看诗里那句“欲为圣朝除弊事”，便能明白，他眼中守护儒家教化的责任，怎样落实为一位官员对皇帝的劝谏。[dao][fo][blue]",
-      "到了蓝关，语气变了。方才还在反问，怎肯顾惜自己这几年余生，眼下却回头问起家在哪里。云横在身后，雪堵在前面。等侄孙韩湘赶来，他托付给亲人的，竟是身后的收骨之事。[blue]",
-      "读到这里再看“马不前”，眼前有雪压关山的险阻，也有一个刚刚说过不惜残年的老人，对家人的牵挂。[blue]"
+      "韩愈在蓝关说起自己的余生，前后两次，口气很不一样。说起进谏，哪能只顾着自己还能活几年？见到冒雪赶来的亲人，却托他将来替自己收骨。从朝廷到蓝关，究竟出了什么事？[blue][fo]",
+      "唐宪宗元和十四年，也就是819年，朝廷从凤翔迎奉佛骨。韩愈做刑部侍郎，给皇帝递了一封《论佛骨表》。读诗的第一句，先把“一封”翻开，就能看见他为什么料到自己可能惹来大祸。[fo][blue]",
+      "他在奏表里细写一件事。百姓看见天子这样隆重地迎奉，恐怕争着仿效，有人散尽钱财，荒了生业，甚至伤害自己的身体来表示虔诚。皇帝的举动会怎样传到寻常人家，正是韩愈当面劝阻的理由之一。[fo][ning]",
+      "表的末尾把话说到了自己身上。他请皇帝处置佛骨，倘若因此招来灾祸，愿落在自己头上。读回诗里，早晨呈上去的“一封”，傍晚换来“八千”里路。离开朝廷有多快，赶到潮州就有多远。[fo][blue]",
+      "韩愈在奏表里引了孔子一句“敬鬼神而远之”。再往《论语》里多读半句，原来是樊迟问怎样才算有智慧。孔子先答“务民之义”，把人间该做的事尽力做好，再说对鬼神存敬意、保持距离。[fo][lun]",
+      "他又在《原道》里把仁和义放在开头，沿着尧、舜、禹、汤、文王、武王、周公，一路说到孔子、孟子。写到孟子去世，他忧虑地说，传承从此中断。这是韩愈自己为儒家之道梳理的来路，他据此和佛、老之学分界。[dao]",
+      "这样一位读书人站到皇帝面前，认为守住这条传承是自己的责任。诗里“欲为圣朝除弊事”，短短一个“弊”字，背后有他一向坚持的主张，也有他对眼前百姓的忧虑。[dao][fo][ning][blue]",
+      "“肯将衰朽惜残年”，是反问，我怎么会为保全自己而不说话？隔了一句又问“家何在”。这回是真的望不见。身后的秦岭，云横在半山。面前的蓝关，大雪拥住去路，马也停了。[blue]",
+      "直到“知汝远来”，才听清这首诗是给谁的。侄孙韩湘赶来了。可以交给亲人的话，和写给皇帝的又不同。想到潮州远在岭南，他甚至担心自己回不来了，要把身后事都托给这位晚辈。[blue]",
+      "新选唐诗中，紧接蓝关风雪的是四年后写给张籍的《早春》。那个嘱咐侄孙收骨的人，后来真到了潮州，做了刺史，还为偿债失去自由的人想过办法。再往后，他又能在长安的小雨里，招呼老友出门看草色了。[ciShu][mapHanChao][rain2]"
     ],
     "related": [
       "zaochun",
       "jiangxue"
-    ]
+    ],
+    "sections": [
+      {
+        "at": 1,
+        "title": "一封信，为什么会惊动皇帝"
+      },
+      {
+        "at": 4,
+        "title": "这位官员，怎样读《论语》"
+      },
+      {
+        "at": 7,
+        "title": "雪落在蓝关，话说给家里人"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "qiu",
+        "at": 3,
+        "kind": "逐篇导赏",
+        "source": "blue"
+      },
+      {
+        "book": "cishu",
+        "at": 9,
+        "kind": "选本对照",
+        "source": "ciShu"
+      }
+    ],
+    "companions": {
+      "早春": "zaochun"
+    }
   },
   {
     "id": "zaochun",
@@ -2813,7 +3265,8 @@ const POEMS = [
     "src": "grass",
     "aliases": [
       "初春小雨",
-      "早春呈水部张十八员外二首其一"
+      "早春呈水部张十八员外二首其一",
+      "早春"
     ],
     "lines": [
       "天街小雨润如酥，草色遥看近却无。",
@@ -2826,14 +3279,42 @@ const POEMS = [
       "“绝胜”是远远胜过。“皇都”指长安，“烟柳”写柳色已经浓得如烟。[rain2]"
     ],
     "reading": [
-      "想看清一株草，当然要走近些。可韩愈要写的是一片“草色”。小雨刚过，稀疏的草芽才从土里探出一点，远远望去，绿色连成了片。走到脚边，每一株都还太细，那层颜色反倒散了。[rain2][lishan]",
-      "等到柳色如烟，满城都是，再不会有这番忽隐忽现的景象。“最是”“绝胜”两个分量很重的词，偏偏都给了这一抹最淡的绿。[rain2]",
-      "这份偏爱还有一位特定的收信人。长庆三年（823），韩愈把两首早春诗送给在水部任职的朋友张籍。题里的“十八”是他的排行。翻到第二首，开头就是劝朋友别拿官忙、年长作推辞。[rain2][grass]",
-      "“凭君先到江头看，柳色如今深未深。”原来这两首诗读到最后，竟成了一次邀约。早春好在哪里，得趁柳色还浅，亲自到江边看一看。[grass][lishan]"
+      "想看清一株草，得走近。想看清一片草色呢？韩愈说，往后退几步试试。更有意思的是，他费了这么多口舌讲草色，原来还等着一位老朋友肯出门。[rain2][grass][lishan]",
+      "“天街”是京城里的街道。“酥”是酥油，拿来比初春的小雨，写的是那一点细密的滋润。雨落下去，地面有了湿意，眼前才刚刚泛出一层淡绿。[rain2]",
+      "走到脚边，土还是土，草芽才探出一点点，彼此还隔着好些空地。远远看过去，那些散在各处的绿点才汇成了看得出颜色的一片。于是奇怪的事发生了。认得出一棵棵草的时候，反倒看不见刚才的草色了。[rain2][lishan]",
+      "“遥看近却无”念起来只要一眨眼的工夫。可要是从远处走到近处，再回头呢？短短一句，得换两个地方才能看全。这也是为什么，诗人真要朋友自己走一趟。[rain2][grass]",
+      "等到暮春柳条繁密，远近都是一片烟绿，再也不会有这种若有若无的时刻了。一个“满”字，恰好和眼下近看时的“无”字相对。韩愈把一年里最好的时候，选在了春天最容易被人错过的时候。[rain2]",
+      "说起这点极淡的颜色，他用了两处很重的口气。“最是”，把一年都比过了。“绝胜”，连满城最惹人注目的烟柳也得排到后面去。这样极力分说，究竟想说动谁呢？[rain2][lishan]",
+      "题里“水部”是衙署，“员外”是官职员外郎，“十八”是排行。这位老朋友名叫张籍，也是诗人。长庆三年，也就是823年，韩愈给他写的是一组两首早春诗。[rain2][grass]",
+      "把新选本里相隔一篇的《调张籍》也找出来。还是给这个朋友写诗，韩愈起头便推崇李白和杜甫，说他们的文章“光焰万丈长”。他想象自己长出翅膀去追寻两位前辈，到末尾，还要招呼朋友一道往高空飞。[ciShu][hanTiao][gmMaking]",
+      "这一回，他约朋友去的地方，近得多了。翻到早春第二首，“莫道官忙身老大，即无年少逐春心”。先别说事情忙、年纪大，难道当年追着春天跑的兴致，真的都丢掉了？这一年离韩愈去世只剩一年。[grass][rain2]",
+      "“凭君先到江头看，柳色如今深未深。”第一首是我看见了，第二首就轮到你去看。前面把草色说得那样肯定，临了却留一个问句，等着张籍走到江边，回来告诉他。[grass][lishan][rain2]"
     ],
     "related": [
       "languan",
       "xilin"
+    ],
+    "sections": [
+      {
+        "at": 1,
+        "title": "早春的绿色，站在哪儿看"
+      },
+      {
+        "at": 4,
+        "title": "为什么催得这样急"
+      },
+      {
+        "at": 7,
+        "title": "从天上追李杜，到江头看柳树"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "cishu",
+        "at": 7,
+        "kind": "选本对照",
+        "source": "ciShu"
+      }
     ]
   },
   {
@@ -2854,7 +3335,7 @@ const POEMS = [
       "白头搔更短，浑欲不胜簪。"
     ],
     "quote": "烽火连三月，家书抵万金",
-    "question": "长安春草茂盛，杜甫看见了什么？",
+    "question": "一封值“万金”的家书，会写些什么？",
     "focus": [
       "“国”在这里指国都长安。“深”形容草木茂盛，也让人想到城中少有行人。[spring][sima]",
       "“感时”是感伤时局，“恨别”是怅恨离别。花与鸟原本是春天最能娱人的景物。[spring]",
@@ -2862,15 +3343,46 @@ const POEMS = [
       "“搔”是用手抓挠。“簪”用来固定发髻。“不胜簪”是头发稀少得几乎插不住簪子。[spring]"
     ],
     "reading": [
+      "杜甫后来真写过一首《得家书》。信里有件让人松一口气的事，只有五个字，“熊儿幸无恙”。儿子平安。再往前翻几个月，才知道这样一句话，为什么要拿万金来换。[duLetter][spring]",
       "春天来了，草木长得深密。倘若把这句诗放在山野，眼前尽可以是一片好春光。杜甫用的却是一个“城”字。这是长安，往日车马行人来往的地方。[spring][sima]",
-      "安史之乱中，长安陷落。杜甫把家人安顿在鄜州，自己北上途中被俘，困在城里。至德二载（757）春天，他和家人仍分在两地。[changan]",
-      "司马光谈诗的言外之意，特意举了这一联。说山河还在，言外便要问还有什么留得住。写草木深，读者会想到人迹的稀少。再接着听鸟看花，原本最能让人欣喜的声色，落在一个忧时念家的人心里，竟惹出了泪水和惊悸。[sima][spring]",
-      "于是有了那封价值万金的家书。开头望的是一座都城，到这里，牵挂落在远方一家人的安危。结尾连远望也停了，只剩下手搔白发的动作。忧思有多深，看簪子还能不能插住就知道了。[spring]"
+      "安史之乱中，长安陷落。杜甫把妻儿安顿在鄜州，独自去投奔在灵武即位的唐肃宗，半路被叛军俘获，反给带回长安。上年秋天写《月夜》，他想的是鄜州的窗前。到了至德二载的春天，隔着一个冬天，家人依旧在远方。[changan][pYueye][spring]",
+      "一座都城要用什么来写？宫殿、街市、衣冠车马，这里一样都没有。司马光读到“山河在”，偏从这个“在”字里读出了许多不在的东西。下句“草木深”，又让人想到，这些草原本要被多少双来往的脚踩在脚下。[sima][spring]",
+      "春天能带回来的是花和鸟。眼前有花，耳边有鸟，眼泪还是落下来，心还会猛地一惊。“感时”指向都城的变故，“恨别”指向自己的家。写在同一联里，外面一场仗怎样过成一个人的日子，就清楚了。[spring][sima]",
+      "诗把“烽火”与“家书”放在对面。军情靠烽火传递，亲人却连一句平安也难捎到。一个写接连不断，一个写稀少到没法估价。“三月”和“万金”，一个数日子，一个估价钱，两头都牵着对家人的惦念。[spring][changan]",
+      "冯至给杜甫作传，让散在诗集里的日子互相作证。沿这条线索再读《述怀》，杜甫已穿着麻鞋逃到凤翔，见到了皇帝，也有了左拾遗的官职。终于可以往家里寄信了，心里却在问，一家人还在不在。[fengRead][duFamily]",
+      "《得家书》接着写托过路的人来往传信。诗中一一叫出熊儿、骥子的小名。它让人听见《春望》里没有响起的回答。再到《羌村》，回家的人站在门前，妻儿看见他，先吃了一惊，定下神来才擦眼泪。[duLetter][duFamily]",
+      "后来的这些好消息，写《春望》时还没有。杜甫没让这首诗结束在“万金”那样大的数目上。他抬手搔头，发觉白头发已经稀短得快要插不住簪子了。开篇的山河那么大，收尾只剩一枚小小的发簪。[spring]",
+      "把两处春天的生长放到一块儿看。城里的草木在一天天长深，盼信人的头发却一天天短少。从“深”读到“短”，同一个春天，在城里和人身上留下了两样痕迹。[spring][sima]"
     ],
     "related": [
       "wenguanjun",
       "congjun"
-    ]
+    ],
+    "sections": [
+      {
+        "at": 1,
+        "title": "长安还剩下什么"
+      },
+      {
+        "at": 4,
+        "title": "从看花听鸟到等一封信"
+      },
+      {
+        "at": 8,
+        "title": "从一座城写到一枚发簪"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "dufu",
+        "at": 6,
+        "kind": "读法延伸",
+        "source": "fengRead"
+      }
+    ],
+    "companions": {
+      "月夜": "yueye"
+    }
   },
   {
     "id": "wenguanjun",
@@ -2897,15 +3409,60 @@ const POEMS = [
       "“即从”“便下”一气连过四处地名，是诗人在梓州想象的归途。[victory][zi]"
     ],
     "reading": [
-      "一首写“喜欲狂”的诗，最先让人看见的却是湿透的衣裳。广德元年（763），安史之乱接近尾声，流寓蜀地梓州的杜甫听到了官军收复失地的消息。[victory][zi]",
+      "听到可以回家的消息，杜甫先哭了，回过头去看看家人，又高兴得把书随手一卷。等到一口气念完最后两句，人还在四川，心里那条船已经快到洛阳了。[victory][zi]",
+      "题目里的河南河北，得把黄河放回去看。所说的是黄河以南、以北的失地。开篇又提了两处更小的地方，“蓟北”是收复的北方地区，“剑外”是剑门关以南，是听到消息的人所在的蜀地。两头隔得这样远，中间只放了一个“传”字。[victory][zi]",
+      "为什么听到捷报的地方是梓州？杜甫在成都本有一间草堂。前一年，他送严武出川，遇上成都兵乱，辗转东川。《杜甫传》在“成都草堂”后专列一章“再度流亡”，这首写“喜欲狂”的诗，恰好写在这一段流离中。[mapDutheory][mapYanPoems][fengChapters]",
       "一边是“忽传”，一边是“初闻”。消息来得快，积在心里的却是多年的离乱。人还来不及说话，眼泪已经落下来。这是喜极而泣，也是一路颠沛之后的悲喜交集。[zi]",
-      "接下来他回过头去。“妻子”在这里包括孩子，他先要看看同受漂泊之苦的一家人。见愁容消了，手里的诗书也顾不上细收，随便一卷，就想放声唱起歌来。[zi]",
-      "真要动身，前面还有漫长的水陆行程。诗里只用“即从”“便下”，便把巴峡、巫峡、襄阳、洛阳接在了一起。身体还在梓州，心里已经走完了归程。[victory][zi]"
+      "几年前困在长安，杜甫要看妻儿，只能在《月夜》里想象他们。又过一个春天，他在《春望》里为等一封家书急白了头。到梓州，虽然又一次没能安居，全家人却在一起了。诗里只须一个“却看”，就能看见家人的脸。[pYueye][spring][victory]",
+      "“妻子”在这里包括孩子。“愁何在”是个问句，回答就在眼前。连日来挂在这几张脸上的愁容忽然找不到了。再看诗人的手，书平时该一卷卷收好，眼下哪里还有这份耐心，一个“漫”字，卷得又快又随意。[zi][victory]",
+      "他想在大白天放开嗓子唱，痛痛快快喝酒。这里很容易误读一个词。“青春”指的是明丽的春光。过了这么多年的苦日子，难得山水也来帮忙，回家的路有整个春天相伴。[victory][zi]",
+      "先沿水路看巴峡、巫峡，再望向襄阳和洛阳。前面有峡要穿，后面还得转向北方。把“即从”“便下”几个字念快些，险阻和转折便全都省过去了。末联一气报出四个地方，连停下来打点行装的空隙都没有。[victory][zi]",
+      "读康震讲的《早发白帝城》，能看到另一条轻舟。李白让两岸的猿声还没停，船就过了万重山。杜甫这里更快，他连船都还没登，只凭两个连着往下说的句子，就把一趟归程走完了。[baiKang][victory]",
+      "诗里走得这样快，日子却慢得多。到了第二年春天，杜甫回去的是成都草堂。几年后他才出峡，又在江陵、公安、岳阳辗转。那满纸的欢喜依然是真的，正因为在消息到来的这一刻，他又能相信，回家是件可以马上去做的事。[mapDutheory][mapDuYue][mapGongan][zi]"
     ],
     "related": [
       "chunwang",
       "congjun"
-    ]
+    ],
+    "sections": [
+      {
+        "at": 1,
+        "title": "消息是从哪里传来的"
+      },
+      {
+        "at": 4,
+        "title": "先回过头，再卷起书"
+      },
+      {
+        "at": 7,
+        "title": "地图上的四个地名"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "dufu",
+        "at": 2,
+        "kind": "目录延读",
+        "source": "fengChapters"
+      },
+      {
+        "book": "qiu",
+        "at": 5,
+        "kind": "逐篇导赏",
+        "source": "victory"
+      },
+      {
+        "book": "kang",
+        "at": 8,
+        "kind": "读法延伸",
+        "source": "baiKang"
+      }
+    ],
+    "companions": {
+      "月夜": "yueye",
+      "春望": "chunwang",
+      "早发白帝城": "baidi"
+    }
   },
   {
     "id": "dingfengbo",
@@ -2941,14 +3498,42 @@ const POEMS = [
       "末句对举“风雨”和“晴”，把面对天气的态度推及人生的得失。[ding]"
     ],
     "reading": [
-      "词前有一篇小序，把事情的结局先告诉了读者。三月七日，沙湖路上遇雨，雨具已被带到前头去了。同行的人淋得狼狈，过了一会儿，天果然放晴。[ding]",
-      "这一年是元丰五年（1082），苏轼因乌台诗案贬到黄州，正过着与从前很不一样的日子。弟弟苏辙写他穿着草鞋，同乡间老人往来。苏轼自己也记过，黄州东南三十里有个沙湖，他曾去那里看田。[suMem][shahu][ding]",
-      "再听那阵“穿林打叶声”，雨点分明打得很响。说一声“莫听”，他给自己换了个走法，吟咏着，慢慢走。词写到“任平生”，这条路才从眼前的一小段，伸展到人的一生。[ding]",
-      "雨过之后，他也会觉得冷，见了斜阳也觉得亲切。最耐人寻味的地方在“回首”。方才还身在雨中，此刻已经能回过头去看那段路了。倘若还有个“晴”字值得一直盼着，人的心便仍悬在天气上。连“晴”也放下了，回看一路的得意和失意，便都能坦然相对。[ding]"
+      "苏轼说雨具已经被带到前头去了，一群人都淋了雨。怎么转眼就有了“一蓑烟雨”，他从哪儿变出一件蓑衣来？整首词最要紧的一步，也许就藏在这件没带在身边的雨衣里。[ding][yeWind]",
+      "元丰五年，也就是1082年，苏轼在黄州。此前他因诗文获罪，被关进御史台的监狱，出来后贬为黄州团练副使。弟弟苏辙后来记下他那时的模样，包着头巾、穿着草鞋，和种田的老人一道在山谷间来往。[suMem][ding]",
+      "他在黄州东坡筑屋，自号东坡居士。在另一篇短文《游沙湖》里，他还说起黄州东南三十里有个沙湖，自己在那一带买田，曾经去看过田地。沙湖这两个字，通到他在黄州重新安顿下来的日子。[suMem][shahu]",
+      "三月初七这一天，小序只记了一件小事。路上遇雨，雨具先走了，同行的人都很狼狈，只有他自己不觉得。开口写词之前，他甚至把天气的结局也告诉了我们，过了一会儿，天晴了。[ding]",
+      "“莫听穿林打叶声”，能说出雨穿过林木、打在叶子上，可见他听得很清楚。只是，听见这么急的雨，脚下就一定也要跟着急吗？“何妨”，何不出声吟咏，照自己的步子慢慢走。[ding][yeWind]",
+      "马跑得比人快，怎么竹杖、草鞋倒“轻胜马”？想想他在黄州的日子。没有马，一样可以穿草鞋走路。自己决定怎么走，便有一份不必依赖坐骑的轻快。那句短短的“谁怕”，就从脚下生出来了。[yeWind][suMem][ding]",
+      "读到“一蓑”，小序里明明说雨具不在身边。叶嘉莹讲到这里，提起常年在烟雨中讨生活的渔人。一身蓑衣，风来雨来，日子照常过。从“徐行”说到“平生”，这一场阵雨才有了他准备怎样过一辈子的意思。[yeWind][ding]",
+      "身上却实实在在感到了凉意。春风吹得酒意散了，单独停两个字，“微冷”。再抬头，山上斜斜照来一片阳光。一个“迎”字，好像过路人还没走到跟前，太阳已经来接他了。[ding][yeWind]",
+      "照小序写到这里，事情就算讲完了。可苏轼还要“回首”。刚才身在雨中，只顾脚下怎样走。现在回过头，那片风雨和这片晴光，都已是他走过的路上的事。[ding][yeWind]",
+      "倘若只说“也无风雨”，那是盼着坏天气过去。再添一句“也无晴”，连好天气也不必苦等了。还记得起头那个“徐行”吗？他能从容地往前走，早在太阳出来以前。[yeWind][ding]"
     ],
     "related": [
       "xilin",
       "jiangxue"
+    ],
+    "sections": [
+      {
+        "at": 1,
+        "title": "沙湖道上，一个穿草鞋的官员"
+      },
+      {
+        "at": 4,
+        "title": "从“莫听”到“任平生”"
+      },
+      {
+        "at": 7,
+        "title": "等天真晴了，再回头"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "shiqi",
+        "at": 6,
+        "kind": "作者另文",
+        "source": "yeWind"
+      }
     ]
   },
   {
@@ -2972,14 +3557,42 @@ const POEMS = [
       "“缘”意为因为。“此山”回指上句庐山，点出看山人自己也在山中。[lu]"
     ],
     "reading": [
-      "刚进庐山，苏轼先起了个念头，索性不作诗了。照他在游记里的说法，满眼山谷奇秀，光是看就已经应接不暇。没过多久，他便破了例，一首接着一首地写起来。[suYou]",
-      "元丰七年（1084），苏轼从黄州改赴汝州，途中游庐山。他自己记下，在山中往来十多天，最后与友人同游西林，才有了这首题壁诗。[lu][suYou]",
-      "读第一句，山始终在那里，看山的人却在移动。正面望去绵延成岭，转到侧面，高峰就显了出来。远近、高低再一换，眼前所得又各有不同。[west][lu]",
-      "末句把看山的人也放进了画面。身在山中，才看得到这么多面貌，也正因身在其中，每一次看见的都有位置的限制。从这里读出身在局中难见全局的道理，前两句写过的每一步就都有了用处。[lu]"
+      "苏轼进庐山，本来打算一首诗也不写。等他出山，已经写了好几首。最奇的是，刚来时他还高兴地说，真的是庐山啊！走了十多天，临了竟说“不识”。[suYou][lu]",
+      "1084年，苏轼离开贬居几年的黄州，改赴汝州，途中到了庐山。他在游记里交代了不想写诗的理由。第一次见到这样奇秀的山谷，光是看，已经应接不暇了。[lu][suYou]",
+      "不料刚进山，僧人和俗人都在说“苏子瞻来矣”。他自己拄着青竹杖，脚穿草鞋，在深山里还这么容易被认出来。这一件小事倒先引出一首诗，末尾笑说“人人识故侯”。[suYou]",
+      "别人都认得他，他和青山却还生疏。接着写的诗里，一首想同庐山做熟人，一首高兴地说“如今不是梦，真个是庐山”。一路念到这里，最后那句“不识庐山真面目”就更叫人好奇了。[suYou][west]",
+      "苏轼在山南往来十多天，看过许多胜景，还专挑漱玉亭、三峡桥写诗。最后和友人同游西林，才写下这首题壁诗。那两句横看侧看的话，前面真有好几天不停地走、不停地看。[suYou][lu]",
+      "正对着一片相连的山体，绵延起伏，是岭。沿着山脚转过去，换到侧面，耸起来的又像一座峰。山没有跟着人移动，可刚刚看见的那条长长的轮廓，到这里就变了。[west][lu]",
+      "翻到《记游庐山》，苏轼记下的第二句读作“到处看山了不同”。我们熟悉的“远近高低各不同”，把“到处”展开了。退远一点，走近一点，登上高处，再下到谷底，随便换一处，都有新发现。[suYou][west][lu]",
+      "前两句每一次都看得很清楚，为什么到第三句反而说“不识”？看见山岭的那一刻，恰好看不到转过身后才显出的山峰。从眼下的位置看得再仔细，也只能看见整座山的一部分。[lu][west]",
+      "“只缘身在此山中”，到这里才把看山人的身体也放进风景里。他站在哪里，既决定了他能看见什么，也决定了什么暂时看不见。人们后来用这两句说身在局中难见全局，道理正是从脚下一步步走出来的。[lu]",
+      "回到入山那天，“人人识故侯”。到游记最后，却是这位人人都认得的客人，承认自己还认不全朝夕相处的庐山。山没有看完，他的庐山诗倒真的在这一首停了笔。[suYou][west]"
     ],
     "related": [
       "dingfengbo",
       "zaochun"
+    ],
+    "sections": [
+      {
+        "at": 1,
+        "title": "头一回破例，是因为有人认出了他"
+      },
+      {
+        "at": 4,
+        "title": "试着往旁边走几步"
+      },
+      {
+        "at": 7,
+        "title": "最后才发现，画里还有看山的人"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "qiu",
+        "at": 7,
+        "kind": "逐篇导赏",
+        "source": "lu"
+      }
     ]
   },
   {
@@ -3010,22 +3623,62 @@ const POEMS = [
     "quote": "醉里挑灯看剑，梦回吹角连营",
     "question": "一首“壮词”，为何用五个字收住？",
     "focus": [
-      "题中的陈同甫就是陈亮。“挑灯”指拨亮灯火，“连营”指一座接一座的军营。[xinPoem][dream]",
+      "题中的陈同甫就是陈亮。“挑灯”是拨亮灯火。“梦回”有梦中重返和梦醒两种讲法。“连营”是一座座相连的军营。[xinPoem][dream]",
       "“炙”是烤肉。“八百里”一说用名牛八百里驳的典故。“五十弦”在这里写军中奏乐。[xinPoem]",
       "“沙场”指操练或作战的场地。“点兵”是检阅军队。[xinPoem]",
       "“的卢”读 dì lú，是传说中刘备的坐骑。“霹雳”比喻拉弓放箭时的巨响。[horse][xinPoem]",
       "“天下事”在词里指收复中原。“生前身后”从在世一直说到身后。[xinPoem]",
-      "“可怜”在此作可惜解。梦里的功业写得越满，这五个字就越显沉重。[dream]"
+      "“可怜”在此作可惜解。一连九句写到功成名就，末了五个字忽然提起白发。[dream][guBattle]"
     ],
     "reading": [
-      "题里特地点出一个“壮”字。收信人陈亮和辛弃疾一样，关心的是怎样恢复中原。词开篇却把人放在一盏灯下，喝了酒，拨亮灯芯，拿起剑来看。[dream][xinPoem]",
-      "握剑的人确实上过战场。年轻时，辛弃疾在耿京军中任掌书记。奉命南下联络宋廷后，听说耿京被害，他曾与同伴直入金营，捉回叛将张安国。后来，他又把自己对南北形势和用兵的看法写成奏议。[xinHist]",
-      "填这首词时，他正闲居。手里的剑只能看，一入梦，四周便响起了军号。分肉，奏乐，秋日点兵，马快弓响。词从上片跨进下片，梦也没有断，一直写到收复中原、功成名就。[dream][xinPoem]",
-      "读到“可怜白发生”，才又回到灯下。前面那一长串动作，似乎已足够做完一生的大事。落在眼前的，却只有头上新添的白发。这首寄给知己的“壮词”，最重的一声叹息，到末了才听见。[dream]"
+      "有人喝了酒，挑亮油灯，端详自己的剑。下一刻，一座接一座的军营都吹响了号角。只隔了六个字，这个人怎么就从一间屋子回到了千军万马中间？得先看看他把这首词寄给了谁。[xinPoem][dream]",
+      "题里写着“为陈同甫赋壮词以寄之”。陈同甫就是陈亮。两个人关心的都是南宋怎样收复失去的北方土地。把收信人放回题目里，“壮”就有一个懂得它的人来听。[xinPoem][dream][yeGuide]",
+      "在另一首《贺新郎》的序里，辛弃疾写过陈亮来访。朋友住了十天，一道游鹅湖。分别第二天，他还想往前追，走到鹭鸶林，雪深路滑，只得停下。读到“寄之”，可以想见他们分手后，还有多少未尽的话。[mapXinSong]",
+      "握剑的人确实上过战场。年轻时，辛弃疾在耿京军中任掌书记。奉命南下联络宋廷，返程才知耿京被杀。他约同伴直入金营，把正在与金将饮酒的叛将张安国捉了回来。如今闲居，灯芯拨亮了，手里的剑只用得上一个“看”字。[xinHist][dream]",
+      "“梦回”可以听成梦中重回军营，也有注家解作梦醒，眼前仿佛还响着军号。不管在哪一个字上分开梦和醒，读下去，声音已把我们从灯下带到了军营。[dream][xinPoem]",
+      "“八百里”有一种讲法，指古书里一头叫八百里驳的名牛。这里分给部下的是烤牛肉。“五十弦”由古瑟写到军中乐器。牛肉分下去，边地的乐声奏起来，我们看见的是秋天整军点兵的沙场上。[xinPoem]",
+      "换到下阕也没歇一下。战马飞奔，快得像传说中载着刘备跃过溪涧的那匹“的卢”。弓弦一响，像炸雷。从出兵直到“了却”“赢得”，九句之间，一生最想做成的事、身后想留下的名声，都像已经到手了。[horse][dream][guBattle]",
+      "顾随读到末句，有个不肯轻易放过的问题。“可怜白发生”，是事情还没做成，白发已生，还是事情全做成了，回头才发现人已经老了？两种念法，前面九句跟着全变了。[guBattle]",
+      "若把前面当成一场梦，梦里有功业，醒来只有一盏灯和新添的白发。即使顺着第二种读法，姑且让他在想象中赢得一切，连营的军号、飞奔的快马，也追不回已经过去的年月。[guBattle][dream]",
+      "《人间词话》说，学辛弃疾的人容易学到外表的粗犷，最难学的是其中的性情。试把最后五字遮住，号角、战马、霹雳，一样不少。可是那位曾经冲进敌营、如今只能挑灯看剑的人，就少了最难向朋友说的那一面。[guoci][xinHist][guBattle]"
     ],
     "related": [
       "chounuer",
       "congjun"
+    ],
+    "sections": [
+      {
+        "at": 1,
+        "title": "两个会谈兵的朋友"
+      },
+      {
+        "at": 4,
+        "title": "从一盏灯到连营号角"
+      },
+      {
+        "at": 7,
+        "title": "白发生在功成之前，还是之后"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "shiqi",
+        "at": 1,
+        "kind": "读法延伸",
+        "source": "yeGuide"
+      },
+      {
+        "book": "qiu",
+        "at": 5,
+        "kind": "逐篇导赏",
+        "source": "xinPoem"
+      },
+      {
+        "book": "renjian",
+        "at": 9,
+        "kind": "读法延伸",
+        "source": "guoci"
+      }
     ]
   },
   {
@@ -3057,14 +3710,55 @@ const POEMS = [
       "“却道”是转而说。两次“欲说还休”之后，说出口的只有天气。[autumn]"
     ],
     "reading": [
-      "上片的“爱上层楼”重复了两遍。第一遍只见一个少年喜欢登高，第二遍才知道，他还要为写新词找一点愁。心里没多少愁，嘴上倒说个不停。[autumn]",
-      "下片也有一句重复。辛弃疾被罢职后退居上饶带湖，常走博山这条路。此前他带过兵，也曾向朝廷谈恢复中原的方略。退下来以后，放在心上的事并没有就此了结。[xinLife][xinHist][autumn]",
-      "从“不识”到“识尽”，分量都压在这个“尽”字上。要说的太多，从哪里说起？“欲说还休”说了一遍，又停了一遍。好容易等到他开口，听见的竟是一句再寻常不过的秋凉。[autumn]",
-      "回头看上片，少年要借登楼来找愁。到下片，连说天气都让人听出了愁。两段用的几乎是同一副句式，人的阅历已经走得很远。[autumn]"
+      "少年还不大懂得什么叫愁，倒能郑重其事地填一首愁词。许多年后，他有满肚子话，张了两次口，最后只说，天凉了。为什么年少时说得出，长大了反倒不肯说？[autumn]",
+      "题目里还有“书博山道中壁”几个字。照着词题找，眼前该是博山路上的一面墙。辛弃疾把词写到墙上，开头却把我们带到少年时爱上的高楼。眼下写词的人，正在回想自己当年怎样学着写词。[autumn]",
+      "古人登高，望见故乡远，想到年华老，常常就有诗可写。少年也想试试。头一回念“爱上层楼”，只当他喜欢登高。原句又来一遍，紧跟着才道出缘由，他还要为新词找些可写的心事。[autumn]",
+      "叶嘉莹讲南唐词人冯延巳时，恰好提到这位少年。冯延巳写风吹进薄衣，冷得贴到了皮肤上。那股寒意怎样来的，读的人也跟着觉到了。回看辛弃疾写的少年，楼已经登了，词也要填了，他那份愁究竟是什么滋味呢。[yeFeng][autumn]",
+      "“强”读 qiǎng，勉强的意思。还没尝过，就得先装出个愁的样子来。说到“而今”，回头看少年的这个人，只用“识尽”两个字，就把中间那些年的日子都带了过去。[autumn]",
+      "辛弃疾生在金人统治下的北方，年轻时投身耿京的队伍，后来南归。到了南宋，他也认真想过如何用兵。南北双方各有什么长短，哪些地方要紧，他曾写成《美芹十论》《九议》等奏给朝廷。[xinHist][xinLife]",
+      "《宋史》记下的结果很短，当时和议刚定，他的主张未能实行。后来一度被罢职，退居上饶带湖，常往博山一带去。登高、写词的兴致还在，眼前已多了少年时没经历过的事。[xinHist][autumn]",
+      "读那两段相同长度的词，上下只隔一行。真从少年走到“而今”，中间却有起兵、渡江、上书、去职。墙上没有把它们逐一写出来，一个“尽”字，已经比“识得”多了太多滋味。[autumn][xinHist]",
+      "“欲说还休”第一次出现，到“休”就停。隔一口气，同样四个字又从“欲说”起头。好像刚下定决心再试一次，话到嘴边，仍旧停住。上面重复两次，是赶着要写。下面重复两次，竟一句也没说成。[autumn]",
+      "王国维写《人间词话》，说喜怒哀乐也能成为词中的境界，难处在把感情写得真切。拿这一点来试读末句，若把“天凉好个秋”改成我实在很愁，意思很直白，两次想说又止住的样子却没了。[guoci][autumn]",
+      "好容易开口，他只说了天气。少年时候写了一个“愁”字，究竟愁什么，自己也不清楚。而今没说愁，只说这一阵真切的秋凉，倒叫人听出了那两次停顿里有多少话。[autumn][yeFeng]"
     ],
     "related": [
       "pozhenzi",
       "dingfengbo"
+    ],
+    "sections": [
+      {
+        "at": 1,
+        "title": "少年为什么登楼"
+      },
+      {
+        "at": 5,
+        "title": "在“不识”和“识尽”之间"
+      },
+      {
+        "at": 8,
+        "title": "把那句话停在嘴边"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "shiqi",
+        "at": 3,
+        "kind": "作者另文",
+        "source": "yeFeng"
+      },
+      {
+        "book": "qiu",
+        "at": 6,
+        "kind": "逐篇导赏",
+        "source": "autumn"
+      },
+      {
+        "book": "renjian",
+        "at": 9,
+        "kind": "读法延伸",
+        "source": "guoci"
+      }
     ]
   },
   {
@@ -3103,14 +3797,42 @@ const POEMS = [
       "这份古辞写作“东向看”。直到走出门去，才直接写老兵落泪。[y25][home]"
     ],
     "reading": [
-      "十五岁离家，八十岁才获准回来。漫长的军旅只占了十个字。诗把余下的篇幅留给了归来以后，留给老兵问的一句话，“家中有阿谁？”[y25][home]",
-      "乡里人没有报出一个名字，只指给他看，松柏下，有一座又一座的坟。再往家里走，兔子钻进墙洞，野鸡从梁上飞起。院子和井边倒有谷有菜，那个“旅”字却说明，已经没有人播种照料了。[home][homeless]",
-      "老人动手舂谷、采葵，做好了一顿饭。于是那句“阿谁”又回来了。路上问的是家里还有谁，现在问的是羹饭能给谁吃。到这里，他才走出门去，落下眼泪。[y25][home]",
-      "这首古辞收入《乐府诗集》卷二十五的《紫骝马歌辞》，编者所引《古今乐录》特意标出“十五从军征”以下是古诗。通常归入汉乐府，确切写作年代难定。诗里没有交代哪一场战事，读者却从这一顿无人同吃的饭里，看到了久战留给一个家的后果。[y25][home]"
+      "路上见到同乡，老人第一句话就问，家里还有谁？到了家，生了火，做好一顿饭，他又问了一遍“谁”。这一次，身边已经没有人能回答他了。[y25][home]",
+      "“十五从军征，八十始得归。”十五岁还是个少年，再看他已是老人。中间整整六十五年，打过什么仗，去过什么地方，一个字也没有写。所有的等待，都落在一个“始”字上。直到这时，他才得以回家。[home][y25]",
+      "在《乐府诗集》里，这首诗收在《紫骝马歌辞》名下。紧挨在它前面的几句，正好写高树落叶，被风吹出几千里，问何时能回到从前的地方。再往下读，才是这位要回老家的军人。[y25]",
+      "编书的人特意引旧书记载，标出从“十五从军征”起，是一篇古诗。今天常把它归入汉乐府，确切作年难定。六十五年是歌辞给这个人的漫长一生，读不出哪一场战役，也不能拿来算当时每个士兵服役多久。[y25][home]",
+      "老人问的是人。同乡让他往远处看，“遥看是君家”。指给他的方向上，先望见松树、柏树，再望见一座挨着一座的坟。“累累”两个字，替同乡答了那句难开口的话。[home][y25]",
+      "再走近些，屋子里有动静了。一只兔子从原来给狗出入的小洞钻进去，一只野鸡从屋梁上飞起来。本来是家养的狗、鸡该在的地方，如今安安稳稳住进了野物。[home][homeless]",
+      "院中还有谷，井边还有葵。诗人怕我们以为家里有人照料，连用了两个“旅”字。旅谷、旅葵，都是没人种，自己长出来的。屋、院、井一处一处看过去，到处都在回答他那句“家中有阿谁”。[homeless][home]",
+      "从前有人在这里过日子，如今老人自己动起手来。把谷子放进臼里舂去皮，煮成饭，采下葵菜做成羹。前面写一生用了两句，这里光是说一顿饭怎样做好，也用了两句。[y25][homeless][home]",
+      "“羹饭一时熟”，两样都好了。“饴”在这里是给人吃。先前在路上，他想知道自己能见到谁。此刻手里有了热饭热汤，他想的却是能端给谁。[y25][home][homeless]",
+      "全诗到这里才写眼泪。他又走出门，向东望。离家那么久，好容易从门外走进来。等一顿本该全家人同吃的饭做好了，老人却又独自站到了门外。[y25][home]"
     ],
     "related": [
       "chunwang",
       "pozhenzi"
+    ],
+    "sections": [
+      {
+        "at": 1,
+        "title": "用十个字，走完六十五年"
+      },
+      {
+        "at": 4,
+        "title": "同乡没有报出一个名字"
+      },
+      {
+        "at": 7,
+        "title": "饭熟了，第二个“谁”才问出口"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "yuefuji",
+        "at": 2,
+        "kind": "原典",
+        "source": "y25"
+      }
     ]
   },
   {
@@ -3140,14 +3862,42 @@ const POEMS = [
       "最后两句仍是五个字一个节拍。东、西、南、北轮换，唱和时很容易接上前一句。[lotus]"
     ],
     "reading": [
-      "如果只为交代鱼儿在哪里，一句“鱼戏莲叶间”已经足够。可这首歌还要再唱四遍，每一遍只换掉最后一个字。[y26]",
-      "先看那片水面。“田田”说的是莲叶相连，长得茂密，正好到了采莲的时候。视线再从叶面落到水里，鱼从叶子底下穿行，一忽儿在东，一忽儿又到了西。[lotus]",
-      "把《江南》放回《乐府诗集》，它在“相和歌辞”一类里。试着按相和歌的一种唱法来读，前三句由一人唱起，后四句由众人接和。这样一来，“鱼戏莲叶”一出口，旁人就知道怎样接下去。[y26][lotus]",
-      "如此再读那四个方位字，眼前是鱼游来游去，耳边又多了人声的往复。开头只说可以采莲，到结尾，采莲人的快活已经在一声声应和里了。[lotus]"
+      "用一片莲叶挡住一条小鱼。你说它在哪里？在叶子下面，在左边，在右边？《江南》里的人说了五遍“鱼戏莲叶”，每回只换最后一个字，鱼就游到了别处。[y26][lotus]",
+      "开头看得真远，一开口就是“江南”。可说起这么大的地方，只挑了一件眼下正好能做的事。“可采莲”的“可”字，是说时节到了，可以下水采莲了。[lotus][y26]",
+      "哪里看得出时节到了？眼前就是“莲叶何田田”。“何”在这里是赞叹，多么茂密呀。叶子一片挨着一片，连到远处。刚才还在说整个江南，这时已经来到能看清莲叶的一片水面前。[lotus]",
+      "“莲叶”两个字接连出现。头一回在句首，说叶子长得怎么样。下一句“鱼戏莲叶间”，叶子挪到了后头。因为眼光又往下走了一层，从水上落到水里，那里有东西在动。[y26][lotus]",
+      "先把“间”字留下。“鱼戏莲叶间”，鱼儿在莲叶当中嬉游。到这里，地点、时节、眼前的动静，似乎都说完了。假使这只是报给远方人听的一句消息，讲到这里也就够了。[y26][lotus]",
+      "可要和小鱼一起玩，刚到“间”字，游戏才开始。先往东，下一回偏到相反的西。又往南，又往北。东和西是一对，南和北又是一对。每次开口的四个字都一样，到了第五个字，眼睛得赶快换个地方找。[lotus][y26]",
+      "再看看诗里选的那个动词。若只说“鱼游”，知道鱼换了位置。说“鱼戏”，一东一西、一南一北，就都有了玩耍的神气。刚才安安静静连成一片的莲叶，这时处处都像藏着小鱼。[lotus]",
+      "郭茂倩编《乐府诗集》，把《江南》放在“相和歌辞”里。卷首引用的旧书记载，这一类歌有的从街巷里传来，后来配上了丝弦和管乐。《江南可采莲》就在举出的例子里，篇后还标明魏晋时也曾演奏。[y26]",
+      "有一种读法，正好可以两个人试试。一个人领起前三句，先让大家看见莲叶和小鱼。另一个人从“东”开始接下去。四句的开头不用重新学，听过“鱼戏莲叶间”，谁都能接住下一句。[lotus]",
+      "诗从头到尾只说了一回“采莲”，连一个采莲人的模样都没画。可要是旁边的人也接进来，你提醒我看东，我又提醒你看西，水面上就有了人的应和，还有这一趟出门采莲的快活。[lotus][y26]"
     ],
     "related": [
       "congjun",
       "yuweng"
+    ],
+    "sections": [
+      {
+        "at": 1,
+        "title": "两句话，从江南走到一片叶子"
+      },
+      {
+        "at": 4,
+        "title": "鱼儿只换了一个字"
+      },
+      {
+        "at": 7,
+        "title": "如果旁边还有一个人"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "yuefuji",
+        "at": 7,
+        "kind": "原典",
+        "source": "y26"
+      }
     ]
   },
   {
@@ -3174,10 +3924,15 @@ const POEMS = [
       "“歧路”是分手的岔道，另本作“岐路”。“无为”即不要。话既说给友人，也连着上一句的“同”。[boCao][pShuzhou]"
     ],
     "reading": [
+      "两个朋友走到岔路口，一个留下，一个去几千里外做官。送行的人怎么安慰远行的人？王勃先说，咱俩其实一样。奇就奇在这个“一样”上。留在长安的人，怎么也成了旅客？[pShuzhou][boCao]",
       "杜少府要去蜀地做县尉，王勃在长安相送。开头没有把两个人写进来，先摆出关中的城阙和蜀中的渡口。隔着千山万水，从长安哪里真望得见五津？这一“望”，已经把远行的路替朋友走过了一遍。[pShuzhou][boCao]",
-      "到“同是宦游人”，才知道站在原地送行的这一位，也早已离开了家。两人一去一留，在离乡求仕这一层上却有相同的经历。后面那句劝慰，正从这个“同”字说起。[boCao][pShuzhou]",
-      "往前读到曹植的《赠白马王彪》，也有一对将要分手的人。兄弟相别，曹植劝道“丈夫志四海，万里犹比邻”。可他接着还在问，下一回握住对方的手，会是什么时候？话说得有力量，伤心也是真的。[caoZhi]",
-      "王勃把兄弟间的“万里”换成“天涯”，把“四海”之志换成“知己”之情。两个人能不能相近，从此取决于他们是否相知。说完这样开阔的话，诗又回到眼前这一个岔路口、两个人手里的巾。[boCao][pShuzhou]"
+      "“少府”是对县尉的称呼，“宦游”就是为了做官在外奔走。诗题只叫朋友的官称，到第三句亲亲热热叫了一声“君”。第四句才听出来，这份离愁，他自己也有。一个“同”字，让送行的人也站到了行人的位置上。[boCao][pShuzhou]",
+      "在初唐，许多年轻人就这样离了家，指望凭文章才干出头。王勃在写给一位官员的信里，急切得恨不得朝夕之间就能做到公卿。把他的年少成名和他当时能够担当的官职放在一起看，便明白“宦游人”三个字里也装着年轻人的志向。[geTang]",
+      "往前四百多年，曹植和弟弟曹彪也走到分手的时候。他们本是兄弟三人入京，一位已在洛阳去世。剩下的两个要各回封地，连途中住宿也有人规定得分开。曹植把这件事写在《赠白马王彪》的序里。[caoZhi]",
+      "他先劝自己“丈夫志四海，万里犹比邻”。兄弟只要情意不减，何必非得同住才算亲近？说了这一番硬话，临别却仍问，下一回握住对方的手，会是什么时候？连王勃结尾说的“儿女”，在这段自劝里也找得到。[caoZhi][boCao]",
+      "王勃保留了“比邻”，像邻居一样。可他把前一句的志在四方换作了海内相知。曹植写骨肉至亲怎样受得住分离，王勃用来写两个原本各有故乡的人，怎样成了朋友。[boCao][pShuzhou][caoZhi]",
+      "翻看四杰留下的宴集序文，能发现一件热闹的事。初唐文人相聚、赋诗，常有人把这次聚会记下来。诗也跟着走进朋友们聚散的日常。王勃送一位县尉去蜀地，便借来了从前曹魏王侯之间劝别的话。[hanStart][pShuzhou][boCao]",
+      "说到“三秦”“五津”还可以打开地图去找。说到“海内”“天涯”，已经远到哪里都算数。可最后一句又缩回眼前，近到能看见对方手里的巾。“无为”是劝他别哭。若真没有离愁，何须这样相劝？[pShuzhou][boCao]"
     ],
     "related": [
       "songyuan",
@@ -3188,7 +3943,41 @@ const POEMS = [
       "送杜少府之任蜀川",
       "杜少府之任蜀川"
     ],
-    "anthology": 10
+    "anthology": 10,
+    "sections": [
+      {
+        "at": 1,
+        "title": "送人的人也在路上"
+      },
+      {
+        "at": 4,
+        "title": "两兄弟的归途"
+      },
+      {
+        "at": 7,
+        "title": "说过天涯，回到手边的一条巾"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "qiu",
+        "at": 2,
+        "kind": "逐篇导赏",
+        "source": "pShuzhou"
+      },
+      {
+        "book": "zalun",
+        "at": 3,
+        "kind": "研究转引",
+        "source": "geTang"
+      },
+      {
+        "book": "hanwu",
+        "at": 7,
+        "kind": "读法延伸",
+        "source": "hanStart"
+      }
+    ]
   },
   {
     "id": "yuchan",
@@ -3214,10 +4003,15 @@ const POEMS = [
       "“予”是我。“表”是表明。到这一问，写蝉的人亲自开口了。[luoXu][pYuchan]"
     ],
     "reading": [
+      "秋蝉从前也这样叫，怎么今天听起来格外让人难过？骆宾王在写诗前就把这个疑问记了下来。到诗写完，问题倒了过来。原来有个比蝉还想让别人听见的人，正在狱中。[luoXu][pYuchan]",
       "狱墙西面是审案的地方，那里有几株老槐。每到日影渐低，槐树上的秋蝉便断续鸣叫。骆宾王在诗前的序里先问了自己一句，究竟是虫声比过去更悲了，还是听的人变了？[luoXu]",
-      "开头两句分得清楚。秋蝉在树上唱，戴着“南冠”的囚徒在树下听。再往下，蝉翼像人的黑发，人的愁白了头，连蝉鸣也像在为白头人唱一首古曲。两边渐渐难分。[pYuchan][luoDu]",
-      "古人常把栖高饮露的蝉看作高洁的象征。可这一回，恰恰是露水压重了翅膀。翅膀还在，飞不远。声音也没有停，偏被风吹散了。狱中的人有话难达，写到这里，蝉的困境已经替他说了一遍。[luoXu][luoDu]",
-      "最后偏要再问“谁为表予心”。序里说作诗是为了“贻诸知己”，把诗赠给懂得自己的人。那一声在风中随时要沉下去的鸣叫，终于有了明确的听者。[luoXu][pYuchan]"
+      "据后人的传记，唐高宗仪凤三年，做侍御史的骆宾王因屡次上书得罪了武后，遭人诬陷，被关了起来。这是公元678年的秋天。至于当事人眼前的处境，读他自己写的序，就能看出两种心情在交替。[pYuchan][luoXu][geTang]",
+      "他听见蝉声，想到为自己平反的奏报。再看见螳螂的影子，又怕危险还没有过去。原来，人在担心一桩案子时，连树上一点动静都能牵动心事。[luoXu]",
+      "“西陆”说秋天，“南冠”说囚犯。相传晋国人看见一个戴着南方帽子、被捆着的人，一问才知道是楚国的俘虏。借这两个字，诗人没说出一个“狱”字，读者已经知道是谁在听。[pYuchan][luoDu]",
+      "再看“玄鬓”和“白头”。古人拿薄薄的黑蝉翼比喻女子乌黑的鬓发。眼下蝉依然那么黑，听蝉的人却未老先衰。“白头吟”又是古曲名。声音还在树上，唱出来的仿佛已经是人的委屈。[luoXu][luoDu][pYuchan]",
+      "古人以为蝉栖在高枝上，以清露为食，常用它来比品行高洁的人。到了“露重飞难进”，那滴用来证明它清白的露水，竟压得翅膀飞不动了。下句的风一来，连仅有的声音也被盖了过去。[geTang][luoXu][pYuchan]",
+      "“难进”说路走不通，“易沉”说话传不远。只写蝉，每个字都合蝉的处境。换作一名曾经上书言事、此刻连自己的清白也难以申说的官员，又都合他的处境。读到这儿，末句那个“予”字才出现。[luoDu][pYuchan][geTang]",
+      "读初唐诗，常说作诗的地方越来越广，从宫廷到了驿路、河边、边塞。骆宾王还添了一处狱墙。序中说他写完要“贻诸知己”，送给了解自己的人。那句“谁为表予心”，就随着诗越过了墙，交到可能替他说话的人手上。[hanStart][luoXu][geTang]"
     ],
     "related": [
       "jiangxue",
@@ -3227,7 +4021,35 @@ const POEMS = [
       "咏蝉",
       "在狱咏蝉并序"
     ],
-    "anthology": 19
+    "anthology": 19,
+    "sections": [
+      {
+        "at": 1,
+        "title": "隔着墙，哪一边在审案"
+      },
+      {
+        "at": 4,
+        "title": "一滴露水，怎么会有两种意思"
+      },
+      {
+        "at": 7,
+        "title": "谁能把这首诗带出去"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "qiu",
+        "at": 6,
+        "kind": "逐篇导赏",
+        "source": "pYuchan"
+      },
+      {
+        "book": "hanwu",
+        "at": 8,
+        "kind": "读法延伸",
+        "source": "hanStart"
+      }
+    ]
   },
   {
     "id": "youzhou",
@@ -3249,16 +4071,49 @@ const POEMS = [
       "“悠悠”兼有久远、辽阔的意味。“怆然”是悲伤的样子，“涕”指眼泪。[pYouzhou]"
     ],
     "reading": [
-      "如果只读这二十二个字，很难猜到写诗的人正在军中。陈子昂做过右拾遗，有向朝廷进言的职责。随武攸宜北征契丹时，他向主将献策，建议没有被采纳。传统的记述把这次登临放在这番际遇之中。[pYouzhou][chenDu]",
+      "有人登高望见一座城，有人望见一条江。陈子昂站得那么高，开口却连说两次没看见。他要找的人，有的早在近千年前就去世了，有的甚至还没出生。[chenQiu][pYouzhou]",
+      "武则天执政时，陈子昂做过右拾遗。拾遗的本分里，就有向朝廷指出疏漏、提出意见这一项。读他的诗，记着他曾经有这么一份差事，才知道他为何如此在意一句话说出去有没有人听。[lifeChen][hanPeer][chenDu]",
+      "公元696年，契丹起兵，陈子昂随武攸宜北征。前锋打了败仗，他向主将献策，建议没有被采纳，自己反而降了职。传统的记述把这次登台放在北征途中。二十二个字里没说起战败的经过，却先提到了一群古人。[pYouzhou][chenDu]",
       "他脚下是旧燕地。在同一次北征留下的《蓟丘览古》里，他一篇篇追问燕昭王、乐毅和郭隗的往事。燕昭王礼遇贤才，乐毅得以施展本领。陈子昂面对长满大树的丘陵，问得直截了当，“昭王安在哉”。[chenQiu][chenDu]",
-      "回到台上，诗却把这些名字全收了起来。往前，古代那样能识人、能用人的君臣早已不在。往后，即便再有这样的人，也未必能和自己生在同一个时代。[chenDu]",
-      "开头两个五字句，一前一后，连着两次“不见”。后面句子拉长，眼前铺开了天地，最后落在一个人的眼泪上。一个进言未被听取的官员，写出了人在漫长时间里等不到知遇的孤独。[pYouzhou][chenDu]"
+      "换到另一个人的位置想想。燕昭王若只求贤，没有乐毅来，雄心也很难实现。乐毅纵有本领，碰不上肯用他的燕昭王，又能到哪里去施展？到了《登幽州台歌》，两个人的名字一齐隐去，只剩一个急于见到“古人”的人。[chenQiu][chenDu]",
+      "他写诗时也在往前找。在一篇赠友的诗序里，陈子昂批评齐梁诗只顾辞采，常常丢了诗人借事物寄托的心意。他从汉魏尤其是建安诗人那里，找到了自己向往的那股慷慨劲儿。[chenShu][geTang]",
+      "初唐诗人正忙着琢磨一句有几个字、声音如何相对。把陈子昂放回这群人中，他向建安回望的选择就格外醒目。这首歌只用两行整整齐齐的五字句开头。一句回头，一句向前，尾音落在“古人”和“来者”上。[hanStart][chenShu][pYouzhou]",
+      "倘若只有第一句，可以说是生得太晚。紧接着又说“后不见来者”，即便将来再有这样的君臣，他也生得太早。前后两个“不见”，把能相遇的那一小段时间空了出来，恰好就是他自己活着的这一生。[pYouzhou][chenDu]",
+      "后两句忽然各多出一个字。“天地之悠悠”把声音拖长，“独”却只落在眼前一个人身上。军中那一次失意，到这里成了许多人都能听懂的疑问，天地这样长久，怎么就等不到一个相知的人？[pYouzhou][chenDu]"
     ],
     "related": [
       "wangyue",
       "denggao"
     ],
-    "anthology": 5
+    "anthology": 5,
+    "sections": [
+      {
+        "at": 1,
+        "title": "一条没被采纳的军中建议"
+      },
+      {
+        "at": 3,
+        "title": "在另一组诗里认出他们"
+      },
+      {
+        "at": 6,
+        "title": "把“不见”念两遍"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "hanwu",
+        "at": 6,
+        "kind": "书中选文",
+        "source": "hanStart"
+      },
+      {
+        "book": "qiu",
+        "at": 7,
+        "kind": "逐篇导赏",
+        "source": "pYouzhou"
+      }
+    ]
   },
   {
     "id": "chunjiang",
@@ -3312,11 +4167,16 @@ const POEMS = [
       "从“何处”问到“几人”。月落后，归人的消息仍悬而未决。[pChunjiang]"
     ],
     "reading": [
-      "这个题目在张若虚以前就已经有人用过。它原是南朝乐府旧题，春、江、花、月、夜，五个字可以铺成一幅画。张若虚让月亮走了一整夜。三十六句，每四句换一韵，从潮上初升一直写到隐入海雾。[y47][pChunjiang][wenGong]",
-      "江天白成一片，目光里只剩一轮孤月。紧接着的两个问题，把人和月换了位置。先问江边第一个看月的人，再问最初照见人的月。那个最早的人已经无从追寻，人却一代一代地来，月也一次一次地照。[wenGong][pChunjiang]",
-      "问题到这里还没有完。“不知江月待何人”，忽然多了一个“待”字。月亮也会等谁吗？白云飘远，水边有舟，楼上有人。刚才追问的是无数年前的“何人”，此刻问的已经是今夜“谁家”的游子。[wenGong][pChunjiang]",
-      "楼上的人卷过帘，月光还在。拂一拂捣衣的石头，它又回来了。等她想随月光去见远人，偏偏又到不了。两个人能分得同一片光，却听不到彼此说话。刚才还无边无际的月色，到这里有了分寸。[pChunjiang]",
-      "读到“春半不还家”，开头的春潮又多了一层意思。人在等，春却正在被水带走。历来读这首诗，曾有人着重问月时的宁静，也有人听见宁静中仍有悲伤。让两处问话彼此照应，便会发现，从初见月到几人归，江边一直有人在等。[chengQian][wenGong][pChunjiang]"
+      "月光要是落在帘子上，把帘子一卷，能把月光也卷走吗？诗中有个人试过。再过两句，她又恨不得跟着月光走。要读懂她怎么变了主意，得从这轮月亮刚升起来的时候看起。[pChunjiang][moRiver]",
+      "《旧唐书》在贺知章的传里顺带提到扬州人张若虚，记他曾任兖州兵曹。问他那晚究竟站在哪一段江边，史书没有回答。倒是沿着题目找，能在《乐府诗集》里找到好几位写过《春江花月夜》的人。[mapRuo][y47]",
+      "隋炀帝也用过这支南朝旧曲的题目。有一首短短四句，到“流波将月去，潮水带星来”便收住了。星月映在水里，一去一来。张若虚把潮水和月亮也放在一起，可他一开头就让海和江接通，明月跟着潮水一道生出来。[y47][pChunjiang]",
+      "从宫廷里流传的歌题，到了初唐诗人手里，能容下多大的天地？看月光随波走过千万里，照过花林，再落到水边的白沙上。月色把白沙也照得分辨不出来。等一江一岸的东西都融进一片白，才剩下那轮“孤月”。[hanStart][pChunjiang][wenGong]",
+      "“江畔何人初见月”，人看月。“江月何年初照人”，月看人。若拿一个人的一生和天上的月亮相比，人多么短暂。可下面四个字偏偏是“人生代代”。换了一代又一代的人来看月，人的一边也有了无穷无尽的时间。[wenGong][moRiver][pChunjiang]",
+      "接下来，月亮仿佛也有一桩心事。“不知江月待何人”，它在等谁？江水流走，白云飘去。再听一对问句，“谁家今夜扁舟子，何处相思明月楼？”从开天辟地的“何年”一下问到“今夜”。[pChunjiang][moRiver]",
+      "把三十六句从中间折起来看，前十六句问月，后十六句写两地相思。正中这四句，开头的白云接住上文的流水，末尾的“楼”字紧挨下文的“楼上”。目光跟着它们移动，不知不觉就从江边进了人家。[moRiver][pChunjiang]",
+      "曹植早有“明月照高楼，流光正徘徊”。这一回，月亮在妆镜台前停得太久了。人卷起帘子，又去拂捣衣的砧石，哪里都还有那片光。既然月光到处能去，我能不能随着它，照到你身上？[moRiver][pChunjiang]",
+      "相望却听不见声音。抬头看，传书的鸿雁飞不出这片光。低头看，水里的鱼龙只留下波纹。再往下，换作远游的人梦见落花。开头正涨起来的春潮，如今眼看就要把一春送尽了。[moRiver][pChunjiang]",
+      "有人读到“代代无穷已”，心里很安静。也有人从这首诗中听出悲凉。读完不妨再听最后一次发问。月已西斜，春也将尽，那个望着一代代人的诗人，此刻只想知道，这一夜究竟有几个人回得了家？[chengQian][wenGong][pChunjiang]"
     ],
     "related": [
       "huaiyuan",
@@ -3331,6 +4191,46 @@ const POEMS = [
       12,
       14,
       16
+    ],
+    "sections": [
+      {
+        "at": 1,
+        "title": "两位诗人，怎样把月亮放到水上"
+      },
+      {
+        "at": 4,
+        "title": "一连四问，从何年问到今夜"
+      },
+      {
+        "at": 7,
+        "title": "一片光，卷不走也送不到"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "yuefuji",
+        "at": 2,
+        "kind": "原典",
+        "source": "y47"
+      },
+      {
+        "book": "hanwu",
+        "at": 3,
+        "kind": "读法延伸",
+        "source": "hanStart"
+      },
+      {
+        "book": "zalun",
+        "at": 4,
+        "kind": "书中选文",
+        "source": "wenGong"
+      },
+      {
+        "book": "tangke",
+        "at": 6,
+        "kind": "书中选文",
+        "source": "moRiver"
+      }
     ]
   },
   {
@@ -3349,7 +4249,7 @@ const POEMS = [
       "乡书何处达？归雁洛阳边。"
     ],
     "quote": "海日生残夜，江春入旧年",
-    "question": "同一轮海日，为何在另一个本子里没有引出乡愁？",
+    "question": "同一轮海日，为什么有个本子没写乡愁？",
     "focus": [
       "“次”是停宿。夜泊北固山下，天一亮，客路又要向青山之外延伸。[shiWan][wanZhen]",
       "水面上涨，望去江面开阔。风顺着船行的方向吹，帆便端端正正地悬着。[shiWan]",
@@ -3357,11 +4257,15 @@ const POEMS = [
       "“乡书”是寄回家的信。雁向北归，信也想托它捎到洛阳一带。[shiWan][wanZhen]"
     ],
     "reading": [
-      "一首只有四十个字的诗，有两句曾经挂进了唐朝宰相议事的地方。殷璠在《河岳英灵集》里记下，张说把写海日和江春的名句题在政事堂，给擅长文章的人看。今天若要找出它们前后接着哪几句，却能从唐人手里得到两个答案。[shiWan][liuTalk]",
-      "《国秀集》题作《次北固山下作》。“次”是停宿，船还停在镇江的山下，人的心思已经到了青山外面。水涨，风正，帆悬，眼看又要赶路。那一联海日和江春，正落在将启程的清早。[shiWan][wanZhen]",
-      "太阳等不及夜色全退就出来了，春天更是抢在旧年里走进了江南。往下读，节候之变牵出北归的雁，雁又牵出洛阳的家书。开头那条“客路”，直到此处才让人知道客从哪里来。[shiWan]",
-      "换到《河岳英灵集》，题目变成《江南意》。头一句便说南方多新意，最后赞叹这一带的风物格外不同。海日和江春一字没变，读起来却成了北方旅人眼里的江南新景。哪一个是初稿，哪一个是改稿，单凭选本成书的早晚还定不下来。[shiWan]",
-      "两首诗都留下了一个很短的时刻。夜还在，太阳已经出来了。旧年还在，春天也已经来了。《唐诗光明顶》从这条船说起，读的是盛唐将要到来的气象。回头再看那封寄往洛阳的信，诗中人也还是一位思家的旅客。[liuTalk][shiWan]"
+      "翻开两位唐朝人编的诗集，王湾的同一联诗，竟接着两个不同的结尾。一个惦记家信，一个只顾赞叹江南。最出名的两句倒是相同，太阳刚升起，江面上连夜色都还没退尽。[shiWan]",
+      "王湾是洛阳人，做过主簿，参与过朝廷藏书的校理。让他在唐人中出名的，却是船上看见的一个清晨。殷璠记载，宰相张说把写海日与江春的两句题在政事堂，拿给擅长写文章的人看。[shiWan][liuTalk]",
+      "只把这两句挂起来，特别容易看见一个有趣的地方。“残夜”和“旧年”都该归到昨天去。可太阳已经从没有消尽的夜色里生出来，春意也赶在过年之前进了江南。一个“生”、一个“入”，让新的一天和新的一年，都赶在旧的还没有结束时就来了。[shiWan][liuTalk]",
+      "芮挺章编的《国秀集》题作《次北固山下作》。“次”是停宿。镇江的北固山还在眼前，一开头，行人的路已经伸到青山外头。水涨到与岸相平，江面显得格外宽。风来得正，帆张起来，船又要动了。[shiWan][wanZhen]",
+      "太阳出来，江南春早，旅人也想起将要北归的雁。古人有借雁传书的说法。到“洛阳边”三个字，开头那条“客路”才有了来处。顺风行船的人往前去，拜托大雁送的信却要往家乡去。[shiWan][wanZhen]",
+      "约十年后，殷璠编《河岳英灵集》，题目成了《江南意》。开头改读“南国多新意，东行伺早天”。第三句连一个字也换了，“两岸阔”变成“两岸失”。一个是觉得江面宽，一个是涨潮以后连岸都快分辨不出了。[shiWan][chenBook]",
+      "到了末尾，也没有家信了。“从来观气象，惟向此中偏”，走过许多地方，偏爱此地风光。有了开头的“新意”，那两句原能勾起乡愁的日出和早春，正好成了一个北方人向你介绍江南的例子。[shiWan]",
+      "这会不会是一位作者把自己的诗改作两用？两头各换一联，意思竟都接得好。有人据此猜《江南意》是初稿，《次北固山下作》是改稿。先编出的选本却收着后一种。编书的早晚和诗人动笔的早晚，是两件事。[shiWan][chenBook]",
+      "《唐诗光明顶》把王湾的小船放在盛唐故事的开头，写到杜甫晚年的小船才收束。站在后来回望的地方，能从“旧年”里看见一个新时期的到来。回到北固山下，王湾还惦记着更近的事，哪一行雁能把家书带到洛阳？[gmBoats][liuTalk][shiWan]"
     ],
     "related": [
       "jiande",
@@ -3391,7 +4295,41 @@ const POEMS = [
       ],
       "tip": "两部唐人选本各有首尾。切换后留意第二联的“阔”与“失”。[shiWan]"
     },
-    "anthology": 13
+    "anthology": 13,
+    "sections": [
+      {
+        "at": 1,
+        "title": "两句诗先到了宰相的案头"
+      },
+      {
+        "at": 3,
+        "title": "先把帆挂在北固山下"
+      },
+      {
+        "at": 5,
+        "title": "再试试，换掉开头和结尾"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "guangming",
+        "at": 2,
+        "kind": "访谈引文",
+        "source": "liuTalk"
+      },
+      {
+        "book": "wenben",
+        "at": 5,
+        "kind": "读法延伸",
+        "source": "shiWan"
+      },
+      {
+        "book": "baihua",
+        "at": 7,
+        "kind": "书中选文",
+        "source": "shiWan"
+      }
+    ]
   },
   {
     "id": "huaiyuan",
@@ -3417,16 +4355,53 @@ const POEMS = [
       "“盈手”是把两手捧满，“不堪”是不能。回到寝处，盼相会于梦里。[pHuaiyuan][huaiY]"
     ],
     "reading": [
-      "“共此时”常被单独拿来祝愿团圆。把下一句接上去，先听见的却是一个“怨”字。远人也许正在看同一轮月，这个念头能让两地的人靠近一瞬。可一瞬过去，整夜还是要独自度过。[pHuaiyuan][huaiY]",
-      "张九龄曾任中书令，后来罢相，贬为荆州长史。一种系年把这首诗放在荆州时期。诗里留下的线索更少，既没有写出远人的姓名，也没有点明哪一处海岸，只有一个离乡人在月下的行止。[pHuaiyuan][huaiY]",
-      "灭掉烛火，屋里反倒亮得满了。披衣走到户外，才觉露水已重。月光这样充盈，伸手去捧却捧不住。西晋陆机写游宦怀人，也写过“照之有馀辉，揽之不盈手”。[luJi][huaiY]",
-      "张九龄在“盈手”后添了一个“赠”字。原来想把这满室的明亮分给远人。开篇只需一抬头就能共有的月色，到了这里却连一捧也送不去。于是折回床上，把相会留给梦。[pHuaiyuan][huaiY][luJi]"
+      "屋里点着蜡烛，张九龄偏要把它吹灭。烛光一退，他才看清，原来月光已照满一屋。等他想用双手把这片光捧起来，我们才明白，一个睡不着的人大半夜起身，是想把什么送给谁。[pHuaiyuan][huaiY]",
+      "开元年间，王维重回朝廷做官，临走写诗向嵩山的朋友们告别，说自己连松树上的明月也辜负了。当时提携他的宰相，正是写“海上生明月”的张九龄。一个要离山入朝，一个不久就要离朝南去。[gmYear][lifeZhang]",
+      "张九龄从韶州出发，凭科举入仕，一路做到中书令，多次向玄宗进言。后来罢相，辗转贬到荆州。有一种说法把《望月怀远》系在开元二十五年，也就是737年被贬荆州的这段日子。[lifeZhang][pHuaiyuan]",
+      "那他怀念的究竟是谁？有的导赏读作旅人在想念妻子。诗没有写出姓名，连对方住在哪儿都没说，只说“天涯”。天边那一头，有一个此时此刻也能望见月亮的人。[pHuaiyuan][huaiY]",
+      "“海上”对“天涯”，两处相隔多远！换到时间上，却可以一个“共”字把两处放进同一刻。常被用来遥祝团圆的前两句，接下去竟是“情人怨遥夜”。“情人”在这里是有情的人。他怨夜太长了。[pHuaiyuan][huaiY]",
+      "南朝的谢庄在《月赋》里写过“隔千里兮共明月”。到宋代，苏轼在《水调歌头》里也说“千里共婵娟”。三个人都珍惜这个“共”字。夹在中间的张九龄有一点特别。前一句说过月亮了，后一句便腾出两个字，专门说“此时”。[huaiY][pShuidiao][pHuaiyuan]",
+      "“此时”只消一瞬，“竟夕”却要从头到尾挨过一夜。诗里没有更鼓报时，留给我们的是一串动作。吹灭蜡烛，舍不得一室的月光。披上衣服走到屋外，才发现露水落在身上，夜已经深了。[pHuaiyuan][huaiY]",
+      "早在西晋，陆机就写过一个游宦在外的人。月光照进北堂的窗子，“照之有馀辉，揽之不盈手”。眼睛分明觉得有余，伸手去揽，却连两手并在一起的这一小块地方也填不满。[luJi][huaiY]",
+      "把“揽之不盈手”和“不堪盈手赠”摆在一起，张九龄在句尾留了一个“赠”。原来刚才想留住的月光，他要分给别人。满屋都是的东西，竟拿不出一点来做礼物。[luJi][pHuaiyuan][huaiY]",
+      "于是回屋，重新躺下。诗里的“佳期”是彼此相见的时候。醒着能做的，只有隔着天涯同时看月。睡着了，或许还能见一面。到这里，“望月”才走完了通往“怀远”的一整夜。[pHuaiyuan][huaiY]"
     ],
     "related": [
       "yueye",
       "shuidiao"
     ],
-    "anthology": 18
+    "anthology": 18,
+    "sections": [
+      {
+        "at": 1,
+        "title": "有两位诗人，都在惦记月亮"
+      },
+      {
+        "at": 4,
+        "title": "同一刻，怎么过成了一整夜"
+      },
+      {
+        "at": 7,
+        "title": "从手心里漏掉的礼物"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "guangming",
+        "at": 1,
+        "kind": "书中选文",
+        "source": "gmYear"
+      },
+      {
+        "book": "caitu",
+        "at": 6,
+        "kind": "逐篇导赏",
+        "source": "pHuaiyuan"
+      }
+    ],
+    "companions": {
+      "水调歌头": "shuidiao"
+    }
   },
   {
     "id": "dongting",
@@ -3452,10 +4427,15 @@ const POEMS = [
       "“徒”是空自。“羡鱼”出自古语，诗里只说羡慕，留下求荐的话没有明说。[huaiNan][pDongting]"
     ],
     "reading": [
-      "如果把题目缩成《临洞庭》，前四句读来已经很完整。水与天几乎没有边界，望得再远些，云梦一带的水气蒸腾，近处连岳阳城也像要被撼动。这样一片水，真想渡过去，缺的是什么？[shiMeng][pDongting]",
-      "答案就在第五句，“无舟楫”。这时再把题目后半补回来，原来眼前还有一位收诗的宰相。唐代士人向有地位的人呈诗，希望获得赏识和引荐。写到想过湖却无船可用，求助的话已经递到对方手上。[pDongting][shiMeng]",
-      "这位张丞相常被认作张九龄，也有张说一说。两人都曾居相位，又都和这片水域附近的地方有渊源。选哪一种说法，会把作年拉开很远。能从诗里确定的，是写信的人以闲居为耻，想有机会施展抱负。[pDongting]",
-      "《淮南子》劝临河羡鱼的人回家织网。孟浩然偏停在湖边，只说自己看着垂钓的人羡慕。眼前有水、有鱼、有别人手里的钓具，句句都还在湖边，读到末尾，才知道这场谈话始终和入仕有关。[huaiNan][pDongting]"
+      "把题目后面“赠张丞相”四个字遮住，读到第五句，你也许会想，这人想过湖，给他找条船就好了。把纸移开再读，收诗的宰相真送他一条船，就会错了意。[shiMeng][pDongting]",
+      "八月水涨，先看见的是一片平。湖里盛得下天空，仰头低头，都是同一片清光。“涵虚”是水里容着天，“混太清”是水和天已经分不开。这个“平”字，把人放在了几乎看不到岸的水边。[pDongting][shiMeng]",
+      "接着看它有多大的力气。云梦一带的水气向上蒸，湖上的波浪又横着扑向岳阳。大得连一座城都像被摇动了。读到这里，试想一个人站在水边，手头连一支桨也没有，会怎样感到自己的渺小？[pDongting][shiMeng]",
+      "有的选本只题《临洞庭》。过去真有人嫌后半首没了气势，尤其嫌“端居耻圣明”与题目不相干。如今把收诗人的官职补回去，才看见写湖和求荐之间，藏着一个两面都讲得通的字。[shiMeng]",
+      "“济”可以是渡水，也可以是把一件事办成。“欲济”先接住了眼前的大湖。“无舟楫”说完，宰相也就听见了另一层意思。一个想出去做事的读书人，正缺少能帮他跨出这一步的人。[shiMeng][pDongting]",
+      "李白曾经赞美孟浩然，写他“红颜弃轩冕”，年轻时就把官爵放在一边。在这封写给宰相的诗里，孟浩然自己说的却是“耻”，身逢清明的时代，闲在家里反倒觉得过意不去。朋友眼里的隐士，也有盼着做官的一面。[baiMeng][pDongting][owenFull]",
+      "沿着开元诗人的交往来找，张九龄很容易先被想到。他提携过王维，贬任荆州长史后，也请过孟浩然入幕。这样读，一首山水诗便放回了前辈荐引后辈的交往里。[gmYear][mapMengCareer][pDongting]",
+      "但还有一位张说，更早被贬到洞庭湖边的岳州，也乐于奖掖文士。两条线索把时间拉开二十年左右。题里只有姓和官职，诗里也没有年月。两种说法都值得留下。[pDongting][mapMengCareer]",
+      "《淮南子》说起临河羡鱼的人，劝他回去织网。孟浩然却让自己停在岸边，看人家垂钓。嘴上只说“羡”，直到最后一个字也没直接开口求官。读完回看，最初写得那样宽的湖面，正好让收诗人掂量渡过去有多难。[huaiNan][pDongting][shiMeng]"
     ],
     "related": [
       "guren",
@@ -3465,7 +4445,41 @@ const POEMS = [
       "临洞庭",
       "临洞庭赠张丞相"
     ],
-    "anthology": 17
+    "anthology": 17,
+    "sections": [
+      {
+        "at": 1,
+        "title": "这封自荐信，先写了半页的水"
+      },
+      {
+        "at": 3,
+        "title": "第五句是过河的地方"
+      },
+      {
+        "at": 6,
+        "title": "两位姓张的宰相，一位岸边的人"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "baihua",
+        "at": 4,
+        "kind": "书中选文",
+        "source": "shiMeng"
+      },
+      {
+        "book": "shengtang",
+        "at": 5,
+        "kind": "英文原著",
+        "source": "owenFull"
+      },
+      {
+        "book": "guangming",
+        "at": 6,
+        "kind": "读法延伸",
+        "source": "gmYear"
+      }
+    ]
   },
   {
     "id": "guren",
@@ -3491,16 +4505,58 @@ const POEMS = [
       "重阳是农历九月初九。“就”是靠近、来赏。说起赏菊，也就是约下次相聚。[pGuren]"
     ],
     "reading": [
-      "只看开头和末尾，主客换了一次位置。头两句主人的动作有两个，备饭，招呼朋友来。最后两句倒是客人自己开口，等菊花开了，我还要来。中间这顿饭究竟有什么好，才让人如此不见外？[pGuren][panMeng]",
-      "诗里几乎不写席上的菜。进村时，近处绿树环合，远处有青山斜出。等坐定开了窗，打谷场和菜园就在眼前。一路看到桌边的景物，顺势也成了席间的话题。[pGuren]",
-      "陶渊明在《归园田居》里写村人往来，见了面只说桑麻长得怎样。接着想的，便是万一下霜会不会伤了庄稼。这里也是“桑麻”，话从农家主人说到来做客的朋友，两个人一面端着酒杯，一面看着窗外。[guiTian][taoMeng]",
-      "有了这层相处的自然，结束时就用不着郑重告别。开头的“邀”只管今天，末尾的“还来”已经把交情续到了下一个节日。一次寻常做客，读完还留着下一顿饭的盼头。[pGuren][panMeng]"
+      "老朋友请孟浩然吃饭，饭还没听他夸一句好吃，他就已经把下一回来的日子挑好了。要知道这一趟哪里好，且跟着他进村，看看他到人家做客，眼睛都望着哪儿。[pGuren][panMeng]",
+      "“过”是拜访。“故人具鸡黍”，老朋友准备了鸡和黄米饭。第一句说主家做了什么，第二句才说邀我去。我们见到这位朋友的时候，饭菜已经备下了。读到末尾也不知道他的姓名，只知道这两个人很熟。[pGuren][panMeng]",
+      "给孟浩然编诗集的王士源，还记下一回别的聚会。有位官员韩朝宗，本已同孟浩然约好日子，要替他引见。到了那天，孟浩然跟朋友喝酒谈得投机，经人提醒，居然仍旧喝到了散席，没去赴约。[mapPref]",
+      "这故事很像李白笔下那个不把官爵放在眼里的孟夫子。可翻到《望洞庭湖赠张丞相》，他又认真地盼过人家推荐。眼前这一顿鸡黍饭没有写年月，我们倒能从他自己说的那句“还来”，听出一次相聚有多招他喜欢。[baiMeng][owenFull][pDongting][pGuren]",
+      "走近村子，眼前的绿树从两边合拢。再往远看，青山斜斜伸到村外。到了屋里，“开轩”，窗户打开。刚才在路上看得那么远，现在窗框里留下的，是主人的打谷场和菜园。[pGuren]",
+      "窗前摆着酒，两个人聊起桑麻。桑能养蚕，麻能织布，说的就是庄稼。门外的树和山，窗外的场圃和桑麻，念起来像随口说的家常话。仔细一配，“合”对“斜”，“开轩”对“把酒”，一句跟一句极齐整。[pGuren][panMeng]",
+      "闻一多说到孟浩然的诗，有“淡到看不见诗”的说法。读到这里，连话题是怎样起的都看不见。窗户打开，酒杯端起，眼前种着什么，嘴上就聊起什么。[panMeng][pGuren]",
+      "陶渊明在《归园田居》里也写邻里走动，“相见无杂言，但道桑麻长”。他自己种田，说完长势，随即就担心起霜雪来。在另一首诗里，他还备好新酒，拿一只鸡招待近邻。[guiTian][taoMeng]",
+      "到了孟浩然这首，端着酒杯说桑麻的人换到了做客的一边。他接下去想到的，是重阳来赏菊。最初是主人开口“邀我”，这回不用主人再请。“还来”两个字，就把这户田家的门，留到菊花开时再进一回。[taoMeng][pGuren][panMeng]"
     ],
     "related": [
       "weiba",
       "jiuyue"
     ],
-    "anthology": 16
+    "anthology": 16,
+    "sections": [
+      {
+        "at": 1,
+        "title": "孟浩然曾为朋友误了什么约"
+      },
+      {
+        "at": 4,
+        "title": "窗一开，聊什么都有了"
+      },
+      {
+        "at": 7,
+        "title": "同是说桑麻，谁来做客"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "shengtang",
+        "at": 3,
+        "kind": "英文原著",
+        "source": "owenFull"
+      },
+      {
+        "book": "qiu",
+        "at": 4,
+        "kind": "逐篇导赏",
+        "source": "pGuren"
+      },
+      {
+        "book": "zalun",
+        "at": 6,
+        "kind": "研究转引",
+        "source": "panMeng"
+      }
+    ],
+    "companions": {
+      "望洞庭湖赠张丞相": "dongting"
+    }
   },
   {
     "id": "chunxiao",
@@ -3522,16 +4578,60 @@ const POEMS = [
       "“夜来”把时间拨回昨夜。落花多少还是个疑问，诗里没有走到花前点数。[pChunxiao][xieChun]"
     ],
     "reading": [
-      "把这二十个字按事情发生的先后排一排，风雨应该在前，鸟鸣应该在后。孟浩然偏从天亮写起。人在春睡里，连到哪一刻天亮都不知道，我们也只能跟着他醒过来。[pChunxiao][xieChun]",
-      "一醒，最先闯进来的是声音。“处处”把鸟鸣散在四面，读者还没有看见一只鸟，已经知道外头是怎样的一个春晨。眼前的热闹又唤回昨晚那一阵风雨声。[xieChun]",
-      "两种声音接上了，心思却落到一件无声的事上。夜里的风雨打过花枝，今早还剩下多少？全诗没有给出花落一地的画面。这点悬念，正是惜花之心刚刚生出的那个瞬间。[xieChun][pChunxiao]",
-      "所以，问句落下时，清早的鸟声并没有消失。有人读到这里更惜将尽的春天，也有人仍听见了春意正浓。把诗从头再念一遍，刚醒时的欣喜和迟来一步的惋惜，都在短短一早上。[pChunxiao][xieChun]"
+      "先把眼睛闭上，听这首诗。你能听见鸟叫，能听见风雨。还有一样东西，从头到尾没有出声，偏偏成了醒来的人最挂心的事。那是昨夜树枝上的花。[xieChun][owenFull]",
+      "要是把这一天一夜发生的事画成三张画，第一张该画夜里的风和雨，第二张是早晨的鸟，第三张才是醒来的人。孟浩然从最后一张讲起，还偏偏说“不觉”。已经破晓，他连天是什么时候亮的都不知道。[pChunxiao][xieChun]",
+      "春天和清早这两件事，题目里各占一个字。到了第一句，“春”和“晓”分到了两头，中间隔着“眠不觉”。一场好睡，让人错过了夜色退去、天光进来的那一刻。[xieChun][pChunxiao]",
+      "鸟儿却早就起来了。“处处”说不出准确的地方。树上，檐外，院里的哪一头？刚醒来的人还没看见它们，耳朵里已经有一个热热闹闹的春天。[xieChun]",
+      "把《宿建德江》和《春晓》放在一起，一首写日暮，一首写清晨。江上那位旅客凭眼睛，看出天仿佛低过树，月亮仿佛来到身边。春睡里的人凭耳朵，也能从眼下这一点动静，往外多想一步。[owenFull][pJiande][pChunxiao]",
+      "第一回是听到鸟叫，知道天亮了。想证实，睁眼就行。第二回是想起夜里风雨打过，猜树上该有花落了。走到窗边，也许就能看见。唯独问到末尾那两个字，“多少”，这可就很难答了。[owenFull][xieChun]",
+      "诗里连窗户也没写。有人读到最后，仿佛跟着走出去，已看见花落一地。也可以停在问话这一刻，听一听昨晚的风雨声刚刚从记忆里回来，正和今天的鸟叫声叠在一起。[xieChun][owenFull]",
+      "要是按先后写，先说风雨摧花，再说今早鸟鸣，末尾的热闹就能把昨晚盖过去。如今先听见一片鸟声，再问花落多少，这清早的欢喜里，慢了一步，添进一点舍不得。[pChunxiao][xieChun]",
+      "有的导赏从中读出盛唐人眼里的春天，花落了，春意仍旺盛。再念一遍，“处处”那么多，“多少”偏偏数不清。四句念完，能肯定还在耳边的是鸟鸣，迟迟放不下的，却是那一点疑问。[pChunxiao][xieChun]",
+      "隔了几百年，也有一个春天的早晨。李清照从浓睡中醒来，想起昨夜风雨，向卷帘的人打听海棠。把这首诗和她的《如梦令》接着读，正好一边一个问句。孟浩然问完便收住了，李清照却等到了回答，而且还不满意。[tangZha][pRumeng]"
     ],
     "related": [
       "rumeng",
       "xiyu"
     ],
-    "anthology": 26
+    "anthology": 26,
+    "sections": [
+      {
+        "at": 1,
+        "title": "一首从早晨倒着走的诗"
+      },
+      {
+        "at": 4,
+        "title": "耳朵能替眼睛做多少事"
+      },
+      {
+        "at": 7,
+        "title": "鸟还在叫，花也许落了"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "shengtang",
+        "at": 5,
+        "kind": "英文原著",
+        "source": "owenFull"
+      },
+      {
+        "book": "caitu",
+        "at": 8,
+        "kind": "逐篇导赏",
+        "source": "pChunxiao"
+      },
+      {
+        "book": "cihua",
+        "at": 9,
+        "kind": "书中选文",
+        "source": "tangZha"
+      }
+    ],
+    "companions": {
+      "宿建德江": "jiande",
+      "如梦令": "rumeng"
+    }
   },
   {
     "id": "jiande",
@@ -3553,16 +4653,44 @@ const POEMS = [
       "远望，天边低到树后。近看，水中月影就在舟旁。“低”“近”都从舟上人的眼里写出。[pJiande][jiangJing]"
     ],
     "reading": [
-      "孟浩然离开襄阳，漫游吴越，来到今天浙江建德一带。这首诗选了旅程里一个停下来的时刻。雾气已经笼住小洲，船要在这里过夜。既然停稳了，为什么“客愁”反倒又新了？[pJiande][jiangJing]",
-      "因为人还在船上。傍晚把一日的行程截断，落脚处却只是水里的一个小洲。“客”点出身份，后两句不再说愁，只把这个客人停船后看到的东西留给我们。[pJiande][jiangJing]",
-      "从低低的水面向远处看，旷野无遮无挡，天幕一直垂到树梢以下。把目光从远天收回，江水清澈，月的倒影竟在身旁。同一个位置，叫极大的天显得低，也把极远的月带得近了。[jiangJing][pJiande]",
-      "一个“人”字收住了全诗。起先只知道烟渚边停了一条船，最后才在月影旁边重新看清船上的客人。月近到这样的地步，也更容易觉出，身边只有这轮月。[jiangJing][pJiande]"
+      "如果想把天上的月亮拉到身边，要把船摇到哪里去？孟浩然只在傍晚停了一回船。等到天暗下来，最远的月亮竟成了身边最近的伴儿。[pJiande][jiangJing]",
+      "别处的孟浩然，说起远游很痛快。他在《自洛之越》里写“山水寻吴越，风尘厌洛京”。在洛阳奔走，文武两头都觉得没什么成就，索性向公卿作个长揖，乘一叶扁舟去看江湖。[mengYue][jiangJing]",
+      "建德江在今天浙江建德一带。这首诗常放在孟浩然漫游吴越的经历里读。把《自洛之越》和它摆在一起，恰好看见远游的两种时刻。决定走的时候，心里装着大好的山水。一天走完，天色暗了下来。[pJiande][mengYue]",
+      "船要歇在哪里？“渚”是水里一小块陆地，傍晚雾气笼着它。题目先说了“宿”，头一句又说“移舟”“泊”。二十个字里花了好几处，写的都是如何停下来。[pJiande][jiangJing]",
+      "试把第二句改成“日暮客愁多”。多，只说心里压着许多事。“新”却叫人想到，一天的船行到这里才停，天色一暗，作客异乡的滋味又涌上来一回。一天有一个日暮，明天还有明天的停船处。[pJiande][jiangJing]",
+      "说了一个“愁”字，孟浩然就不再讲自己的心事。接下来要看的两样东西，平时只要仰起头就看得见，今天却得从船上往远处望，再朝身旁的水里望。[jiangJing][pJiande]",
+      "旷野里没有山遮住视线，天一直铺到很远的地平线上。近一些的树梢伸上去，看起来竟高过了远天。由远到近，“天低树”把那么大的一片旷野，都放到一排树的背后。[jiangJing][pJiande]",
+      "江水又清，月亮在水里也有一个。抬头看时，远得够不着。低头看，倒影就在船边。一句“野旷”，一句“江清”，孟浩然把看见这两样奇景所需的条件，也一并写在了诗里。[jiangJing][pJiande]",
+      "同是夜里泊船，孟浩然在另一首寄给广陵朋友的诗里写“月照一孤舟”。紧接着，他自己解释了这个“孤”字，“建德非吾土”。这里终究不是家乡。他想起了从前在扬州一起游玩的朋友。[mengYue]",
+      "《宿建德江》里也有月，有船。上一首说“孤舟”，这一首却以“近人”收尾。“低”要拿树去比，“近”又拿谁去比？开头忙着停船、到第二句还叫作“客”的人，这时就在眼前。四周空旷到这个地步，能和他挨得这样近的，竟只有水中那轮月。[jiangJing][pJiande][mengYue]"
     ],
     "related": [
       "beigu",
       "duzhuo"
     ],
-    "anthology": 25
+    "anthology": 25,
+    "sections": [
+      {
+        "at": 1,
+        "title": "从洛阳出发，要去哪里"
+      },
+      {
+        "at": 4,
+        "title": "船停了，愁为什么又新了"
+      },
+      {
+        "at": 6,
+        "title": "站在同一个地方，望两回"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "caitu",
+        "at": 4,
+        "kind": "逐篇导赏",
+        "source": "pJiande"
+      }
+    ]
   },
   {
     "id": "songyuan",
@@ -3584,10 +4712,15 @@ const POEMS = [
       "“更”是再，“尽”是饮尽。阳关在今天甘肃敦煌以西南，元二还要往安西去。[pSongyuan]"
     ],
     "reading": [
-      "题作《送元二使安西》，知道送的是谁，要去哪里。换作《渭城曲》，留下的是他们分别的地方。这首绝句后来入乐，唱得久了，又有了《阳关曲》《阳关三叠》这些名字。[pSongyuan][yangGuan]",
-      "一场朝雨过后，路面的尘土湿了，旅舍旁的柳树格外青。很好的出行天气。诗里只有一个人开口，既不交代此前说过些什么，也省去了话别以后怎样登程，只从席间截出一句劝酒的话。[pSongyuan]",
-      "“更尽”两字，说明这杯酒以前已经喝过。还要再添一杯，因为眼前尚能相劝，出了阳关，友人就难再遇到故旧。三四句一再被唱起时，每一声“更”也就有了实实在在的停顿。[pSongyuan][songGuan]",
-      "几百年后，苏轼在密州听到一种唱法，头一句只唱一遍，往后各句重唱。到黄州，他读白居易诗注，发现“劝君”正是第四声。数一数，渭城一句，客舍两遍，下一声恰好轮到这杯酒。后世的叠唱法还有多种，这一回恰有笔记可寻。[songGuan][yangGuan]"
+      "“劝君更尽一杯酒”明明在第三句。白居易写到别人唱这首诗，却说是第四声。宋朝的苏轼也为这件事动过脑筋。要解开它，先看王维留下了怎样一个送别的早晨。[songGuan][yangGuan][pSongyuan]",
+      "看《送元二使安西》这个题目，能认出一位姓元、排行第二的朋友。他要奉命去安西。要是换作后来传唱的题目《渭城曲》，留下来的就只有送行的地方了。渭城在长安附近，出发的时候，两个人还在一块儿。[pSongyuan][yangGuan]",
+      "另一个曲名叫《阳关曲》。阳关远在今天甘肃敦煌的西南，是古人出入西域的重要关口。一首歌，有人拿开头眼前的渭城叫它，有人拿末尾还没有走到的阳关叫它。[pSongyuan][yangGuan]",
+      "清早下了一阵雨。“浥”是沾湿，恰好够把路上的浮尘压住。旅店旁的柳树也被洗过，青青的。叫人记住这个早晨的，是远行人马上就用得着的一条好走的路。[pSongyuan]",
+      "王维只留下席间一句话。没写主人怎样把朋友请来，没写后来谁先起身。“更尽”，请再喝完这一杯。听见这个“更”字，我们才知道，前面已经喝过了。[pSongyuan][songGuan]",
+      "朋友出了关，自然还会遇见别人。王维说的是“无故人”。一路上再有多少杯酒，给他斟酒的人也很难恰好是今日相陪的老朋友。这句劝酒的话，把到了阳关以后的孤单，提前放到还坐在一起的时候。[pSongyuan]",
+      "绝句从赠给某个人的诗变成了传唱的歌，会发生什么？王昌龄写给辛渐的“洛阳亲友如相问”，听歌的人未必知道辛渐是谁。王维这句更方便借来，唱到“君”字，眼前就可以是自己要送的人。[owenFull][pFurong][yangGuan]",
+      "苏轼在密州听文勋介绍一种旧曲。照这套唱法数数看。第一声唱“渭城朝雨”，第二声唱“客舍青青”，第三声还唱“客舍青青”。轮到第四声，才端起那杯酒。往后每句都重唱，恰好有三处叠唱。[songGuan]",
+      "后来苏轼到了黄州，读到白居易《对酒》的注，果然写着第四声是“劝君”。如果头一句也重唱，这一杯就要等到第五声才来。唐宋以来还流传过许多别的叠法。在苏轼记下的这一种里，人已经劝朋友再喝一杯，曲子还会把这句挽留再唱一遍。[songGuan][yangGuan]"
     ],
     "related": [
       "shuzhou",
@@ -3598,7 +4731,35 @@ const POEMS = [
       "阳关曲",
       "阳关三叠"
     ],
-    "anthology": 7
+    "anthology": 7,
+    "sections": [
+      {
+        "at": 1,
+        "title": "一个人名，两个地名"
+      },
+      {
+        "at": 3,
+        "title": "路上连灰尘都没有了"
+      },
+      {
+        "at": 6,
+        "title": "苏轼是怎样数的"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "caitu",
+        "at": 4,
+        "kind": "逐篇导赏",
+        "source": "pSongyuan"
+      },
+      {
+        "book": "shengtang",
+        "at": 6,
+        "kind": "读法延伸",
+        "source": "owenFull"
+      }
+    ]
   },
   {
     "id": "jiuyue",
@@ -3620,10 +4781,16 @@ const POEMS = [
       "重阳有登高、佩茱萸的习俗。“遍”是一个个都插上，偏偏这时才发现没有到场的那个人。[pJiuyue]"
     ],
     "reading": [
-      "题下有“时年十七”的小注。王维很年轻就离开蒲州，在外游历。一年之中，九月初九这一天，家里的人照着往年的习惯，要一起登高，佩上茱萸。[pJiuyue][wangJiu]",
-      "开头几乎把孤独说了两遍。眼前所见是“异乡”，身边人眼里的自己又是“异客”。到了本该和亲人相聚的日子，平常就有的惦念，多了一个“倍”字。[pJiuyue]",
-      "再写下去，如果逐个数自己想念的亲人，也能写成一首思乡诗。王维却只用“遥知”两字，让我们站到了故乡那座山上。兄弟们聚齐，一人插一枝茱萸，一眼便看出少了谁。[wangJiu][pJiuyue]",
-      "头一句的“独”和末一句的“一”指向同一个人。开头是他发现身旁没有兄弟，结尾是他设想兄弟也会发现身旁少了自己。熟得能脱口而出的“倍思亲”，在后一幅情景里才有了回声。[pJiuyue][wangJiu]"
+      "要是请你画一个正在想家的少年，你也许会把他画在纸的正中间。王维写到末尾，画面里有山，有过节的兄弟，偏偏得给少年空出一个位置。这幅画该怎么画？[wangJiu][pJiuyue]",
+      "这里的“山东”要从长安那头往东看，指山关以东王维的故乡蒲州一带，在今天山西永济附近。题下还有四个小字“时年十七”。按这条小注和旧日行踪，写诗时他已经离家，到长安准备应试了。[pJiuyue][wangJiu]",
+      "王维诗集有个特别的地方，保留了一些注明年岁的少年作品。一个早早进京、要凭文章让人认识的少年，在这首流传极广的诗里，先写的却是身在异乡的滋味。[owenFull][pJiuyue]",
+      "“独在异乡为异客”，短短七个字，“异”用了两次。站在他的地方，满城街巷都是陌生的。若从城里人的一边看，这个刚从蒲州来的少年，自己也是个外乡人。[pJiuyue][owenFull]",
+      "到了九月初九，家乡和长安倒有件事一样。重阳登高，饮酒，戴上有香气的茱萸，是人们熟悉的节俗。恰好是这样一个谁都知道该怎么过的日子，让他更清楚地觉出，身边少了往年一起过节的人。[pJiuyue][wangJiu]",
+      "“每逢”把一年里许多这样的日子收在一句里。“倍”呢，平时本来就在想，今天又加了一层。只背到这里，谁都明白少年在想家。可是家里人会不会也惦记他？[pJiuyue]",
+      "诗里没人送来家信，只靠“遥知”两个字，眼前就换成了故乡那一座山。他和兄弟们过过同样的节，隔着这么远，也能想见这一天他们会去哪里，做些什么。[wangJiu][pJiuyue]",
+      "一个挨一个，都插上了茱萸。说“遍插”，在场的一个都没漏。紧跟着却说“少一人”。这“少”字从聚在一处的人群里数出来，比再说一遍我很孤单多了一层意思。原来家里人的节日也少了一块。[pJiuyue][wangJiu]",
+      "早在《诗经》里，就有一个出远门的人登上山冈，往家里望。诗里忽然传来父亲、母亲和哥哥的叮咛。相隔这么远，怎么听得见？照朱熹对《陟岵》的解释，那是他想象家人正在惦记自己。王维也让兄弟们登上了山，却把他们的话都省下了。[zhiHu][pJiuyue]",
+      "这时再画刚才那幅画，少年的位置就好找了。第一句的“独”，是他四下望去，哥哥弟弟都不在。末一句的“一”，是他想象兄弟们四下望去，缺了自己。开头写在长安的一个人，结尾却出现在故乡人空出来的位置上。[pJiuyue][wangJiu]"
     ],
     "related": [
       "yueye",
@@ -3633,7 +4800,35 @@ const POEMS = [
       "九月九日憶山東兄弟",
       "重阳"
     ],
-    "anthology": 29
+    "anthology": 29,
+    "sections": [
+      {
+        "at": 1,
+        "title": "先看题目里的“山”"
+      },
+      {
+        "at": 3,
+        "title": "两个“异”字，谁在看谁"
+      },
+      {
+        "at": 6,
+        "title": "山上的人一数，少了谁"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "shengtang",
+        "at": 3,
+        "kind": "英文原著",
+        "source": "owenFull"
+      },
+      {
+        "book": "caitu",
+        "at": 7,
+        "kind": "逐篇导赏",
+        "source": "pJiuyue"
+      }
+    ]
   },
   {
     "id": "luzhai",
@@ -3655,10 +4850,16 @@ const POEMS = [
       "“返景”指傍晚斜射回来的日光。光线经过深林，落到地面一小片青苔上。[pLuzhai]"
     ],
     "reading": [
-      "王维晚年住在蓝田辋川一带，和朋友裴迪选取当地景物，各写同题的短诗。《鹿柴》就是其中一处。裴迪写到黄昏独行，看不清树林深处有什么，只在地上见到鹿的足迹。[pLuzhai][peiDi]",
-      "回头读王维，林子里也有某种踪迹，只是要用耳朵去辨。“不见人”说的是眼睛找不到，下一句却传来人语。说话的人始终没有走到眼前。[pLuzhai][wangLu]",
-      "如果山中自始至终没有一点声响，反倒很难分辨这山谷有多静。听过短短一阵人声，再等它消失，四周的静才格外清楚。后两句把同一个办法用到了光上。[wangLu]",
-      "夕照不曾把树林全部照亮，它从枝叶间透进来，只够使人看清青苔。一阵声音衬出山的空寂，一点亮色显出林子有多深。两位朋友都写了看不见的东西，一个凭足迹，一个凭回声。[wangLu][pLuzhai][peiDi]"
+      "同一片树林，两位朋友各写了二十个字。裴迪没写见到鹿，只说发现了鹿走过的痕迹。王维没看见人，却知道林子里有人。你从哪里知道的？[peiDi][pLuzhai][wangLu]",
+      "“柴”在这里读作“寨”，指围起来的栅栏。鹿柴是辋川的一处地名。王维在今天陕西蓝田一带有座别业，常和朋友裴迪在山间走小路，到溪边去，饮酒、下棋、作诗。[pLuzhai][mapWei]",
+      "他们留下的诗，正好可以对着读。选二十处景物，同用一组题目，每到一个题目，各写一首五言绝句。只看王维的《辋川集》有二十首，放进裴迪的，就能在每一处风景前多站一个人。[mapWei][pLuzhai][peiDi]",
+      "裴迪写“日夕见寒山”，第一句就说看见了什么。到了黄昏，一个人往山里走，林子深处发生过什么事？他老老实实说“不知”。最后才给出地上留下的线索，“但有麏麚迹”，只有鹿的足迹。[peiDi]",
+      "换到王维这边，开口先说“不见”。山空，望不见人。第二句却也有个“但”字，“但闻人语响”。一个人靠留在地上的脚印，另一个人靠刚刚传到耳边的话音，写出了没有露面的鹿和人。[pLuzhai][peiDi][wangLu]",
+      "人说了些什么，王维一句也没记。山里那阵话音响过，你再等一等，四周又静下来。比起一进山就说这里很静，听过这一阵人声，更能听出声音前后有多长的安静。[wangLu]",
+      "后十个字换眼睛来找。“返景”是傍晚斜照过来的日光。枝叶层层挡着，光却从空隙里进了树林。跟着“入”字走，还得把视线放得更低，低到脚边青苔上。[pLuzhai][wangLu]",
+      "要是整座山都亮着，青苔上这点光就不显眼了。现在偏偏只把目光落在这一小块绿色上。和刚才的人声一样，一点点亮，反而能叫人看见它周围多大的一片幽暗。[pLuzhai][wangLu]",
+      "再翻几页，读到同一组里的《竹里馆》，又有深林，又有声音和光。这回弹琴、长啸的人就坐在竹林里。外面的人不知道他在这里，倒是月亮来照着他。《鹿柴》里听见别人说话的人，到了这首诗里，自己成了林中发出声音的人。[zhuLi][pLuzhai]",
+      "王维写到最后，诗里的人依然没现身。下回读“空山”，不妨先别急着把人都擦掉。山里容得下一阵说话声，林子里也容得下一点黄昏的光。[pLuzhai][peiDi][wangLu]"
     ],
     "related": [
       "shanqiu",
@@ -3667,7 +4868,29 @@ const POEMS = [
     "aliases": [
       "辋川集·鹿柴"
     ],
-    "anthology": 23
+    "anthology": 23,
+    "sections": [
+      {
+        "at": 1,
+        "title": "一本诗集，两个人的辋川"
+      },
+      {
+        "at": 3,
+        "title": "先把眼睛借给裴迪"
+      },
+      {
+        "at": 6,
+        "title": "太阳落山前，照亮了多大的地方"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "caitu",
+        "at": 7,
+        "kind": "逐篇导赏",
+        "source": "pLuzhai"
+      }
+    ]
   },
   {
     "id": "shanqiu",
@@ -3693,16 +4916,46 @@ const POEMS = [
       "“随意”在此有尽管、任凭之意。“王孙”沿用《楚辞》的称呼，诗人借来自指。[zhaoYin][shiWei]"
     ],
     "reading": [
-      "《楚辞·招隐士》写山里的险峻幽深。到了篇末，猛兽奔走，草木丛生，一个声音反复召唤外游的王孙回来，山中不能久留。带着这声召唤读王维，就会发现他在最后一句答了一声“自可留”。[zhaoYin][shiWei]",
-      "为什么留得下？刚刚下过雨，天快黑了。透过松枝还有月光，石上有泉水流过。前一联只说山空，这一联已经能辨认光落在哪里、水从哪里流来。[pShanqiu]",
-      "再往下，竹林传来笑声，才知道是洗衣的人回家。水面莲叶晃动，才知道渔船顺流而下。把“归浣女”换作“浣女归”，意思大致还在，隔着竹林先听见人声的那一刻却被略过了。[shiWei][pShanqiu]",
-      "《招隐士》催促游人归去时，春草正茂。王维把时节移到清秋，任春花凋尽，雨后的山里还有这么多值得流连的东西。那个旧日被唤回的王孙，在这里给自己选了住处。[pShanqiu][zhaoYin][shiWei]"
+      "山里刚下完雨，洗衣服的人回家了，渔船也过去了。写诗的人怎么站着不走？原来很早以前，有首诗一直催人快离开山里。王维看完这个秋天的傍晚，给了个相反的回答。[zhaoYin][shiWei][pShanqiu]",
+      "《楚辞》里的《招隐士》从山里的桂树说起。枝条缠绕，溪谷险峻，猿猴和虎豹的声音接连传来。草再青，也叫人替那个独自在山里逗留的“王孙”捏一把汗。[zhaoYin]",
+      "那篇辞里有两句，后来的人常常借来写离别。“王孙游兮不归，春草生兮萋萋。”草已经长得这样茂盛，出去的人还没有回来。到了篇末，连催促也变成了呼喊，“王孙兮归来，山中兮不可以久留！”[zhaoYin][shiWei]",
+      "王维的诗题却先放了一个“居”字，住在山中。“暝”是天色将晚，恰恰到了《招隐士》里的山林最让人担心的时候。且看王维这一晚听见了什么，见到了什么。[pShanqiu][zhaoYin]",
+      "先是一场新雨。隔着松枝，能分辨出月光。看着山石，能分辨出清泉从上面流过。两行诗写得一样齐整，月光静静落着，泉水却一直在流。开头的“空山”，正好把这些小小的动静衬出来。[pShanqiu][shiWei]",
+      "听，竹林里喧闹起来。你先听到人声，才知道是洗衣的姑娘回来了。再看，莲叶忽然摇动，原来有一条渔船顺流而下。读诗的人和站在山里的人一样，先得到一点线索，晚一步才知道是谁来了。[shiWei][pShanqiu]",
+      "要是把这两句调成“浣女归，竹喧。渔舟下，莲动”，前因后果一样清楚。可我们一早就认识了来人，隔着竹子和莲叶猜那一下的趣味，也就跟着少了。[pShanqiu][shiWei]",
+      "和《鹿柴》放在一起读，两首都从“空山”开头。那边话音响过，始终没见着人。这边却渐渐认出了归家的人、下水的船。有人在这里洗衣，有人在这里打鱼，山已经是一处过日子的地方。[pLuzhai][pShanqiu]",
+      "再听旧辞催问，春草都长出来了，还不回去吗？王维答得更远，任凭春花春草全都歇了，到了秋天也尽可住下。这回他把自己放在了“王孙”的位置上。为什么留？刚才那六句，就是他亲眼所见、亲耳所闻的理由。[shiWei][pShanqiu][zhaoYin]"
     ],
     "related": [
       "luzhai",
       "zhongnan"
     ],
-    "anthology": 12
+    "anthology": 12,
+    "sections": [
+      {
+        "at": 1,
+        "title": "很久以前，有人这样催过他"
+      },
+      {
+        "at": 4,
+        "title": "竹子为什么先响，莲叶为什么先动"
+      },
+      {
+        "at": 7,
+        "title": "谁是住下来的王孙"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "baihua",
+        "at": 8,
+        "kind": "书中选文",
+        "source": "shiWei"
+      }
+    ],
+    "companions": {
+      "鹿柴": "luzhai"
+    }
   },
   {
     "id": "saishang",
@@ -3728,14 +4981,48 @@ const POEMS = [
       "“候骑”是侦察巡逻的骑兵。“燕然”用汉将窦宪北征刻石的旧事，写前线仍在远方。[shiSai][pSaishang]"
     ],
     "reading": [
-      "开元二十五年，河西唐军战胜吐蕃，王维以监察御史身份奉命出塞。把这段经历放回诗题，“使”便有了职事。这个人一路要问的，正是边防和将士的消息。[pSaishang]",
-      "沿途却接连出现汉代的名字。典属国是汉官，燕然有窦宪勒石的旧事。连使者的车、经过的关塞，也带着前人写出使的语汇。把这些名字一一标成王维亲经的驿站，就会把用典当成行程。[shiSai][pSaishang]",
-      "诗的中间停下来，几乎没有人声。烟柱直立，落日浑圆，正因为视野开阔，两个简单的形状才能看得这样分明。再走到萧关，终于碰见一名骑兵，打听到的却是主帅还在更远处。[pSaishang][shiSai]",
-      "这也说明了为什么会有两种读法。顺着“征蓬”读，可以想到一个远行使臣的身不由己。顺着“汉塞”和“燕然”读，主角便是一个普通使者，他一路越过古代边界，才见出眼前边地的辽远。两条线在末联相遇，前程都还没有到头。[pSaishang][shiSai]"
+      "大漠里有一缕直直的烟，长河边有一轮圆圆的太阳。要是只背这两句，你会猜画外头的人赶着去做什么？直到遇上骑马来巡逻的士兵，他才打听到自己要找的人还在远处。[pSaishang][shiSai]",
+      "开元二十四年，也就是736年，在张九龄引荐下重新做官的王维，已经有机会随侍玄宗。写给嵩山朋友的诗里，他还笑自己穿上官服，连山里的明月也辜负了。一年过去，他和这位赏识他的宰相，都要离开朝廷了。[gmYear][pSaishang]",
+      "737年，张九龄被贬荆州。河西那边，崔希逸所部打了胜仗。王维奉命以监察御史的身份前去慰问将士。“使至塞上”的“使”，先要读成一个有公事在身、一路去问边防消息的使者。[pSaishang][shiSai]",
+      "不过，诗里没有一个“我”字。题目也可以读成一位使者到了边塞。这样读，便有一个有趣的问题。唐朝派出去的人，怎么一路上带着这么多汉朝的名字？[shiSai]",
+      "“单车”让人想起古时轻车简从、去往远方的使臣。“属国”可以指汉朝的官职典属国。居延又是汉代的边地。车上的那个人刚出场，就像前代那些走出边塞的使者。[shiSai]",
+      "“征蓬”在地上随风远去，大雁却是向北飞回。一个远行，一个回家，眼下方向竟能相同。再看动词也恰好相反，走出汉家的边关，便进入塞外的天空。两句诗，从界线两边说了同一次越过。[pSaishang][shiSai]",
+      "到了结尾，诗里又先后出现萧关、燕然。若把这些点当成从东往西走的驿站，麻烦就来了。萧关还在居延以东。燕然又让人想起东汉窦宪出征、在山上刻石记功的旧事。用今天的地图追行程，得先把诗中借来的地名认出来。[shiSai]",
+      "人一路在走，读到“大漠孤烟直”，动作突然少了。平铺出去的是大漠，向上立起的只有一缕孤烟。横过眼前的是长河，远处轮廓最清楚的是一个将落的太阳。“直”和“圆”，连孩子也能用两笔画出来。[pSaishang][shiSai]",
+      "这两笔要画得醒目，纸上还得空出足够大的地方。烟只有一道，沙漠才显得无边。河伸得那样长，落日周围又没有什么遮拦，才能看清完整的一轮。[pSaishang][shiSai]",
+      "等到萧关遇上侦察巡逻的骑兵，总算有了可以问路的人。回答却把视线又向前推了出去。“都护在燕然”，刚才以为望到了天边，原来要找的主帅还在更远的前方。[shiSai][pSaishang]"
     ],
     "related": [
       "chusai",
       "songyuan"
+    ],
+    "sections": [
+      {
+        "at": 1,
+        "title": "头一年还在朝廷里"
+      },
+      {
+        "at": 4,
+        "title": "把“出”和“入”放到一张图上"
+      },
+      {
+        "at": 7,
+        "title": "最有名的十个字里，路停了一下"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "guangming",
+        "at": 1,
+        "kind": "读法延伸",
+        "source": "gmYear"
+      },
+      {
+        "book": "baihua",
+        "at": 6,
+        "kind": "书中选文",
+        "source": "shiSai"
+      }
     ]
   },
   {
@@ -3762,16 +5049,50 @@ const POEMS = [
       "“值”是遇见。“林叟”是林间的老人。两人偶然谈起天来，忘了回去的时间。[shiWei]"
     ],
     "reading": [
-      "“行到水穷处”像极了一句人生感叹。回到诗里，王维先交代的是生活习惯。中年喜欢修道养性，后来在终南山下安家。有了兴致，便独自出去走走。[pZhongnan][shiWei]",
-      "“胜事空自知”留下一个疑问，一个人出门究竟有什么乐趣？把全诗当成一串日常行止来读，就会发现，水尽云起的风景是由人的脚步、坐姿和目光接连带出来的。[shiWei]",
-      "先“行”，顺着水走。水到尽头，人便“坐”。走的时候看的是地上的溪流，坐下来反倒可以仰看天上的云。诗没有交代目的地，也没有要求水穷之后一定得另找一条路。[pZhongnan][shiWei]",
-      "后面还有一桩乐事。独自出去的人偶遇林中老人，两个人谈笑起来，竟忘了回家。“每独往”写的是常有的兴致，“偶然值”写的却是不能预定的相遇。只读到云起，便会错过这场谈笑。[shiWei][pZhongnan]"
+      "沿着溪水走，走到水的尽头，王维怎么办？坐下来。坐下来以后呢？看云。故事讲到这里，许多人已经会背了。可让他连回家时间都忘掉的，还有一个人。[pZhongnan][shiWei]",
+      "这首诗还有个题目，叫《入山寄城中故人》。用《终南别业》来读，我们等着看一处山里的住所。换成另一个题目，就多了一位城里的老朋友，仿佛正等着听他进了山，到底过得怎么样。[pZhongnan][shiWei]",
+      "王维也曾经反过来，向山里的朋友说起自己要去朝廷了。开元年间，张九龄推荐他重新做官。他向嵩山故人告别，说自己脱下隐居的衣裳，去追随当世贤人，连松树上的月亮也一并辜负了。[gmYear]",
+      "那一次说的是嵩山，这一次是终南山。“中岁颇好道，晚家南山陲”，人到中年喜欢修道养性，后来在山边安了家。说到住处，只用一个“家”字当动词，往下竟连屋子是什么样都不写了。[pZhongnan][shiWei][gmYear]",
+      "“兴来每独往”，有兴致就自己出去。“胜事空自知”，路上的好事，只有自己知道。读到这里也许会替那位城里的朋友着急。既然肯写信来说，总得挑一件给人听听。[pZhongnan][shiWei]",
+      "再往下，脚步终于有了去处。顺着地上的水走，水流到头了，脚也停了。等人坐下来，视线从地面的溪水移向天空，恰好看见云起。[shiWei][pZhongnan]",
+      "“行”对“坐”，“水”对“云”，“穷”对“起”，整齐得可以一字一字拆开来配。念的时候却得一气念下去，前一句走到哪儿，后一句就在那儿坐下。这种上下句接着说一件事的对仗，有个贴切的名字，叫流水对。[shiWei]",
+      "只摘中间一联，很容易把它读成走投无路时劝人宽心的话。把开头接回来，王维本来就没有赶着到什么地方去。他是兴致来了才走，连什么时候回去也用不着先定。[shiWei][pZhongnan]",
+      "“每独往”的“每”说的是常事。“偶然值林叟”的“偶然”却说，这件好事事先并不知道。路上碰到一位林中老人，两个人谈笑起来，哪还有准时回家的念头。[pZhongnan][shiWei]",
+      "开头说“空自知”，到了末尾，有位老人已经和他一道说笑。要是按《入山寄城中故人》来读，山外还有个朋友，刚刚也听他讲完了这趟小小的出游。[pZhongnan][shiWei]"
     ],
     "related": [
       "shanqiu",
       "guren"
     ],
-    "anthology": 11
+    "anthology": 11,
+    "sections": [
+      {
+        "at": 1,
+        "title": "一封从山里寄到城里的信"
+      },
+      {
+        "at": 4,
+        "title": "一个“行”字，一个“坐”字"
+      },
+      {
+        "at": 7,
+        "title": "出门的常事，回家的意外"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "guangming",
+        "at": 2,
+        "kind": "书中选文",
+        "source": "gmYear"
+      },
+      {
+        "book": "baihua",
+        "at": 6,
+        "kind": "书中选文",
+        "source": "shiWei"
+      }
+    ]
   },
   {
     "id": "guangling",
@@ -3793,10 +5114,15 @@ const POEMS = [
       "“尽”是消失。“碧空”另本作“碧山”。“唯见”把目光留在远帆消失以后的江面。[pGuangling]"
     ],
     "reading": [
-      "题目把一件事交代得很全。李白送孟浩然，送到黄鹤楼，朋友将顺江去扬州。进了诗里，孟浩然的名字换成了“故人”。他是谁，值得先从李白写给他的另一首诗里认一认。[pGuangling][baiMeng]",
-      "《赠孟浩然》开口便是“吾爱孟夫子”，写到末尾，又把自己仰慕的这位前辈比作高山。那样直接说过敬爱之情的人，到了这次送行，四句里却连一个“我”字也没有。[baiMeng][pGuangling]",
-      "三月的花光烟霭，开阔的长江，本来有无数东西可看。诗里偏偏只追着那一面帆。船渐渐去远，帆成了影，影最后融到一片碧色里。要把这几个变化看完，送行的人就得一直站在原处。[pGuangling]",
-      "末句再多留了一刻。朋友已经离开视野，江水却还朝同一个方向流去。“唯见”说的是剩下的景象，也说出了原先一心想见、如今再看不见的那个人。[pGuangling]"
+      "假使写到“孤帆远影碧空尽”就收住，朋友的船已经看不见了，送别也算完了。李白偏要多写一句。只为这多出来的七个字，我们才知道，岸上的人还没有走。[pGuangling]",
+      "题目说的是送孟浩然“之广陵”。“之”是去，广陵就是扬州。黄鹤楼的旧址在今天武汉的长江边上。这一程顺江向东去，所以船越走越远，回头看时，告别的楼就在西边。[pGuangling]",
+      "李白自己很年轻就走过一段向东的水路。二十多岁时，他离开蜀地，过三峡，到过云梦，又在湖北安陆住下来。远游时，他结识过许多朋友。眼前上船的这一位，年长于他，在他的笔下甚至和一座高山相仿。[lifeBai][baiMeng][pGuangling]",
+      "另有一首《赠孟浩然》，第一句就喊“吾爱孟夫子”。李白喜欢他什么呢？年轻时看轻官爵，白头还肯在松云间高卧。结尾一句“高山安可仰”，连起身仰望都像嫌自己隔得太远。[baiMeng][owenFull]",
+      "这幅高士的画像，后世读者很熟悉。可孟浩然自己的诗里还写过“欲济无舟楫”，盼有人引荐。朋友落笔，总会把自己最看重的那一面写得格外分明。到了送行这天，李白又换了个更贴近的称呼，“故人”。[owenFull][baiMeng][pDongting][pGuangling]",
+      "这次不用“吾爱”，四句里干脆连个“我”字也找不着。楼在西，扬州在下游，眼下正值三月。花开得繁盛，远望如烟。去处、时节、眼前的风光，都替行人说好了。送行的人站在哪儿呢？[pGuangling]",
+      "找他，只要沿着“孤帆”往回看。大江上究竟有几条船，诗里没有清点。写进诗的只有朋友那一面帆。近时分辨得出帆，远了只剩下影子。再远，连影子也消尽在水天相接的一片碧色里。[pGuangling]",
+      "“尽”是眼睛能追到的尽头。最后一句开口却还在看，“唯见”。假如这一刻转过身去，就不会再有眼前这道江水。那位始终没有说“我”的送行人，原来一直在黄鹤楼边。[pGuangling]",
+      "船已经看不见，水却还在向天边流。再念一回“下扬州”，就知道眼前的江流会往哪里去。开头交代给行人的那条路，到最后，仍留在送行人的目光里。[pGuangling]"
     ],
     "related": [
       "songyuan",
@@ -3805,7 +5131,35 @@ const POEMS = [
     "aliases": [
       "送孟浩然之广陵"
     ],
-    "anthology": 30
+    "anthology": 30,
+    "sections": [
+      {
+        "at": 1,
+        "title": "先认一认船上的人"
+      },
+      {
+        "at": 4,
+        "title": "把“孟夫子”换成“故人”"
+      },
+      {
+        "at": 6,
+        "title": "从一面帆看到一条江"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "shengtang",
+        "at": 4,
+        "kind": "英文原著",
+        "source": "owenFull"
+      },
+      {
+        "book": "caitu",
+        "at": 6,
+        "kind": "逐篇导赏",
+        "source": "pGuangling"
+      }
+    ]
   },
   {
     "id": "longbiao",
@@ -3827,10 +5181,16 @@ const POEMS = [
       "“与”是给。“随君”另本作“随风”。两种文字都在古本中流传。[pLongbiao][baiSui]"
     ],
     "reading": [
-      "送孟浩然下扬州，李白还能站在黄鹤楼边目送一面帆。这一回，他得来的只有消息。题目先说“闻”，诗里又说“闻道”，等听到王昌龄被贬的消息，友人已经远过五溪。[pGuangling][pLongbiao]",
-      "王昌龄曾任江宁丞，后来贬为龙标尉。人们常用他做官的地方称呼他，便有了“王江宁”“王龙标”的称呼。这里连道别都来不及，一句“龙标过五溪”，新官职、远去的路和那个朋友便叠在了一起。[lifeWang][pLongbiao]",
-      "杨花已经落尽，杜鹃还在啼。这个暮春的消息从远处传来，下一句便要设法把牵挂送回去。两地都能见到的明月，恰好可以越过人所赶不上的路程。末句有“随风”和“随君”两种传本，读“随君”，被送的人就站在了眼前。[pLongbiao][baiSui]",
-      "王昌龄后来送另一位朋友时也写到月亮，“青山一道同云雨，明月何曾是两乡”。两首诗可以对读。李白请明月伴一个人远行，王昌龄又用同一轮月，把分处两地的人说成同乡。[pLongbiao]"
+      "在黄鹤楼送孟浩然，李白好歹还能望着船远去。这一回连船也赶不上。他听说王昌龄被贬时，消息里的人已经走出好远。能有什么东西，今天晚上就能追上朋友？[pGuangling][pLongbiao]",
+      "“左迁”是降职。王昌龄曾做江宁丞，后来贬去做龙标尉。人们常拿一个人任职的地方称呼他，所以“王江宁”和“王龙标”，叫的是同一位诗人。[lifeWang][pLongbiao]",
+      "在题目里，龙标是王昌龄被派去的地方。等到“闻道龙标过五溪”，“龙标”居然自己走起来了。远行的人刚换了一个官职，连朋友听说他近况时用的称呼也跟着变了。[lifeWang][pLongbiao]",
+      "由江宁往那边走，要逆着长江上去，过洞庭，入沅江，走到湘西一带。“五溪”两个字，就把好些溪流山路一并带进诗里。眼下又是暮春，柳絮已经飘尽，耳边还听见子规在啼。[pLongbiao]",
+      "题目的“闻”，到了诗里又是“闻道”。这是远处的消息传到李白身边。等他开口“我寄愁心与明月”，方向就掉了个头。先把牵挂交给月亮，再让月亮替自己去陪远行的朋友。[pLongbiao]",
+      "到了末句，古书在这里分了岔。有的《李翰林集》传本读作“随风”，宋代地理书《方舆胜览》收的却是“随君”。除了诗人的集子，还得找当年哪些别的书抄过这首诗，才看得见这一字的分别。[baiSui][chenBook]",
+      "读“随风”，明月载着愁心随风而去，着意在它怎样走远。换成“随君”，最要紧的便是陪着谁走。前一句刚说“我”，下一句就能直呼“君”，相隔千山万水的两个人总算在诗里说上了话。[baiSui][pLongbiao]",
+      "这样的差别还不止一处。连人们熟悉的“杨花落尽”，也有本子写作“扬州花落”。一种写出飘零的柳絮，一种先说出地名。只凭开头四个字替李白定下当时人在哪里，便得格外小心。[baiSui]",
+      "王昌龄在《龙标野宴》里说“莫道弦歌愁远谪，青山明月不曾空”。到了这样远的地方，身旁还有青山和月亮。远方朋友想送给他的，恰好也是这一轮月。[pLongbiao]",
+      "轮到王昌龄送柴侍御，他又写“青山一道同云雨，明月何曾是两乡”。李白要明月把两地间的路走完，王昌龄倒过来说，既然抬头都看见它，哪里还分得出你一个乡、我一个乡？[pLongbiao]"
     ],
     "related": [
       "furong",
@@ -3855,7 +5215,29 @@ const POEMS = [
       ],
       "tip": "此处只换末句一字，前文沿用同一底本。两种写法各有传本。[baiSui]",
       "src": "baiSui"
-    }
+    },
+    "sections": [
+      {
+        "at": 1,
+        "title": "先分清，龙标是人还是地方"
+      },
+      {
+        "at": 4,
+        "title": "一边传消息，一边寄牵挂"
+      },
+      {
+        "at": 7,
+        "title": "朋友后来也写到月亮"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "wenben",
+        "at": 5,
+        "kind": "读法延伸",
+        "source": "baiSui"
+      }
+    ]
   },
   {
     "id": "duzhuo",
@@ -3887,10 +5269,16 @@ const POEMS = [
       "“无情游”指忘却世俗人情的交往。“云汉”是银河，“相期”即相约。[pDuzhuo]"
     ],
     "reading": [
-      "《月下独酌》一组四首，这一篇先出了一道算术题。一壶酒，一个无人相伴的饮者，举杯之间便添成了三个。等到真要喝酒，月亮不懂得喝，影子也只能跟着人，刚添来的两个朋友就又都落了空。[pDuzhuo]",
-      "有一种系年把它放在天宝三载前后。李白曾奉召入长安供奉翰林，得到文学上的礼遇，想施展的政治抱负却难以实现。这层处境可以帮助理解孤独。就这一晚而言，诗里明说的只是“无相亲”。[pDuzhuo][lifeBai]",
-      "他很快又替月和影想出参加宴饮的办法。自己唱，月就在天上徘徊。自己舞，影也在地上零乱。月与影没有做出人力之外的事，换了“歌”“舞”两个动作，方才的冷清便写成了交欢。[pDuzhuo]",
-      "还记得前面说“暂伴”吗？末尾偏要“永结”。一醉便要散去的同伴，却被郑重约到遥远的银河再见。独酌的事实从来没有变，整首诗就在一次次结伴、一次次落空之间走到了天外。[pDuzhuo]"
+      "花间一壶酒，本来只有一个人喝。李白把杯子一举，立刻来了两位客人。谁也没走一步，怎么就从一人变成了三人？再往下数，这一席酒上的人数还会变好几回。[pDuzhuo]",
+      "《月下独酌》共有四首，眼前是第一首。有一种说法，把这场独饮放在天宝三载，也就是744年前后。前两年，李白已被玄宗召到长安，以文章受赏识，在翰林供奉。[pDuzhuo][lifeBai]",
+      "这本来是许多读书人羡慕的际遇。可是能为皇帝写文章，离他盼望的在政事上施展本领，还有一段距离。那段长安生活给他留下的失意，或许能帮人读懂开头的冷清。诗里能直接听到的，是“无相亲”。[lifeBai][pDuzhuo]",
+      "花有了，酒也有了，缺少一位能坐下一起喝的朋友。李白先往上看，举杯邀来天上的月亮。月光底下，地上的影子也有了一个席位。[pDuzhuo]",
+      "才说完“三人”，李白自己就看出难处了。月亮根本不懂得饮酒，影子呢，“徒随我身”，只会跟着他做一样的动作。刚才凑起来的一桌人，原来还是他一个人在喝。[pDuzhuo]",
+      "那就先“暂伴”吧，趁春天还在。他一开口唱歌，头顶的月亮仿佛舍不得走，徘徊着听。他一起身跳舞，脚下那道只能跟着动的影子，立刻也舞得零乱。方才最没用的本领，这时正合用。[pDuzhuo]",
+      "醒着时大家一同尽欢，喝醉了各自散去。把“独酌”“三人”“同交欢”“各分散”连起来读，一壶酒还没喝完，他已经尝过了几次聚和散。[pDuzhuo]",
+      "在《唐诗三百首鉴赏辞典》的新选里，紧接着这首的是《独坐敬亭山》。鸟飞尽了，云也独自飘走。剩下一个人，怎么又说“相看两不厌”？那座面对着他的敬亭山，也在看着他。[ciShu][baiTing]",
+      "独坐时，一人一山是“两”。独饮时，一人一月一影是“三”。这几位伴儿都不用应酬世俗的人情。诗末的“无情游”，便可以读作这样一场忘却世情的交游。[baiTing][pDuzhuo]",
+      "再回头听那个“暂”字，刚才只说姑且作伴。等到明明该散席了，他偏又说“永结”，把下一次相会郑重地约在遥远的银河。酒席留不住月亮，诗却替他们约好了再见的地方。[pDuzhuo]"
     ],
     "related": [
       "jingye",
@@ -3900,7 +5288,29 @@ const POEMS = [
     "aliases": [
       "月下独酌四首"
     ],
-    "anthology": 1
+    "anthology": 1,
+    "sections": [
+      {
+        "at": 1,
+        "title": "比空酒杯更难填的一个“独”字"
+      },
+      {
+        "at": 4,
+        "title": "请来了，怎么叫客人动起来"
+      },
+      {
+        "at": 7,
+        "title": "另一个“独”字，身边又多了谁"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "cishu",
+        "at": 7,
+        "kind": "选本对照",
+        "source": "ciShu"
+      }
+    ]
   },
   {
     "id": "jinjiu",
@@ -3908,8 +5318,8 @@ const POEMS = [
     "title": "将进酒",
     "type": "唐诗",
     "form": "乐府歌行",
-    "when": "盛唐 · 与友人宴饮",
-    "place": "嵩山一带",
+    "when": "开元或天宝年间 · 系年有异说",
+    "place": "一说在嵩山",
     "src": "baiJin",
     "lines": [
       "君不见黄河之水天上来，",
@@ -3948,11 +5358,16 @@ const POEMS = [
       "这里的“将”读 jiāng，是拿出来。末句说“同”，席上三个人分担的却是“万古”的愁。[pJinjiu]"
     ],
     "reading": [
-      "酒还没有端到人面前，先看见黄河，又看见镜子。河水从天际奔到海里不再回来，满头黑发也仿佛一天就白了。乐府旧题《将进酒》原是劝人喝酒的歌，这一次，催人举杯的是走得太快的时间。[pJinjiu][y17]",
-      "下一句把语气扳了回来。水不复回，花出去的千金却还会再来。李白曾奉召入长安供奉翰林，又离开了朝廷。仕途上暂时没有合适的位置，说到“我材”却仍然笃信终有用处。[pJinjiu][lifeBai]",
-      "读着读着，忽然听见他叫两个朋友的名字。换到敦煌写本《惜罇空》，这里叫完人便要唱歌，少了两声催酒。我们熟悉的“天生我材必有用”，在那个本子里也是“天生吾徒有俊才”，连说话的人都从“我”变成了“我们”。[baiJin]",
+      "满桌的人要喝酒，李白先让大家看两样东西。一条从天际奔来的大河，一面能照见白头发的镜子。到了劝酒最响亮的地方，他又突然喊了两个人的名字。谁在听他唱这首歌？[pJinjiu][gmInterview]",
+      "“岑夫子，丹丘生”，叫的是岑勋和元丹丘。《唐诗光明顶》讲到开元二十四年，把这场相聚放在嵩山。按书中这条时间线，736年，杜甫在东边写《望岳》，李白在嵩山和朋友饮酒，王维刚得张九龄提携，告别了山中故人。[gmYear][pJinjiu]",
+      "这样一排，几首名诗里的人忽然离得很近。可李白在什么时候写下这首歌，还有天宝十年、十一年等说法。若在751或752年，他早已历过玄宗召他入长安、又放他离去的起落。两种读法，相隔了整整一段翰林生涯。[jinDate][lifeBai][gmYear]",
+      "所以“天生我材必有用”可以往前听，听见一个人急着试试本领。也可以往后听，听见他经历挫折之后依然认定自己的才华。要在这两者之间拿主意，光凭一句“必有用”，还定不下年月。[gmYear][jinDate][pJinjiu]",
+      "《乐府诗集》把李白这篇接在梁昭明太子的同题作品后面。前一首开口是洛阳少年、长安游侠，酒碗也已经端出来了。李白接过劝酒的旧题，开头却是一连两声“君不见”，先把听的人从酒桌上带开。[y17][pJinjiu]",
+      "第一眼看得极远，黄河从天边冲到海里，有去无回。第二眼近得只隔一面镜子，早晨还是黑发，晚上已白得像雪。整条河的路，一辈子的时间，几句话就走完了。再听下文，偏偏是花掉的钱可以回来。“还复来”正顶着开头的“不复回”。[pJinjiu][baiJin]",
+      "再换个本子听。敦煌写本题为《惜罇空》，写“天生吾徒有俊才”。席上的“我们”都有才华。叫过两位朋友，就接着要唱歌。换回熟悉的本子，“吾徒”变成了“我”，中间又添两声短促的催促，“将进酒，杯莫停”。[baiJin]",
       "席间又多了一位古人。曹植曾写京洛少年去平乐观宴饮，李白把“美酒斗十千”请回诗里，让那位才华出众却仕途失意的陈王亲自做了饮者。才说圣贤寂寞，举出的酒客偏是这样一个人。[caoDu][pJinjiu]",
-      "最后连主人也插进来，说钱少了。刚才还在作客的李白索性替主人作主，马也好，裘也好，拿去换酒。直到全篇最后一个“愁”字，才听清从镜前白发到古人寂寞，满座的欢声里一直压着什么。[pJinjiu][baiJin]"
+      "诗里接着有人嫌钱少。“主人”究竟指元丹丘，还是诗人自己，也有不同解释。听他随即叫人去买酒，把马、把名贵的皮衣都拿来换，倒像连主人和客人的界限也顾不得了。[jinDate][owenFull][baiJin]",
+      "要说人生短促、该及时行乐，古人早有许多说法。李白偏要你听他一声声喊人、催人，连钱不够的插话也听得见。明明起头在说“我材”，收尾却说“与尔同销”。千金可以一个人散尽，从白发说到古人的这场“万古愁”，到头来他要和朋友一起担。[owenFull][gmInterview][pJinjiu]"
     ],
     "related": [
       "duzhuo",
@@ -4013,7 +5428,50 @@ const POEMS = [
         "这里的“将”读 jiāng，是拿出来。末句说“同”，席上三个人分担的却是“万古”的愁。[pJinjiu]"
       ]
     },
-    "anthology": 8
+    "anthology": 8,
+    "sections": [
+      {
+        "at": 1,
+        "title": "把嵩山的酒席放回哪一年"
+      },
+      {
+        "at": 4,
+        "title": "有些东西去了就不回来"
+      },
+      {
+        "at": 7,
+        "title": "说到圣贤寂寞，请来了哪一位酒客"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "guangming",
+        "at": 1,
+        "kind": "书中选文",
+        "source": "gmYear"
+      },
+      {
+        "book": "yuefuji",
+        "at": 4,
+        "kind": "原典",
+        "source": "y17"
+      },
+      {
+        "book": "wenben",
+        "at": 6,
+        "kind": "读法延伸",
+        "source": "baiJin"
+      },
+      {
+        "book": "shengtang",
+        "at": 9,
+        "kind": "英文原著",
+        "source": "owenFull"
+      }
+    ],
+    "companions": {
+      "望岳": "wangyue"
+    }
   },
   {
     "id": "baidi",
@@ -4035,10 +5493,16 @@ const POEMS = [
       "“住”是停，另本作“尽”。猿声还在耳边，舟已远去，“已”字让两件事在同一刻碰到一起。[baiZhou][baiKang]"
     ],
     "reading": [
-      "郦道元写三峡，写过两个片段。一处说急着传达王命的船，清早离开白帝，傍晚已到江陵。另一处写空山里的猿啸，回声拖得很长，渔人唱起它来，唱到眼泪打湿衣裳。李白把这段舟程和这阵猿声放进了同一首绝句。[sanXia][baiKang]",
-      "这趟船究竟载着哪个年纪的李白？有研究把诗系在青年出蜀时。许多选本和康震的讲解采用另一说，把它放在乾元二年，李白年近六十，刚从流放途中获赦。[baiYear][baiKang]",
-      "按后一种读法，那个“还”字便有了来路。安史之乱中，李白进入永王李璘幕府。永王兵败，他受牵连，流放夜郎。原先向西的行程忽然可以掉头了，同一条江，转眼成了送他东还的水路。[baiKang][pBaidi]",
-      "猿声依旧一阵接一阵，船却早已穿过山峡。有人听见猿声，觉得峡路漫长。这里山还一重接着一重，人在船上却只觉得快。舟的“轻”，既有顺水而下的速度，也容得下重获自由时的痛快。[baiKang][sanXia][pBaidi]"
+      "三峡两岸的猿叫起来，古时船上的人听着听着就落了泪。李白也听见了这声音，写进诗里，倒像在给一条飞快的小船计时。等这阵叫声过去，船已经到了哪儿？[sanXia][baiKang][pBaidi]",
+      "北魏郦道元在《水经注》里写三峡，先说两岸的山连得几乎没有缺口。有时接到紧急王命，船清早从白帝城发出，傍晚就到江陵。一千二百里水路，骑快马、乘长风也赶不上。[sanXia]",
+      "再往下读，同一段江面到了秋日初晴、清早落霜时，猿声在空谷里传开，久久不断。渔人的歌从巫峡有多长唱起，唱到猿啼三声，眼泪就沾湿了衣裳。[sanXia][baiKang]",
+      "一段让人觉得船快，一段让人觉得峡长。到了李白的四句诗里，急行的舟和拖长的猿声，竟落进同一个清晨。怎样叫人同时感觉到这么长的路、这么快的船？[baiKang][sanXia]",
+      "一种读法把这趟船放在759年。安史之乱中，李白进了永王李璘幕府，永王兵败，李白受到牵连，判流放夜郎。沿江西上，走到三峡一带，遇赦的消息到了。[baiKang][pBaidi][lifeBai]",
+      "这样读，这条船最让人高兴的事，是可以掉头了。原来逆水西行，前面还有漫长的流放路。如今一早辞别高处的白帝城，转身就能顺江东下。说“还”，有一份终于能回去的欢喜。[baiKang][pBaidi]",
+      "也有研究把它放在开元十三年，李白青年出蜀的途中。同一条江，同一条向东的航路，船头就从一个年近六十、重获自由的人，换成了初出蜀地的青年。诗里没提赦书。究竟怎样理解“还”字，正是人们讨论作年的一个关节。[baiYear][lifeBai]",
+      "从白帝到江陵有“千里”，赶完这一程却只用“一日”。一大一小挨在一起，让人先觉出快来。照遇赦说来听，船还在山中，心里已经赶到了江陵。诗里的“一日”，也就不用拿来算船每个时辰走了多远。[baiKang][sanXia]",
+      "后两句连“快”字也不用。岸上的声音还在继续，是“不住”。向后一看，重重的山已经过去，是“已过”。一个声音还没收尾，另一个动作竟已完成。[pBaidi][baiKang][baiZhou]",
+      "渔人的歌里，每一声猿啼都把峡谷拖得更长。李白这一回，却把一叶“轻舟”放在“万重山”旁边。山越多，越来不及细看，船上那份轻快也就越清楚。[baiKang][sanXia][pBaidi]"
     ],
     "related": [
       "xinglu",
@@ -4048,7 +5512,35 @@ const POEMS = [
       "下江陵",
       "白帝下江陵"
     ],
-    "anthology": 31
+    "anthology": 31,
+    "sections": [
+      {
+        "at": 1,
+        "title": "一本写江河的书里，有两段三峡"
+      },
+      {
+        "at": 4,
+        "title": "哪一年的李白站在船头"
+      },
+      {
+        "at": 7,
+        "title": "猿声未歇，船已经过去"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "caitu",
+        "at": 5,
+        "kind": "逐篇导赏",
+        "source": "pBaidi"
+      },
+      {
+        "book": "kang",
+        "at": 7,
+        "kind": "书中选文",
+        "source": "baiKang"
+      }
+    ]
   },
   {
     "id": "xinglu",
@@ -4078,10 +5570,16 @@ const POEMS = [
       "“济”是渡。“长风破浪”化用《宋书》中宗悫少年言志的话。[pXinglu][songQue]"
     ],
     "reading": [
-      "酒是清酒，盘是玉盘，李白却停杯，扔下筷子，拔剑四顾。早在南朝，鲍照就用同一个乐府题写过望着桌案吃不下、拔剑击柱叹息的人。李白接过这两个动作，下一步却走向了不同的地方。[baoRoad][hanTalk][pXinglu]",
-      "鲍照诗里的人说要弃官回家，接着写父母妻儿。李白这组诗通常系于离开长安时。他也刚刚经历过一次仕途上的转折，诗里站起来四下看的那个人，却连眼前该走哪条路都没有把握。[baoRoad][y70][pXinglu][lifeBai]",
-      "冰封的河过不去，大雪中的山也登不上。就在这里，水面上忽然多了一位钓者和一条梦中的船。吕尚和伊尹在得到重用以前都有过等待的日子，想到他们，已经断掉的路似乎又接了起来。[pXinglu]",
-      "可诗并没有立刻顺势扬帆。两声“行路难”和一句“今安在”，又把人拉回满是岔道的眼前。最后才借来宗悫少年时要乘长风破万里浪的志气。最要紧的是“会有时”，这个时候还在前面。[songQue][pXinglu]"
+      "一桌好酒好菜，李白却一口也吃不下。先放下酒杯，再扔开筷子，忽然拔出剑来。早在近三百年前，南朝也有一位诗人写过一顿吃不下的饭。他那一剑，倒真落在了一个地方。[baoRoad][hanTalk][pXinglu]",
+      "《行路难》是乐府旧题。《乐府诗集》里解释这支歌，早就把路上的难走和人这一生的难处放在一起。翻到南朝宋的鲍照，十八首中有一首开头便是“对案不能食，拔剑击柱长叹息”。[y70][baoRoad]",
+      "把这两句和李白并排读。鲍照写到拔剑，剑就击在柱上。接着，那个人索性说罢官回家去。朝夕能陪着父母，床前逗孩子玩，还能看妻子坐在织机前织布。一声长叹过后，他已经想好了回家后的日子怎么过。[baoRoad][hanTalk]",
+      "李白把不能下咽拆成“停杯”“投箸”两下。轮到剑出鞘，下一步却是“四顾”。那股非要冲出来的劲儿还在，往四面一看，竟找不到一个去处。沿着六朝到唐诗的来路找，鲍照交给后来人的，连同七言长句，还有这一股愤激。[hanTalk][gmMaking][pXinglu]",
+      "李白曾经奉诏入长安，供奉翰林。文章受到赏识，政治上的抱负却没能随之实现。这组诗通常放在他离开长安前后读。“四顾”以后，诗里接连出现了两条他想走的路。[lifeBai][pXinglu]",
+      "想渡黄河，水冻住了。想登太行，雪把山盖住了。“欲”和“将”都是刚想动身，还没迈开步子，就被后半句拦住。刚刚握着剑的那个人，到这里连一条去路都没有。[pXinglu]",
+      "眼看路断了，冰封的水面却换成了可以垂钓的碧溪。传说吕尚遇到周文王以前，曾在溪边钓鱼。接着又有一条船，那是伊尹受商汤聘用以前的梦，船从日月旁边经过。两个后来都做成大事的人，也各有一段无人问津的日子。[pXinglu]",
+      "要是故事就从这里接到“长风破浪”，念起来该多顺。李白偏偏又喊了两遍“行路难”。长长的七字句忽然断成三字一顿，连问“多歧路，今安在”。古人等到了他们的机会，自己的路又在哪里？[pXinglu][y70]",
+      "南朝少年宗悫被叔父问起志向，说愿乘长风破万里浪。李白借来这股志气，又在中间安下“会有时”。刚才问的是“今”，回答的却是“总有一天”。[songQue][pXinglu]",
+      "此刻再看诗里的水。黄河一度封冻，船只在梦里出现，最后却放眼到可以高挂云帆的大海。一顿饭还在眼前，那个拔剑四顾的人，已经替往后要去的地方选好了方向。[pXinglu][baoRoad]"
     ],
     "related": [
       "jinjiu",
@@ -4116,7 +5614,41 @@ const POEMS = [
       ],
       "tip": "《乐府诗集》卷七十一在相邻两联里留下了“雪暗天”“坐溪上”的读法。其余标点从本辑。[y71][pXinglu]"
     },
-    "anthology": 9
+    "anthology": 9,
+    "sections": [
+      {
+        "at": 1,
+        "title": "同一张桌子旁，两次拔剑"
+      },
+      {
+        "at": 4,
+        "title": "两段走不通的路，两位等到机会的人"
+      },
+      {
+        "at": 7,
+        "title": "到了海上，还差一个“时”字"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "yuefuji",
+        "at": 1,
+        "kind": "原典",
+        "source": "y70"
+      },
+      {
+        "book": "hanwu",
+        "at": 3,
+        "kind": "作者讲述",
+        "source": "hanTalk"
+      },
+      {
+        "book": "qiu",
+        "at": 6,
+        "kind": "逐篇导赏",
+        "source": "pXinglu"
+      }
+    ]
   },
   {
     "id": "chusai",
@@ -4138,10 +5670,16 @@ const POEMS = [
       "“但使”是只要，“不教”是不让。“飞将”常以汉将李广来解，诗里借指能守边的良将。[pChusai][liGuang]"
     ],
     "reading": [
-      "“出塞”原是乐府曲题。换了一个朝代，诗人仍能接过旧题，写边地戍守的事。王昌龄一起笔，就把时间推到了秦汉。从那时到眼前，月光照过的关塞，还不断有人出征。[pChusai]",
-      "如果把秦单给明月，把汉单给城关，七个字就被切成了两段。把两边合着读，月是历代的月，关也是历代的关。下一句说“人未还”，那个人就有了许多代人的身影。[pChusai]",
+      "王昌龄写过两个离家很远的人。一个说“不破楼兰终不还”，一个却是“万里长征人未还”。只换了“还”字前面的口气，一个像是出征人的誓言，一个听来却像是在数，他离家已经多久了。[wangQi][pChusai]",
+      "“出塞”原是乐府的曲题。王昌龄还用《从军行》这样的旧题写过一组诗。那里有一位黄昏登楼听笛子的人，笛子吹的是《关山月》，他想起的是万里外家里人的愁苦。关山、明月、万里，在两首诗里都碰得到。[pChusai][wangQi]",
+      "把王昌龄放回同时代写边塞的诗人中看看。王维奉命出使河西，有过一段实实在在的公差。他一写成诗，笔下就有了“汉塞”，有了东汉将军刻石记功的燕然山。唐朝的边塞诗，常常要借一张很老的地图来读。[gmInterview][pSaishang][shiSai]",
+      "王昌龄走得更远，头七个字就把秦、汉两个朝代摆了出来。明月只照秦朝，城关只归汉朝吗？古人有一种把话分在两处、让意思彼此补足的写法，叫互文。合着读，月亮和关塞从秦汉时起，就相伴到眼前。[pChusai]",
+      "第一句拉开的是时间。第二句只消“万里”两个字，又把路程拉长。“长征”在这里是到很远的地方去打仗。诗里没点出这是哪一次战事，也没说谁家的孩子离了家。[pChusai]",
+      "翻回《从军行》，“黄沙百战穿金甲”，打到铠甲都磨穿了，下面接“不破楼兰终不还”。说话的是决意打到底的人。到了《出塞》，换成“人未还”，仗要打到什么时候、家里还得等多久，都悬着没有下文。[wangQi][pChusai]",
+      "这样一个“未”字，前面是千年的关山，后面就要问，怎样才有可能让守边的人归来？王昌龄往历史里找了个答案。[pChusai][liGuang]",
       "读到“飞将”，可以回到《史记》。李广出任右北平太守，匈奴称他为汉朝的飞将军，几年不敢进入右北平。故事最值得留意的结局，竟是对方避开了边境。[liGuang]",
-      "末句同样止在阴山之前。前两句已经写够了出征有多远、等待有多久，后两句所盼的良将，功劳正在能让敌骑不再越过这道山。诗留给人的愿望，也就和那个迟迟不能回家的人连在了一起。[pChusai][liGuang]"
+      "“龙城飞将”常这样借李广来读，诗里盼的是能把边境守住的好将领。“但使”是只要，也带着盼望。真有这样一位将军在，末句会写他打了一场多么了不起的胜仗吗？[pChusai][liGuang]",
+      "到“不教胡马度阴山”便停了。战马连山都没能越过，诗里也就没有一场厮杀可写。从第二句那个迟迟未还的人想下去，一位良将最可贵的功劳，正是让边地有安宁的日子。[pChusai][liGuang]"
     ],
     "related": [
       "saishang",
@@ -4151,7 +5689,35 @@ const POEMS = [
     "aliases": [
       "出塞二首"
     ],
-    "anthology": 6
+    "anthology": 6,
+    "sections": [
+      {
+        "at": 1,
+        "title": "同一代诗人，怎样走到汉朝去"
+      },
+      {
+        "at": 4,
+        "title": "关山一直在，关下的人呢"
+      },
+      {
+        "at": 7,
+        "title": "飞将军的本领，写在一个“不”字里"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "guangming",
+        "at": 2,
+        "kind": "读法延伸",
+        "source": "gmInterview"
+      },
+      {
+        "book": "qiu",
+        "at": 5,
+        "kind": "逐篇导赏",
+        "source": "pChusai"
+      }
+    ]
   },
   {
     "id": "furong",
@@ -4173,10 +5739,16 @@ const POEMS = [
       "“如”是假如。设想洛阳的亲友打听近况，托辛渐以冰的清、玉的洁作答。[fuTang][baoBing]"
     ],
     "reading": [
-      "读前两句，辛渐已经动身了。夜里的寒雨铺满江面，天一亮，送行人眼里只剩一座孤山。接下来的话却越过路上的千山万水，先到了朋友将去的洛阳。[pFurong][fuTang]",
-      "王昌龄那时任江宁丞，仕途中有过贬谪。假如亲友问起他，捎一句平安原也足够。他托付的却是“一片冰心在玉壶”。这句话能答什么样的询问，要从冰和玉在古人的话里指什么说起。[lifeWang][pFurong][fuTang]",
+      "朋友临走，你托他捎个口信。要是家里人问起你，他该怎么答？王昌龄这封口信只有七个字。里面没有一句近况，只有一片冰，一把玉壶。[pFurong][fuTang]",
+      "芙蓉楼在润州，也就是今天的江苏镇江。王昌龄当时在江宁做县丞。写给友人辛渐的送行诗一共有两首，我们常背的是其中一首。另一首也有一座高楼，还写了在那儿喝酒，“高楼送客不能醉”。[pFurong][wangQi]",
+      "那一首的丹阳，城南是秋日的阴沉天色，城北是深深的楚云。这一首把满城的阴云化成一江寒雨。从“夜”读到“平明”，一夜过去，客人该走了。[wangQi][fuTang]",
+      "人有两位，“孤”字却落在楚山上。送客的人还站在江边，面前那座山越是孤单，越容易叫人想到，等客船走远，留下来的也只有他一个人了。[pFurong][fuTang]",
+      "第三句先送我们的心思去了洛阳。“如相问”，假如那边的亲友问起我。问他好不好，答一句平安就够。什么样的问话，要用一句“冰心”来回答？[pFurong][fuTang]",
+      "王昌龄考中过进士，做过汜水尉，仕途上有过贬谪。读他在江宁任职时写下的口信，有一件事比报上现在的官职更要紧。遇到这些起落，做人的操守变过没有？[lifeWang][pFurong]",
       "南朝鲍照写人的操守，把朱丝绳的直和玉壶冰的清放在一起。到了唐代，做过宰相的姚崇专门写了《冰壶诫》，借内外澄澈的冰壶提醒为官者持守清廉。这样的说法，朋友们听得懂。[baoBing][yaoBing][fuTang]",
-      "于是这封口信，省去了任所里的琐事和遭遇的辩白。亲友要知道的那个人，虽已换过做官的地方，他所看重的清白还在。诗从一江寒雨落到一片冰，天色的清冷也留在了回答里。[pFurong][fuTang]"
+      "把两首送辛渐的诗合起来看，另一首末句是“寂寂寒江明月心”。一样清冷的江水，一次借明月说心，一次借玉壶里一片冰说心。都从送别时眼前的天气，写到了别人看不见的内心。[wangQi][fuTang]",
+      "唐人笔记里有个旗亭听歌的故事，说几位诗人碰到乐人唱诗，这首送辛渐的绝句也在其中。故事里的几个人能否在那时那地相聚，很成问题。倒是借这个场面，可以听出一首诗在两种人耳朵里的差别。[owenFull]",
+      "辛渐知道朋友的遭际，听得出这句话要替他说明什么。偶然听歌的人，也许连辛渐是谁都不知道。越不知道，就越想问，究竟经历过什么，才会在分别的时候，把自己的一颗心这样清清楚楚地托给朋友？[owenFull][pFurong]"
     ],
     "related": [
       "longbiao",
@@ -4186,7 +5758,35 @@ const POEMS = [
     "aliases": [
       "芙蓉楼送辛渐二首"
     ],
-    "anthology": 28
+    "anthology": 28,
+    "sections": [
+      {
+        "at": 1,
+        "title": "先听前一晚的雨"
+      },
+      {
+        "at": 4,
+        "title": "洛阳亲友会问什么"
+      },
+      {
+        "at": 8,
+        "title": "当一封口信被陌生人听见"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "qiu",
+        "at": 5,
+        "kind": "逐篇导赏",
+        "source": "pFurong"
+      },
+      {
+        "book": "shengtang",
+        "at": 9,
+        "kind": "英文原著",
+        "source": "owenFull"
+      }
+    ]
   },
   {
     "id": "biedong",
@@ -4208,10 +5808,16 @@ const POEMS = [
       "“君”指董大，一般认为是琴师董庭兰。以反问作答，让远行人别为前路无人赏识发愁。[pBiedong]"
     ],
     "reading": [
-      "高适送董大的诗有两首。读完熟悉的这一首，可以先翻到另一首的结尾，“丈夫贫贱应未足，今日相逢无酒钱”。说出天下谁人不识你的这个人，写到相逢，竟把没有酒钱也写了进去。[gaoPoem][pBiedong]",
-      "董大通常被认作琴师董庭兰。声名在外和眼前有无安稳的着落，是两回事。两人在睢阳相逢的那段日子，高适自己也还在梁宋一带奔走，离后来进幕府、任节度使的年月尚远。[pBiedong][lifeGao]",
-      "前两句让人先看清楚，朋友要往什么样的天地里去。云压得低，太阳失了光，风里是远去的雁，近处又有纷纷落雪。说话的人没有挑一个晴朗的日子来宽慰朋友。[pBiedong]",
-      "正因如此，“莫愁”才来得有分量。高适不能替他改换眼下的境遇，却能当面肯定他的才艺和声名。把组诗两首合起来，一首写他们手里所有的，一首写他们在彼此心目中的分量。[pBiedong][gaoPoem]"
+      "一位琴师就要走进大雪里，朋友说，别发愁，天下谁会不认识你呢？既然久别重逢，他们会拿什么酒来饯行？高适写的另一首《别董大》，给了一个出人意料的回答。[gaoPoem][pBiedong]",
+      "董大通常被认作琴师董庭兰，“大”是排行。按通行的一种说法，天宝六载，也就是747年冬天，他和高适在睢阳重逢。睢阳在今天河南商丘一带，是高适曾经长久奔走的梁宋之地。[pBiedong][lifeGao]",
+      "往前数三年，李白、杜甫也曾来到梁宋，和高适一同出游。杜甫后来还一再想起这段交往。把三位后来名气那么大的诗人放回当时，高适的诗名才渐渐传开，仕途也还没有着落。[owenFull][fengMeet][mapGaoDu]",
+      "后来他会入哥舒翰幕府，经历安史之乱，做到节度使。眼下送别琴师的高适，自己也在四处漂泊。听他劝朋友时，得先把日后那些显赫的官衔放在一旁。[lifeGao][mapGaoDu][owenFull]",
+      "头一首，千里都是黄云。“白日曛”，大白天的太阳也暗下去了。北风把大雁往远处吹，雪却纷纷落到眼前。朋友一走出门，前路上就是这样一片天地。[pBiedong][gaoPoem]",
+      "翻到另一首，开头又见到鸟的翅膀。“六翮”本指翅膀上的长羽，诗里借鸟的飘摇说起人来。离开京洛，转眼已是十多年。前一首风雪中的雁还有方向，后一首写人，却觉得身不由己。[pBiedong][gaoPoem]",
+      "再往下就是“丈夫贫贱应未足，今日相逢无酒钱”。一场好不容易等来的相逢，眼前竟连置酒的钱都拿不出来。把两首摆在一起，“莫愁”这句话，就从真知道穷困是什么滋味的人嘴里说了出来。[gaoPoem][pBiedong]",
+      "假如只说前路会有知己，听来已经是一句好话。高适又追着问了一句，“天下谁人不识君？”这一问，让朋友自己去想，凭你手上的本领，到了哪里，会没人赏识？[pBiedong]",
+      "头一句的“千里”，眼光所及尽是昏黄的云。末一句的“天下”，比千里还远，那里却处处可能碰到知音。中间只有短短的“莫愁”二字，风雪一点都没停，前路已经换了模样。[gaoPoem][pBiedong]",
+      "说到底，能当面讲出“天下谁人不识君”的人，正是这场雪里第一个认识他、珍重他的人。没有酒钱的那一次相逢，也就有了一句比酒更能送朋友上路的话。[pBiedong][gaoPoem]"
     ],
     "related": [
       "shuzhou",
@@ -4221,6 +5827,28 @@ const POEMS = [
     "aliases": [
       "别董大二首",
       "送董庭兰"
+    ],
+    "sections": [
+      {
+        "at": 1,
+        "title": "三年前在梁宋，还有两位诗友"
+      },
+      {
+        "at": 4,
+        "title": "一群雁，飞过了两首诗"
+      },
+      {
+        "at": 7,
+        "title": "把“千里”和“天下”对着读"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "shengtang",
+        "at": 2,
+        "kind": "英文原著",
+        "source": "owenFull"
+      }
     ]
   },
   {
@@ -4229,7 +5857,7 @@ const POEMS = [
     "title": "望岳",
     "type": "唐诗",
     "form": "五言古诗",
-    "when": "开元年间 · 青年漫游齐赵",
+    "when": "青年漫游齐赵 · 作年有异说",
     "place": "泰山",
     "src": "pWangyue",
     "lines": [
@@ -4247,10 +5875,17 @@ const POEMS = [
       "“会当”是终当、定要。登上最高处，俯视众山，是由眼前远望生出的愿望。[wangDu][pWangyue]"
     ],
     "reading": [
+      "有两种看山的办法。站在山下，仰头看山有多高。登到山顶，低头看别的山有多小。杜甫脚下的地方还没换，一双眼睛已经把这两件事都做了。[owenFull][pWangyue]",
+      "写这首诗的青年，有件事没能办成。开元二十三年，杜甫考进士，榜上无名。父亲杜闲在兖州任职，他便到山东去。这趟行程有探亲，也有游历。冯至的《杜甫传》把吴越与齐赵的漫游放在长安求仕的十年之前，那时他的去处还有很多。[mapQi][fengChapters]",
+      "《唐诗光明顶》挑了开元二十四年，把望泰山的杜甫、在嵩山会友的李白和重回朝廷的王维放到同一年里。三个人各走各的路，读者却能在一页书上看见几种不同的前程。这是讲盛唐的一种排法。若要细究年月，《望岳》和《将进酒》的作年都有别说。单是《望岳》，也有迟至744年再游东方时才写的可能。[gmYear][owenFull][jinDate]",
+      "按736年这条时间线，两位日后结伴出游的诗人还不相识。冯至写两人相会前，特意追了追他们从前怎样来来去去，错过彼此。直到天宝三载，两人才在洛阳碰上，杜甫的诗里也才有了相约同游梁宋的话。[fengMeet][mapGift]",
       "杜甫写过三首《望岳》。这一首的岳是东岳泰山，当时他正年轻，漫游齐赵。题目给出一个“望”字，正文没有再用它，却从起头就在回答，站在远处望去，泰山究竟有多大？[pWangyue][wangDu]",
       "先看不见它的尽头。从齐到鲁，眼里连绵不断的还是青色。再望得细些，山的两面竟像有两种时辰。一座山有多高，杜甫不用尺丈来量，让人看它怎样把晨昏一刀切开。[pWangyue][wangDu]",
-      "到第三联，望山的人自己也进了诗里。胸中因层云而激荡，双眼追着小小的归鸟。山越看越大，视线却能收得这样细。最后那一声“会当”，才把人从眼前送到将来。[wangDu]",
-      "《孟子》说孔子登上泰山，天下都显得小了。那段话还谈到看过大海以后，寻常的水便很难再让人惊异。杜甫借来这种登高以后眼界一变的体验，写的却是自己一定要去登临的愿望。读到最后，他仍在望岳。[mengShan][wangDu][pWangyue]"
+      "“钟”把天地间奇妙秀美的东西都聚到一处。“割”却要分开，山南向阳，山北背阴，一明一暗。一个字往里收，一个字往外分。这两种看起来相反的力量，落到纸上都是为了写山势。[pWangyue][wangDu]",
+      "云在山腰起，激荡的却是看山人的胸口。鸟飞得越来越远，诗人用力睁大眼睛，追着它回去。到这两句，泰山的高大已经写到人的身体上了。接下来，他已经想亲自去到目力所及的最高处。[pWangyue][owenFull]",
+      "《孟子》说孔子登上泰山，天下都显得小了。那段话还谈到看过大海以后，寻常的水便很难再让人惊异。杜甫借来这种登高以后眼界一变的体验，写的却是自己一定要去登临的愿望。读到最后，他仍在望岳。[mengShan][wangDu][pWangyue]",
+      "闻一多写杜甫，把他放在几千年的文化传统里看。这传统怎样进了一位读书人的心？再翻开杜甫后来写给韦济的诗。他曾说自己的志愿是“致君尧舜上，再使风俗淳”。读过的古书，既给过他形容眼前山势的话，也给过他想在世上做事的尺度。[moDu][weiDu][mengShan]",
+      "许多年后他真在夔州登上高台，写下的却是“万里悲秋常作客”。那一次，山河有多大，也就是他离家有多远。回到泰山脚下，两个字格外值得慢慢念，“会当”。还没有到的地方，他笃信自己终有一天能到。[pDenggao][wangDu]"
     ],
     "related": [
       "denggao",
@@ -4260,7 +5895,56 @@ const POEMS = [
       "望岳三首其一",
       "岱宗夫如何"
     ],
-    "anthology": 2
+    "anthology": 2,
+    "sections": [
+      {
+        "at": 1,
+        "title": "落榜以后，去看泰山"
+      },
+      {
+        "at": 4,
+        "title": "一座山怎样把天色切开"
+      },
+      {
+        "at": 8,
+        "title": "从山下望，还是从山上望"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "dufu",
+        "at": 1,
+        "kind": "目录延读",
+        "source": "fengChapters"
+      },
+      {
+        "book": "guangming",
+        "at": 2,
+        "kind": "书中选文",
+        "source": "gmYear"
+      },
+      {
+        "book": "qiu",
+        "at": 6,
+        "kind": "逐篇导赏",
+        "source": "pWangyue"
+      },
+      {
+        "book": "shengtang",
+        "at": 7,
+        "kind": "英文原著",
+        "source": "owenFull"
+      },
+      {
+        "book": "zalun",
+        "at": 9,
+        "kind": "研究转引",
+        "source": "moDu"
+      }
+    ],
+    "companions": {
+      "将进酒": "jinjiu"
+    }
   },
   {
     "id": "yueye",
@@ -4286,16 +5970,49 @@ const POEMS = [
       "“幌”是帷幔。“双照”与首句的“独看”遥遥相对，眼下还只是“何时”才能实现的愿望。[pYueye]"
     ],
     "reading": [
-      "至德元载，长安陷落。杜甫把家人安顿在鄜州，听说肃宗在灵武即位，独自出发前往投奔，途中被叛军俘获，带回长安。此刻能够确知的，是他自己在长安望月。[pYueye][changan]",
-      "写下来的第一行却是“今夜鄜州月”。长安城里这个想家的人，把一轮月放到了妻子窗前。接着才冒出一个疑问，家里的孩子明明就在母亲身边，她怎么还算是“独看”？[pYueye][duYue]",
-      "孩子太小，不明白长安那边出了什么事。这样一来，妻子虽有人陪着，牵挂却没有人能分担。连夜雾沾湿发髻、月下手臂生寒，也是杜甫隔地设想出来的。人得在外站上多久，才会觉得湿，觉得冷？[pYueye]",
-      "“独”要等到最后的“双”才有回答。诗人没有只盼一封报平安的信，他盼的是两个人又一起靠在帘边，任月光把脸上的泪痕照干。下一年春天，仍困在长安的他会写到，战乱中一封家书值多少。[pYueye][spring][changan]"
+      "孩子们就在身边，怎么还说母亲一个人看月亮？他们能陪娘看月亮，却还太小，不懂得她牵挂着远在长安的父亲。这个“独”字，要读到末尾的“双”才算读完。[pYueye][duYue]",
+      "冯至在《杜甫传》里写到李杜相会前的日子，特地讲起杜甫成家，娶了一位姓杨的女子。后来安史之乱中同杜甫一道逃难、在分离时被他写进诗里的，就是这位杨氏。诗集里留下丈夫的思念，留给妻子自己的话很少。[fengMeet][pYueye]",
+      "天宝末年，这一家从奉先到白水，又到鄜州。就在前一年，杜甫冬天自长安赶往奉先，进门听见哭声，才知道小儿子已饿死。他在长诗里写自己做父亲的惭愧，接着想到没有生计的百姓、远在边地的士卒。[mapDuRiver][duFeng]",
+      "《唐诗光明顶》写到盛世将尽，把目光放在杜甫那一次回家的路上。隔年，连这条路也走不通了。长安失守，杜甫把家人留在鄜州，独自去投奔唐肃宗，途中被俘，押回了长安。[liuTalk][pYueye][changan]",
+      "试着把开头的“鄜州”换成“长安”。那会是一位父亲站在异地，望月想家。可杜甫只给了自己一个很晚才出现的地名。诗里先有月色，再有闺中的妻子，再有她身旁的孩子，到第四句，才读到他所在的长安。[pYueye][duYue]",
+      "“小儿女”是父亲对孩子们的怜爱。“未解”又把他们和母亲隔开。孩子也许看得见月亮，却还不懂得为什么一见月亮就想起长安。两个地方发生的思念，能互相懂得的，只有大人。[pYueye]",
+      "隔着城池山路，诗人连家信也难得到，怎么能知道妻子发髻上有水，手臂上发冷？这是他从自己的月夜想过去的。雾得积一阵子才湿，夜深了才渐渐寒。两个字替那位一言不发的人，量出她站在月光里的时间。[pYueye][spring]",
+      "末联的窗帘还在那里，看月亮的人却多了一个。“双照”是夫妻并肩，让同一片月光照在两个人脸上。诗人连团圆后脸上的泪都想到了，只把日期留成一句问话。[pYueye]",
+      "次年秋天，杜甫终于回到羌村。他在那里写下“夜阑更秉烛，相对如梦寐”。这一次光从手里的蜡烛来，两人真能看见彼此了，竟还有些不敢相信。把“独看”“双照”“相对”接起来，分别、盼望和重逢就有了各自的模样。[duFamily][mapDuRiver]"
     ],
     "related": [
       "chunwang",
       "jiuyue"
     ],
-    "anthology": 14
+    "anthology": 14,
+    "sections": [
+      {
+        "at": 1,
+        "title": "一家人走过的三处地方"
+      },
+      {
+        "at": 4,
+        "title": "月亮先照到了谁"
+      },
+      {
+        "at": 7,
+        "title": "“何时”后来有了回答"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "dufu",
+        "at": 1,
+        "kind": "书中选文",
+        "source": "fengMeet"
+      },
+      {
+        "book": "guangming",
+        "at": 3,
+        "kind": "作者讲述",
+        "source": "liuTalk"
+      }
+    ]
   },
   {
     "id": "weiba",
@@ -4337,10 +6054,16 @@ const POEMS = [
       "“明日”一下跳出灯下的今夕。再隔重山，彼此的将来都无从知晓。[pWeiba]"
     ],
     "reading": [
-      "安史之乱还没有结束。乾元二年春，杜甫从洛阳返回华州，途中访到少年时的朋友卫八。开头提起两颗很少同时在天上出现的星。这样两个人，今晚居然可以挨着一盏烛火坐下。[pWeiba][weiCi]",
-      "灯下先看清的是彼此的白头发。再问当年的朋友，许多人已经不在了。“二十载”本来只是一个数，直到孩子们一排排走出来，杜甫才用一个“忽”字让人看见，时间究竟过去了多少。[pWeiba][weiText]",
-      "儿女们问的原是一句家常话，您从哪里来？还没讲完，酒已经摆上了。外面下着雨，有人为这位突然出现的老朋友剪来嫩韭，刚煮的米饭里掺了黄粱。从儿女成行到新炊上桌，连用了四联，留给明天的话却只有一联。[pWeiba][weiCi]",
-      "主人一再劝酒，只说再见太难。那十杯酒没有让客人忘记时间，反倒让他想到明天。开头是天上两星难得相见，结尾是人间山岳又要相隔。把一夜饭菜写得越真切，便越能明白为什么他们都舍不得散席。[pWeiba][weiText][weiCi]"
+      "朋友家里的小孩来迎客，杜甫为什么吃了一惊？上回分别，朋友还没有成家。这一回，孩子们已经会问客人从哪里来，还会帮着端酒了。二十年有多久，等这一家人站到灯下，就看见了。[pWeiba][weiText]",
+      "乾元二年春，杜甫从洛阳返回华州。此前他做过左拾遗，因上疏为房琯说话获罪，后来改任华州司功参军。官职变了，战乱还在继续。此刻他走进一，题目称人家“处士”，说的是一位没有做官的人。[pWeiba][weiCi]",
+      "卫八是怎样一个人？对他的身世，诗里讲得极少。等写到他怎样招待客人，却连盘子里盛的什么菜都记了下来。开篇还有意拉远一步，先说“人生”。参、商此出彼没，平日不见，原是天下许多人都有的遭逢。[weiCi][pWeiba]",
+      "“今夕复何夕”，今晚到底是什么样的夜晚？这一问，才从人人都难免的分别，转到偏让我们碰上的相聚。天上的两颗星难得同见，地上有一盏小小的灯，两个人却都能坐到它的光里来。[pWeiba][weiText]",
+      "两人互相打量，先发现对方也白了头。问到别的旧友，竟有许多已经不在人世。“各”还连着当面的两个人，“半为鬼”已经牵出一群不能到场的人。刚才那一声惊喜，转眼成了听到死讯时的惊呼。[pWeiba][weiCi]",
+      "孩子出来了。对天天守着他们的父亲，从学走路到迎宾客，一天一天都有来历。只有隔了二十年才进门的老朋友会说“忽”。过去没说完的这些年，孩子们只用一句“来何方”，就把话头又交还给客人。[pWeiba][weiText]",
+      "客人的回答，诗里一个字也没有。下一句“问答未及已”，说话声还在，酒浆已摆出来。韭菜要冒着夜雨现剪，黄粱掺在饭里新煮。“剪”和“炊”两个字，让人跟着看见这家人怎样为一位久别的客人忙起来。[pWeiba][weiCi]",
+      "酒饮了十杯，醉意没上来，倒越发觉出“故意长”。这里的“故意”是故人的情意。主人一遍遍说相见难，诗人把意思接了下去，明天便又要隔着重重的山了。[pWeiba][weiCi]",
+      "把这夜放回杜甫的行程，明天的茫茫便有了实处。就这同一年，他回到华州，又离官西行，经秦州、同谷，年终到了成都。借《杜甫传》沿路读到陇右那一章，灯下这顿饭已经隔在好几段山路之外。[mapDutheory][mapRoutePoems][fengChapters]",
+      "《莫砺锋讲唐诗课》里，这次相见的题眼是“君子之交淡如水”。一桌家常菜，款待客人的心却一点也不淡。同一讲还收了《江南逢李龟年》。后一首写晚年遇见旧人，只给了四句，到“又逢君”就停笔。这一首却肯花二十四句，留住一家人的动作、饭菜的滋味，一直写到明天。相遇越是来之不易，越舍不得省略这个晚上。[moBook][pGuinian][weiText]"
     ],
     "related": [
       "guren",
@@ -4351,7 +6074,38 @@ const POEMS = [
       5,
       9
     ],
-    "anthology": 3
+    "anthology": 3,
+    "sections": [
+      {
+        "at": 1,
+        "title": "天上的两颗星，屋里的一盏灯"
+      },
+      {
+        "at": 4,
+        "title": "一句话还没问完"
+      },
+      {
+        "at": 7,
+        "title": "分别前的这一夜，有多长"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "dufu",
+        "at": 8,
+        "kind": "目录延读",
+        "source": "fengChapters"
+      },
+      {
+        "book": "tangke",
+        "at": 9,
+        "kind": "目录延读",
+        "source": "moBook"
+      }
+    ],
+    "companions": {
+      "江南逢李龟年": "guinian"
+    }
   },
   {
     "id": "xiyu",
@@ -4369,7 +6123,7 @@ const POEMS = [
       "晓看红湿处，花重锦官城。"
     ],
     "quote": "随风潜入夜，润物细无声",
-    "question": "题目里的“喜”，藏在这一夜的哪几个动作里？",
+    "question": "杜甫为什么一开口就说这雨好？",
     "focus": [
       "“乃”是就。“发生”说春天万物萌发生长。雨赶上了草木正需要它的时节。[duRain][xiyuDu]",
       "“潜”是悄悄地来。雨小到不易听见，滋润草木的作用却正在发生。[pXiyu]",
@@ -4377,14 +6131,43 @@ const POEMS = [
       "“重”读 zhòng。花朵饱含水分，沉甸甸地垂着。锦官城指成都。[duRain]"
     ],
     "reading": [
-      "在成都安顿下来以后，杜甫种菜养花，也和附近农人往来。经历过长途漂泊，终于有一块地方能看着草木从土里长出来。这时说一场雨“好”，先要问的是它来得合不合时节。[xiyuDu]",
-      "春天正需要水，雨就来了。可雨这样细，入夜时连声音都听不大见。诗里把一个“知”字给了雨，又用“潜”写它到来的样子，像一个知道别人需要什么、又不愿惊动人的来客。[pXiyu][duRain]",
+      "小路看不清，细雨听不见。天亮以后，去哪儿找这场雨留下的痕迹？看花。只要花朵喝饱了水，沉甸甸地低下头，昨夜那场雨就有了分量。[pXiyu][duRain]",
+      "说到杜甫，冯至在《杜甫传》里特地拈出一处最叫人忘不了的地方，成都草堂。可在离开华州，经秦州、同谷入蜀的路上，杜甫自己写的却是“成都万事好，岂若归吾庐”。还没到成都，他已经在想家。[fengRain][mapRoutePoems][mapDutheory]",
+      "到了成都，一家人起初借住在浣花溪边的寺院里。次年春天动手盖屋，到了暮春，才有自己的草堂。那首写“归吾庐”的诗里想的是远方的家。等到《春夜喜雨》这一年，溪边也有一间屋子、一方园子，值得他惦记了。[fengRain][mapGaoHouse][xiyuDu]",
+      "屋子是怎样盖起来的？杜甫把一位亲戚的来访写进诗题。表弟王十五出城来看他，还送来盖茅屋的钱。写到屋成，杜甫留意到两种鸟，乌鸦带着幼鸟暂时落脚，燕子来来回回选定新巢。漂泊过的人，看得出这两种停留的不同。[mapGaoHouse][mapDutheory]",
+      "他也亲自种菜养花。《春水》里，江水涨了，他写到怎么把水引进小园。读过这些小事，“好雨知时节”便跟日常生活紧紧连在一起。春天的种子正等着发芽，雨来得恰好。[xiyuDu][mapGaoHouse][duRain]",
+      "平日说“发生”，总会接着问，发生了什么事？这里的“发生”要拆开来听。春雨使草木萌发、生长。水进了泥土，多日以后才能看见它的功劳，夜里究竟有什么好写？[pXiyu][duRain]",
+      "说雨懂得时候，很像在夸一个办事周到的人。读“随风潜入夜”，风走在前头，雨轻轻跟上。下一句写它已做成的事，“润物”两个字早早落下，等读到“细无声”，才发现身边的草木已经湿了。[pXiyu][duRain]",
       "接下来竟不写雨，写黑。野外的小路和云天一同暗下去，只有江船的灯还亮着。人在夜里看不清雨丝，倒从这一片浓厚的云色里，看出了雨还会下下去。[duRain][pXiyu]",
-      "最后一句已是满城红花。若把“晓看”读作夜里的预想，天其实还没有亮，诗人已经想到早晨的花朵会吸足水分，沉甸甸地压在枝头。全诗没有再说“喜”，读到这里，已经能看到他对明天的盼望。[duRain][pXiyu]"
+      "“俱”是全都，“独”是只有。画一幅雨夜图，先用浓墨把小路和云天连起来，再留一盏小小的灯。恰恰因为有一处亮，人才能觉出别处有多暗。读到这儿，闭上眼睛听雨的那个人已经在向外看了。[pXiyu][duRain]",
+      "从一片黑里亮起一点灯火，转眼又添了一片“红”。“晓看”可以读成诗人在夜里往前想一步。明早去看，花瓣该是湿的。雨点积得多了，连花枝也要低垂。“重”读 zhòng，轻得听不见的雨，落了整夜，竟能把花压弯。[duRain][pXiyu]",
+      "一开始惦记的是身边草木，等想象的天色亮起来，花已经开到了锦官城里。成都就是锦官城。把题目的“喜”暂且遮住，再从第一声“好”读到这一城花，还是能听出写诗的人有多盼着天亮。[xiyuDu][duRain][pXiyu]"
     ],
     "related": [
       "chunxiao",
       "zaochun"
+    ],
+    "sections": [
+      {
+        "at": 1,
+        "title": "草堂边的小园"
+      },
+      {
+        "at": 5,
+        "title": "闭上眼睛，能听见吗"
+      },
+      {
+        "at": 9,
+        "title": "从一点船火到满城花"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "dufu",
+        "at": 1,
+        "kind": "研究转引",
+        "source": "fengRain"
+      }
     ]
   },
   {
@@ -4411,16 +6194,60 @@ const POEMS = [
       "“苦恨”有极为遗憾之意。“新停”指近来因病停酒，重阳登高又少了一件旧日能做的事。[pDenggao]"
     ],
     "reading": [
+      "重阳节，登高，饮酒，和亲友一起过节。杜甫登上了高处，身边却少了能一同登高的人，连那杯酒也刚刚停了。读到最后一行，才知道他这一天少了多少东西。[pDenggao][dengDu][pJiuyue]",
       "大历二年的重阳，杜甫流寓夔州。诗从高处望向峡江，风、天、猿声，水洲、白沙、回旋的鸟，十四个字已经换了六样景物。到下一联，视野忽然打开，只剩纷纷落叶和滔滔江水。[pDenggao][dengDu]",
+      "把头两句一小截一小截读，“风急”“天高”“猿啸哀”。下句正好也能分成三截。一阵风对着一片清水，高天对着白沙，叫声对着鸟的身影。更难得的是，风和天、水洲和沙，在各自那一句里也配得成对。景物那么多，七个字刚好安放得下。[pDenggao]",
+      "同一段峡江，李白也听过猿声。康震讲《早发白帝城》，把那两岸猿啼放回《水经注》的峡谷，声音在空谷里传得很久，能让人落泪。李白的船追着江流往前走，连啼声也赶不上它。杜甫此刻身在高台，风声、猿声和回旋不去的鸟，都在身边。[baiKang][sanXia][pDenggao]",
       "两样东西都有来去的方向。落叶无边，一片片向下。江水不尽，一浪浪过来。等到“万里”和“百年”出现，才听清前面那对“无边”“不尽”，怎样与一个人的路程和一生相对。[dengDu]",
+      "这一路可以从四川的几处住址读起。住进成都草堂，似乎安下家了。送严武出川，又因兵乱留在东川。重返成都，入严武幕府做事，后来再度离开。冯至把“夔府孤城”放在“幕府生活”之后。到了夔州，说自己是“客”，前面还得加一个“常”字。[mapDutheory][mapDuOffice][fengChapters]",
       "宋人罗大经把第三联拆出八层。离家远，恰逢秋，又是作客，还是长年作客。已到暮年，身上多病，登临高处，偏又独自一人。试着把“常”和“独”暂时拿掉，旅途有多长、身旁少了谁，便都淡了。[dengDu][pDenggao]",
-      "最后不再写万里江山，只写鬓发和一只停下的酒杯。重阳本有登高饮酒的习俗，多病的杜甫连这杯酒也刚刚停了。“新”字说的那点眼前变化，接在长年的“常”字之后，格外切身。[pDenggao][dengDu][pJiuyue]"
+      "《古典诗词鉴赏》细说这一联的用字。“万里”拉开的是离乡的距离，“常”再把时间拖长。“百年”本来可以说人的一生，在“多病”旁边，却提醒人已经到了晚年。江水的不尽和来日的有限，正好上下相接。[pDenggao][dengDu]",
+      "杜甫从前也写过痛快喝酒。梓州接到收复失地的捷报，写的是“白日放歌须纵酒”，只觉得好日子就要到了。如今已过四年，身子先跟不上了。那时说一个“须”，想喝就要喝，这里换成一个“停”。[victory][zi][pDenggao]",
+      "最后不再写万里江山，只写鬓发和一只停下的酒杯。重阳本有登高饮酒的习俗，多病的杜甫连这杯酒也刚刚停了。“新”字说的那点眼前变化，接在长年的“常”字之后，格外切身。[pDenggao][dengDu][pJiuyue]",
+      "再抬眼看一看这首诗的第一句。最初看见的是天够高、风够急，画里还找不到登高的人。读到“霜鬓”，人仿佛一下子近到面前，连他的白发也能数清。如此辽阔的秋天，最后停在了这个人的手边。[pDenggao][dengDu]"
     ],
     "related": [
       "wangyue",
       "jiuyue"
     ],
-    "anthology": 21
+    "anthology": 21,
+    "sections": [
+      {
+        "at": 1,
+        "title": "一开口，先听见峡里的风"
+      },
+      {
+        "at": 4,
+        "title": "眼前的江水，脚下的路"
+      },
+      {
+        "at": 8,
+        "title": "为什么偏偏写到一只杯子"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "kang",
+        "at": 3,
+        "kind": "读法延伸",
+        "source": "baiKang"
+      },
+      {
+        "book": "dufu",
+        "at": 5,
+        "kind": "目录延读",
+        "source": "fengChapters"
+      },
+      {
+        "book": "qiu",
+        "at": 7,
+        "kind": "逐篇导赏",
+        "source": "pDenggao"
+      }
+    ],
+    "companions": {
+      "早发白帝城": "baidi"
+    }
   },
   {
     "id": "guinian",
@@ -4442,16 +6269,71 @@ const POEMS = [
       "“落花时节”点出暮春。潭州在今湖南长沙一带。“又”字把江南眼前这一面和从前接起来。[pGuinian]"
     ],
     "reading": [
+      "一个人从前唱歌，你常常听。过了许多年，忽然又见到他。杜甫只写“又逢君”，没有说这回唱了什么。要懂这四句，先得弄清楚，谁还能记得当年的歌声。[pGuinian][liMusic]",
       "在杜甫年轻时，听李龟年唱歌是怎样一件事？《明皇杂录》说，开元年间李家兄弟以歌舞闻名，受到特别的礼遇，在东都洛阳建起大宅。能在岐王和崔九的堂上听到他的歌，便能望见那时的繁华。[liMusic][pGuinian]",
-      "杜甫用的字却轻得很。“寻常见”，常常见。“几度闻”，不止听过一回。要到下半首换了地方，才知道从前再平常不过的相见，后来有多难。[pGuinian]",
-      "中间隔着安史之乱。杜甫一家辗转流离，晚年到了潭州，李龟年也流落江南。唐人笔记还记载，后来他逢着好日子唱几首旧曲，席间竟有人掩面落泪，放下了酒杯。[changan][pGuinian][liMusic]",
-      "眼前偏也是个好日子，江南暮春，风景正好。诗里没有展开战乱，也没有转述两个人重逢时说了什么，只在落花中轻轻添了一个“又”。从“寻常”到这一个“又”，隔在两次相见之间的年月便都回来了。[pGuinian][liMusic]"
+      "岐王李范是唐玄宗的弟弟，崔九是做过殿中监的崔涤。把王宅和堂前并排写下，杜甫连哪一年的哪一场宴乐都不用挑。“见”写见过这个人，“闻”写听过这副嗓子。前一句有“寻常”，后一句有“几度”，从前的日子多到可以这样笼统地说。[pGuinian][liMusic]",
+      "《盛唐诗》分章写王维、高适、李白，后来才写到杜甫。把次序倒过来，从暮年的杜甫回望，前两句里的年轻听众，也正是后来同李白、高适一道游梁宋的人。他自己在《遣怀》里记得旧交，记得登过的吹台，还能把三人饮酒论交的事写出来。[owenBook][mapDuo][mapRecall]",
+      "这一次，诗在“闻”字后面留了一处极大的空白。开元年间的贵家堂上，下一句已经是大历五年，地点换成潭州，今天的长沙一带。中间那场改变了许多人生活的安史之乱，诗中没有一个字直接提起。[pGuinian][liMusic]",
+      "把《杜甫传》后半部的路程补回去，才知道一个听歌的人怎样到了江南。他在长安陷落后同家人失散，团聚后又远入蜀中，住过成都草堂，也住过夔州。出峡到江陵，再到公安、岳阳，晚年一只船便是他的落脚处。[fengChapters][mapDutheory][mapDuYue][pGuinian]",
+      "唱歌的人也离开了旧日的宅院。《明皇杂录》记李龟年流落江南以后，每逢好时节为人唱几支曲子，席间的人会掩面哭泣，放下酒杯。那是笔记记下的江南旧事。杜甫写这一次见面，却连眼泪都没有写。[liMusic][pGuinian]",
+      "莫砺锋把读这首诗的札记题作“余音绕梁的《江南逢李龟年》”。不妨同他书里的另一首重逢诗《赠卫八处士》对读。见卫八，有灯烛，有新剪的春韭，有一轮又一轮的酒。轮到一位歌者出场，歌声却只从回忆里传来。[moBook][weiText][pGuinian]",
+      "《唐诗光明顶》写一代诗人，从王湾在北固山下的一条船起笔，收在杜甫晚年的船上。同样写春天，王湾的江春抢在旧年未尽时便来了，杜甫的春天却已到了落花的时候。两条船之间，正好容得下从“寻常”到难得再遇的年月。[gmBoats][shiWan][pGuinian]",
+      "《明皇杂录》引这首诗，末句写作“落花时节人逢君”。读回通行本，换成一个“又”，眼前这一面便和早年不知多少次相见接上了。花在落，春光还好，人也还在。欢喜和惋惜，都从这一个字里出来了。[liMusic][pGuinian]"
     ],
     "related": [
       "weiba",
       "denggao"
     ],
-    "anthology": 32
+    "anthology": 32,
+    "sections": [
+      {
+        "at": 1,
+        "title": "能去听歌的那些年"
+      },
+      {
+        "at": 4,
+        "title": "两句诗之间，隔了多少年"
+      },
+      {
+        "at": 7,
+        "title": "一句“好风景”为什么叫人难过"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "caitu",
+        "at": 2,
+        "kind": "逐篇导赏",
+        "source": "pGuinian"
+      },
+      {
+        "book": "shengtang",
+        "at": 3,
+        "kind": "目录延读",
+        "source": "owenBook"
+      },
+      {
+        "book": "dufu",
+        "at": 5,
+        "kind": "目录延读",
+        "source": "fengChapters"
+      },
+      {
+        "book": "tangke",
+        "at": 7,
+        "kind": "目录延读",
+        "source": "moBook"
+      },
+      {
+        "book": "guangming",
+        "at": 8,
+        "kind": "读法延伸",
+        "source": "gmBoats"
+      }
+    ],
+    "companions": {
+      "赠卫八处士": "weiba"
+    }
   },
   {
     "id": "rumeng",
@@ -4475,10 +6357,16 @@ const POEMS = [
       "“绿”指叶，“红”指花。春风雨后，叶愈见繁，花愈见少。“应是”仍是推想。[pRumeng]"
     ],
     "reading": [
-      "这首小令有两个人说话。一个刚从浓睡中醒来，酒意还没有完全散。另一个正在卷帘，离窗外的景色更近。偏偏对海棠变化得最敏感的，是那个还要开口相问的人。[pRumeng]",
-      "她问了什么，词里没有照录。听到一句“海棠依旧”，才知道昨夜一阵风雨过后，她醒来先惦记的是花。一个“却”字说明，她原先想的答案恰好和眼前听到的不同。[pRumeng]",
-      "“知否，知否”连问两回，看似问卷帘人，自己已经抢着答了。海棠当然还在，可季节已经在一夜之间走了一步。叶子盛了，花少了，只说“依旧”，就把她最在意的那一点略过去了。[pRumeng]",
-      "宋代的胡仔在笔记里录下这首词，特别点出了“绿肥红瘦”的新鲜。把“绿”“红”还原成叶和花，再把“肥”“瘦”换成多和少，消息大致相同，词人仿佛能称量花叶消长的那份惜春之情，却难留下来了。[huZai][pRumeng]"
+      "一个人刚睡醒，还没走到窗前。另一个人正在卷帘，离海棠近得多。她们对着同一树花，一个说和昨天一样，一个说肯定不一样。谁看得更仔细呢？[pRumeng][huZai]",
+      "一阵风雨，一场浓睡，清晨醒来，先想知道外头的花怎样了。这个早晨读来熟悉。唐圭璋读到“绿肥红瘦”，把它和一首许多孩子都背过的唐诗放在了一起。[tangZha]",
+      "孟浩然说“夜来风雨声，花落知多少”。整首《春晓》到问话便结束，没有谁答他。换到李清照笔下，开头就交代昨夜风急雨疏。酒意还留着，醒来的人已经急着打听外头的事。这一回，房里恰好有人能答。[tangZha][pChunxiao][pRumeng]",
+      "晚唐诗人韩偓写《懒起》，担心的甚至也是海棠。想知道花还在不在，便侧卧着卷帘去看。李清照只把卷帘这件小事交给另一个人，窗前就多出一场小小的争辩。[pRumeng]",
+      "“试问卷帘人”，到底怎么问的，一句也没照录。我们要等下句“海棠依旧”说出口，才知道她牵挂的是海棠。要是卷帘人只答一声“是”或“不是”，读者到这儿还得猜。[pRumeng]",
+      "“依旧”本来是好消息。可她记得风那么急，一夜过去，怎么会一点变化也没有？“却道”这个“却”字，已经把两个人心里那点不一样说出来了。一个看见树上还有花，一个惦记的是，和昨天比又少了几朵。[pRumeng][tangZha]",
+      "“知否，知否？”短短两声，像在追问，又像急着纠正。话赶到这儿，连再等一次回答的工夫也没有，她自己已经说出了窗外“应是”的模样。[pRumeng]",
+      "“绿”是叶，“红”是花。叶子多起来，花儿少下去。换成“叶多花少”，意思大致还在。宋人胡仔读这首小词，特别挑出来称新的，偏偏是被我们换掉的那四个字。[huZai][pRumeng]",
+      "他紧接着还记下李清照另一句写秋天的词，“人似黄花瘦”。秋天，人的消瘦可以拿菊花来比。春天一夜风雨过后，海棠花又像人一样，竟也有了胖瘦。[huZai][pRumeng]",
+      "再听一回卷帘人的“依旧”。若只问有没有海棠，她的回答未必错。可是对一个舍不得春天过去的人来说，一点绿意长起来，一点红色消下去，一夜之间，春天就已经往前走了一步。[pRumeng][tangZha]"
     ],
     "related": [
       "chunxiao",
@@ -4488,7 +6376,32 @@ const POEMS = [
     "aliases": [
       "如梦令昨夜雨疏风骤",
       "绿肥红瘦"
-    ]
+    ],
+    "sections": [
+      {
+        "at": 1,
+        "title": "从唐朝的一个早晨说起"
+      },
+      {
+        "at": 4,
+        "title": "一个“却”字，泄露了她想听什么"
+      },
+      {
+        "at": 7,
+        "title": "把“绿肥红瘦”换成“叶多花少”试试"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "cihua",
+        "at": 2,
+        "kind": "书中选文",
+        "source": "tangZha"
+      }
+    ],
+    "companions": {
+      "春晓": "chunxiao"
+    }
   },
   {
     "id": "shengsheng",
@@ -4526,12 +6439,17 @@ const POEMS = [
       "“次第”指眼前这一番情形。“了得”是概括得尽、说得完。[pShengsheng]"
     ],
     "reading": [
+      "李清照从前和丈夫玩过一种找东西的游戏。说起书里一件事，看谁能记起它在第几卷、第几页、第几行。这首词开头，她一个人“寻寻觅觅”。找什么呢？这一回，读到最后也没有一个确切的答案。[jingLi][pShengsheng]",
+      "李清照在《金石录后序》里记下一件趣事。饭后，两个人坐在归来堂烹茶，拿成堆的书考彼此的记性。谁说对了谁先喝。有时赢的人高兴得捧杯大笑，茶全泼到怀里，反倒一口没喝着。[jingLi]",
+      "金兵南下，夫妇二人要带着多年收集的书画南走。挑了又挑，减了又减，还装了十五车书。青州老家留下十几间屋子的东西，打算第二年春天再来运。十二月青州陷落，那些东西全烧了。1129年，赵明诚病逝。[jingLi][lifeLi]",
+      "这段经历不能替“寻寻觅觅”指定一件失物。可当年两个人连一行字也能从书堆里找出来，再念起“旧时相识”，就知道这四个字里有多少东西，曾经是可以和人一同指认的。[jingLi][pShengsheng]",
       "一开口就是“寻寻觅觅”，整首词却没有说要找哪一样东西。紧接着的四个字，给出的是四周的情形，“冷冷清清”。再往下才到了心里的感觉。七组叠字，把动作、环境和心情挨次说了一遍。[pShengsheng][tangZha]",
-      "李清照在《金石录后序》里记过另一种“寻”。从前她和赵明诚饭后烹茶，指着成堆的书，比赛一件事究竟在哪本书的哪一卷、哪一页。答对了，笑得把茶泼在身上。后来南渡，藏书散失，丈夫也去世了。[jingLi][lifeLi]",
-      "这段自述不能替词里的寻找指定一件失物，却让“旧时相识”四字更可感。天上经过的是年年可见的雁，眼下能一起认出旧景的人，却已经不在窗边。再看满地菊花，连谁还有心去摘也成了问题。[pShengsheng][jingLi]",
-      "这一扇窗，究竟守了多久？有些选本把“晚来风急”写成“晓来风急”。读作“晓”，便是从清早端起酒杯，一直熬到黄昏听雨。读作“晚”，风、雁、黄花和细雨，可以全都挤在黄昏到天黑的那段光景里。只差一个字，“怎生得黑”的等待就有了两种长度。[tangZha][ningCi][songQing]",
-      "晚唐温庭筠写梧桐夜雨，听着“一叶叶，一声声”，一直滴到天明。李清照这一次独守的是黄昏。才问怎么熬到天黑，等来了暮色，又得一滴一滴听雨。时间被声音拖得这样长。[wenRain][pShengsheng]",
-      "开头声音密，结尾换成一句近乎口语的反问。已经说过寻找、冷清、酒淡、风急、雁过、花残，倘若把它们都叫作“愁”，这段时光怎样度过，反倒没有说清。[pShengsheng][songQing]"
+      "身体也不好安顿。才暖和一点，又冷了。两三杯酒都抵不过一阵风。风是几点起的？我们常念的是“晚来风急”，翻到朱彝尊的《词综》等选本，这个“晚”却是个“晓”。[tangZha][songQing][pShengsheng]",
+      "若是“晓来”，清早喝一点酒抵挡寒意，接着雁过，看见满地菊花，再守到黄昏听雨。词里的事情，从早晨一桩一桩往下排，正好铺开极难打发的一天。这是唐圭璋主张读“晓”的理由。[tangZha]",
+      "也可以照“晚”字读。词里没有明说那是早酒。从黄昏到天全黑，风起、雁过、望花、听雨，原也都来得及。这样一来，“独自怎生得黑”尤其难熬，余下不过短短一段暮色，她已经不知道怎样度过。[ningCi][songQing]",
+      "雁飞过时，要说的原是“正伤心”，却忽然认出了“旧时相识”。年年经过的雁倒还认得。低头看黄花，“如今有谁堪摘”，一个“谁”字，又叫人回到独自守窗的这一边。[pShengsheng][tangZha]",
+      "晚唐温庭筠写梧桐夜雨，“一叶叶，一声声”，空阶上一直滴到天明。李清照这边才等到黄昏，雨就来了。眼看天色暗下去，反而得靠耳朵去听时间，点点，滴滴。[wenRain][pShengsheng]",
+      "开头连着用了十四个字，到了结尾，倒像只消一个“愁”字就能说完。可若真只留下这个字，刚才满屋子里找了一遍的脚步，天上飞过的雁，还有等不到天黑的那段光阴，又该放在哪里？[tangZha][pShengsheng][songQing]"
     ],
     "related": [
       "rumeng",
@@ -4575,7 +6493,29 @@ const POEMS = [
         "“次第”指眼前这一番情形。“了得”是概括得尽、说得完。[pShengsheng]"
       ],
       "tip": "这里只切换“晚”和“晓”，其余字句依同一底本。两种读法都见于历代选本。[songQing][tangZha][ningCi]"
-    }
+    },
+    "sections": [
+      {
+        "at": 1,
+        "title": "那间曾经堆满书的屋子"
+      },
+      {
+        "at": 4,
+        "title": "一个字，能把一天拉长多久"
+      },
+      {
+        "at": 8,
+        "title": "到了黄昏，雨还在往下数"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "cihua",
+        "at": 6,
+        "kind": "书中选文",
+        "source": "tangZha"
+      }
+    ]
   },
   {
     "id": "shuidiao",
@@ -4613,11 +6553,16 @@ const POEMS = [
       "“婵娟”在这里借指明月。盼着人长久安好，相隔再远也能同赏月色。[pShuidiao]"
     ],
     "reading": [
-      "小序里有“欢饮达旦”，还有“兼怀子由”。丙辰中秋，苏轼在密州做官，弟弟苏辙在济南。兄弟俩已经多年未见。席间可以尽兴喝到天亮，欢饮与想念一个不在席上的人，原来可以同时发生。[pShuidiao]",
-      "上片举杯问天，想象月宫的楼阁。话说到“我欲”，人就要乘风而去了。紧接着一个“又恐”，高处会不会太冷？再看脚边，月下还有一道清影可以伴自己起舞。人又留在了地上。[pShuidiao]",
-      "下片的月亮也从高处移下来。先经过屋阁，再靠近窗户，最后照住一个睡不着的人。开头的问题还是天上何年，这时问的已经是人间的事，亲人正离别，为什么偏在这一天圆？[pShuidiao]",
-      "等他把人的离合和月的圆缺排在一起，才发现两者都难如愿。于是所求也变了，先愿人长久，哪怕分居千里，仍有月光可共。第一句问月亮从什么时候有，末一句才说到，盼和谁长久地看它。[pShuidiao]",
-      "这首词还有一段可以接着读的下文。后来兄弟在徐州同过中秋，苏辙也填了《水调歌头》。他记得上一年的愁，也想到明晚又要乘舟离开。团聚真的来了，“此事古难全”仍在。[youMoon][pShuidiao]"
+      "一位哥哥仰着头，先好奇地问月亮几岁了。问着问着，口气却像在埋怨。你既然和我们没仇，为什么偏在人家不能团圆的时候，自己圆得这样好？[pShuidiao]",
+      "念到“明月几时有”之前，先留意词前短短一行小序。叶嘉莹讲苏轼的词，提醒人别轻轻放过他自己加的题目。这里若跳过开头那行字，从头到尾也找不见苏轼弟弟的名字。[yeCliff][pShuidiao]",
+      "“丙辰中秋”是1076年的八月十五。苏轼在密州做官，苏辙在济南，兄弟俩已有好几年没见面了。小序同时说了两件事，“欢饮达旦”，又“兼怀子由”。子由是苏辙的字。席间尽兴喝到天亮，挂念的却是没来同席的人。[pShuidiao][youMoon]",
+      "李白也问过“青天有月来几时”，问到后来，一代古人过去，一代今人又来，大家共看一轮明月。把苏轼的开头接上去，杯子和问题都在，第二问却忽然问起，月亮上头今晚是哪一年？[baiAsk][pShuidiao]",
+      "人还站在地上，心思已经到了天上的宫殿。刚说“我欲”，紧接着“又恐”。真能乘着风回到月宫，那样高的地方又怎么受得住寒冷？低头一看，脚边还有一道清影，可以陪自己起舞。[pShuidiao]",
+      "李白独酌时也写“我舞影零乱”，把下回相见约到银河。苏轼起舞之后，却把天上的日子和眼下的人间比了一比。接下来，连月亮也一步一步走近了人。[pDuzhuo][pShuidiao]",
+      "“转朱阁，低绮户，照无眠”。月亮绕过朱红的楼阁，慢慢低到雕花窗边。三个短句，三次挪动。前面还在仰望天上的人，此刻成了被月光照着的那个睡不着的人。[pShuidiao]",
+      "问月的口气也变了。“不应有恨”，你同我们并没有仇呀。为什么偏在人分开的时候圆？等他把人和月各排成一行，才看见月亮也有阴晴和亏缺，和人的悲欢离合一样，都有由不得自己的时候。[pShuidiao]",
+      "这才有了“但愿”。不再求月亮挑一个人人都能回家的日子再圆。只愿彼此长久平安，隔着千里，仍能共看这一轮月色。开头追问古往今来的月亮，最后这句祝愿，先有了一个可以叫出名字的人。[pShuidiao][baiAsk]",
+      "第二年中秋，兄弟俩真的在徐州团圆了。苏辙也填了一首《水调歌头》，记得上一年哥哥的愁，还写“今夜清尊对客，明夜孤帆水驿”。明晚又该上船了。聚到了一起，“但愿人长久”这句话依旧用得着。[youMoon][pShuidiao]"
     ],
     "related": [
       "huaiyuan",
@@ -4630,7 +6575,29 @@ const POEMS = [
       "兼怀子由"
     ],
     "preface": "丙辰中秋，欢饮达旦，大醉，作此篇，兼怀子由。",
-    "breakAt": 5
+    "breakAt": 5,
+    "sections": [
+      {
+        "at": 1,
+        "title": "把弟弟的名字放回去"
+      },
+      {
+        "at": 3,
+        "title": "一杯酒从人间举到天上"
+      },
+      {
+        "at": 6,
+        "title": "月亮先转过楼，再照进窗"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "shiqi",
+        "at": 1,
+        "kind": "读法延伸",
+        "source": "yeCliff"
+      }
+    ]
   },
   {
     "id": "niannu",
@@ -4666,11 +6633,16 @@ const POEMS = [
       "“尊”指酒杯。“酹”读 lèi，把酒洒向江月。词从遥想回到当下。[pNiannu]"
     ],
     "reading": [
-      "黄州江边的红色山崖，有人说是曹操兵败的地方。苏轼在给范子丰的信里，认真辨认过对岸的华容镇，又想到岳州也有一个华容县，末了只好说“竟不知孰是”。所以词中那三个字“人道是”，值得稍稍一停。[suLetter][pNiannu]",
-      "地方尚有疑问，人在江上却已经能想到曹操和周瑜。信里记着小舟、酒和笛声，词里放大的是直上天空的岩石和扑到岸边的浪。在这样一片声势中，当年的主将要怎样出场？[suLetter][pNiannu]",
-      "周瑜出场时，先写小乔新嫁。婚事和赤壁之战相距多年，词里却让新婚的青年和破敌的统帅一同站到江边。他甚至没有披甲持兵，只摇着羽扇，谈笑间，对方的战船已经烧尽。[pNiannu]",
-      "到“早生华发”，另一个人的年纪突然显出来。苏轼因乌台诗案贬到黄州，眼前这位年轻得意的周郎，恰好照出了自己蹉跎的年月。无论把“多情应笑我”读作自笑，还是想象周瑜在笑他，白发都是自己的。[pNiannu][suLife]",
-      "开头说江水早已淘尽古人，词里却刚让周瑜活过一回。最后他举起眼前的酒，洒向江上明月。古战场的方位依然可以考证，这一杯酒落下的地方，却分明是他谪居的黄州。[pNiannu][suLetter]"
+      "写赤壁大战，苏轼在“赤壁”前面先添了一句“人道是”。听人家说，这儿就是。原来他也查过地名，仔细查下去，却查出了两个华容。既然拿不准，周瑜又怎么会出现在他眼前？[suLetter][yeCliff]",
+      "苏轼因乌台诗案被贬到黄州。给朋友范子丰写信时，他说起城西的一处山脚，伸进江里，石壁红得像丹砂。有人说那是曹操兵败的赤壁，也有人说不是。他还沿着当年曹操退兵走的华容道，试着去核对。[suLetter][suLife]",
+      "眼前赤壁稍西的对岸，正好有个华容镇，似乎对得上。可岳州又有个华容县。信里问到最后，他自己也说“竟不知孰是”。词中留着“人道是”，既让我们听见当地的传说，也给这件拿不准的事留下了余地。[suLetter][yeCliff]",
+      "信里有小船、酒和笛声。到了词里，眼前的浪被放大成千堆雪，岩石像要穿破天空。“浪淘尽”说千古人物都已从大江上消失，才过几句，又忍不住说“一时多少豪杰”。其中有一位，马上就要回来了。[suLetter][pNiannu]",
+      "换到下阕，连称呼也换了。上面还说大家传说里的“周郎”，这里直呼他的字“公瑾”。“遥想公瑾当年”，先想起的竟是他刚娶小乔的时候。[pNiannu][yeCliff]",
+      "按史事，周瑜娶小乔时二十多岁，在赤壁指挥作战时已经三十多岁。相隔多年的两件事，词里把它们安在一处。新婚的青年和立下大功的主将，顷刻之间成了同一幅画像。[pNiannu]",
+      "上阕写浪，是穿、拍、卷。真写到打仗，眼前倒只剩一柄羽扇、一条头巾，周瑜还有闲暇谈笑。刚才江山的声势有多大，越显得这个使战船化成灰烬的人多么从容。[yeCliff][pNiannu]",
+      "念“故国神游，多情应笑我，早生华发”，先听见的是一个该被笑的“我”。可以想成苏轼笑自己多情，也可以想成周瑜重游故地，见到这个白了头的后人，会笑他年华空过。[pNiannu]",
+      "叶嘉莹讲词时，还请人把停顿往前挪一个字。照词调的节拍念，“多情应笑，我早生华发”。“我”字到了后一句开头，刚才还是雄姿英发的周瑜，眼下忽然是我，头发已经白了。试着念两遍，听听哪儿换了人。[yeCliff][pNiannu]",
+      "苏轼那时已四十多岁，刚经历过牢狱和贬谪。周瑜在这样的年纪以前，早已立下大功。末了他举杯，把酒洒向江上的月亮。古战场的地点依然有待考证，这杯酒所敬的古人、举杯人的身世，却在黄州这一刻相遇了。[suLife][pNiannu][suLetter][yeCliff]"
     ],
     "related": [
       "dingfengbo",
@@ -4680,7 +6652,29 @@ const POEMS = [
     "aliases": [
       "大江东去"
     ],
-    "breakAt": 4
+    "breakAt": 4,
+    "sections": [
+      {
+        "at": 1,
+        "title": "给朋友的信里，有一座红色山崖"
+      },
+      {
+        "at": 4,
+        "title": "周郎怎么穿着一身便服上场"
+      },
+      {
+        "at": 7,
+        "title": "一个“我”字，在哪里停"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "shiqi",
+        "at": 8,
+        "kind": "作者另文",
+        "source": "yeCliff"
+      }
+    ]
   },
   {
     "id": "qingyu",
@@ -4710,11 +6704,17 @@ const POEMS = [
       "“蓦然”是忽然。“阑珊”是稀落、将尽，和开头灯如繁花的盛况相对。[pQingyu][xinDeng]"
     ],
     "reading": [
-      "词开头没有告诉我们要找人。灯树开花，星雨落下，马车驶过，箫声在动。灯市越写越热闹，视线却渐渐从满城的光缩到身旁走过的几个人，连发上的装饰和擦身而过的香气都留意到了。[pQingyu][xinDeng]",
-      "直到“众里寻他千百度”，才明白为什么看得这样细。人群里经过了这么多张脸，都没有找到。等到回头，要找的人却站在灯火已经稀疏的地方。从“花千树”到“阑珊”，词用光的明暗分出了人群和一个人。[pQingyu][xinYuan]",
-      "那个人始终没有姓名、没有一句话。联系辛弃疾南归后屡次建言恢复中原的经历，有读者从那个远离热闹的身影里看见词人自己的孤高。这种寄托之说能解释结尾的反差，词里却没有交代某一次具体的政治遭遇。[xinHist][pQingyu][xinYuan]",
-      "后来，王国维把这几句借到《人间词话》里，谈做学问、成事业的第三种境界。前面有登楼远望，有长久追索，到这里才忽然有所得。这样的读法把“寻”和“蓦然”之间的时间，拉成了一个人多年的工夫。[guoci][yeDeng]",
-      "再读《人间词话》紧接着的那一句，王国维自己也提醒，真拿这层意思去解释原词，词人未必答应。回到这一夜，灯火将尽，刚刚回头的人终于看见了他一直在找的那个人。[guoci][pQingyu]"
+      "元宵节找人，你会先往哪里走？街上最亮的地方，经过的人最多的地方，大概都得找一遍。辛弃疾把整座灯市点亮，陪我们看了大半首词，才透露今晚出来，原来还要找人。[pQingyu][xinYuan]",
+      "“花千树”的花，怎么偏在夜里开？这是正月十五的灯市。东风一起，满街灯树像同时开了花。再吹一阵，焰火从高处纷纷落下来，像一场星星下成的雨。[xinDeng][pQingyu]",
+      "好马拉着雕饰的车子过去，路上留下香气。听得见箫声，看得见月光转过来，鱼灯龙灯还在人群上方舞动。用“一夜”两个字，写了这场热闹有多长。[pQingyu][xinDeng]",
+      "往下看，离得越来越近了。蛾儿、雪柳、黄金缕，都是那时女子过节的头饰。听得见笑声，闻得到擦肩而过的暗香。人已经从身边走过，才听见词里第二个“千”字，“众里寻他千百度”。[pQingyu][xinYuan]",
+      "起头的“千”说灯多，后来的“千”说找过的回数多。直到这里回想一遍，才明白为什么方才一个个从眼前走过的人，连头上戴的花饰都看得那么仔细。[pQingyu][xinYuan]",
+      "“蓦然”是突然。费尽工夫往前找的人，偶然一回头，要找的那个人正站在灯火稀落处。写人群，车子、衣饰、笑语、香气样样都有。写这一个人，连衣服的颜色也没说，只给他选了一个站的地方。[pQingyu][xinDeng]",
+      "这就留下了不同的读法。可以读成元夜里意外的相逢。也有人联系辛弃疾南归后多次进言、志向难伸的处境，在远离繁华的身影里认出他自己的孤高。那是一种寄托的读法，词里并未指明哪一年的哪一件政事。[pQingyu][xinYuan][xinHist]",
+      "王国维把这几句放进《人间词话》，和另外两首词接在一起。先是独上高楼，望尽天涯的路。再是为了心里所求，衣带一天天变宽也不后悔。走到第三步，才有这一下回头。[guoci][yeDeng]",
+      "叶嘉莹讲起这三种境界，把一夜的寻觅放到求学的年月里看。先认清想往哪里去，再用很长的时间追寻，失败过许多次，到某一刻忽然明白。那一下虽来得突然，前面还有“千百度”的工夫。[yeDeng]",
+      "《人间词话》里尤其值得多读一句。王国维自己也提醒，真拿这层意思去解原来的词，写词的人未必答应。词句可以被后来人借去说自己的体会，借来做什么，和当初写的是什么，还得分开看。[guoci]",
+      "再回到这一夜，找了那么久的人终于回过头。那边没有更亮的灯，也没有一声回答。词就在“处”字上停了下来，让我们和他一起，认出人群以外那个身影。[pQingyu][xinYuan]"
     ],
     "related": [
       "chounuer",
@@ -4725,7 +6725,35 @@ const POEMS = [
       "青玉案元夕",
       "灯火阑珊处"
     ],
-    "breakAt": 3
+    "breakAt": 3,
+    "sections": [
+      {
+        "at": 1,
+        "title": "先找两处“千”字"
+      },
+      {
+        "at": 4,
+        "title": "人渐渐少了，才看清一个人"
+      },
+      {
+        "at": 7,
+        "title": "多年以后，灯下又多了一位读者"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "shiqi",
+        "at": 8,
+        "kind": "作者讲述",
+        "source": "yeDeng"
+      },
+      {
+        "book": "renjian",
+        "at": 9,
+        "kind": "原典",
+        "source": "guoci"
+      }
+    ]
   },
   {
     "id": "jingye",
@@ -4747,10 +6775,16 @@ const POEMS = [
       "抬头望月，低头念家。一次抬起，一次低下，从室外的月亮回到自己的心事。[pJingye][baiJing]"
     ],
     "reading": [
-      "“床前明月光”，头一句就把眼前是什么告诉了我们。下一句却说“疑是地上霜”。客中夜醒，视线先落到地上，清冷的月色和一层白霜，一时竟难分清。诗把认出月色以前很短的恍惚也保留了下来。[pJingye]",
-      "接下来人的动作只有两个。抬头，地上的亮光有了来处。低头，诗里第一次出现故乡。从看到光，到看见月，再到想起看不见的家，二十个字里，目光原来走了这样一条路。[pJingye]",
-      "不过，翻到宋本李白集，开头读到的是“床前看月光”，第三句是“举头望山月”。一个“看”字，让看月的人早早就在场。举头再望时，月亮又和远山有了联系。通行本的两处“明”，在这里一个都找不到。[baiJing]",
-      "这两个版本都能在中国的旧书中找到。宋刻李白集和《乐府诗集》留着“看月光”“望山月”的读法，明代李攀龙编《唐诗选》，已是我们熟悉的两个“明”字。还有选本只改动其中一处。等到《唐诗三百首》流行开来，今天常背的这一版便传得更广了。[baiJing][chenReport]"
+      "会背《静夜思》的人，试着把两个“明”字遮住。第一个空填“看”，第二个空填“山”。这样念，和宋代书里读到的很近。眼前这间屋子，跟着两个字变了什么？[baiJing][pJingye]",
+      "先念最熟的开头。“床前明月光”已经说出这片白是什么。紧接着却说“疑是地上霜”。读诗的人已经知道答案，夜里刚醒过来的那个人，倒还在拿不准。只这一瞬间，月光显得像霜一样白，也像霜一样凉。[pJingye]",
+      "“疑”以后是“举头”。抬起头，眼睛顺着地上这片光找到了天上的月亮。人们常用“举头望明月”作一幅画，画完还得再往下读一步，看看他什么时候想起家来。[pJingye]",
+      "头低下去，照理又该看见床前那片白了。诗里却只写“故乡”。四句下来，从地上到天上，最后停在一个眼睛已经看不到的地方。[pJingye]",
+      "要问这两个字是怎么来的，得先去找早先的书。李白在世时托人编的两部集子，都没有完整流传到今天。宋人重新收罗编次，刻印出李白的文集。这些本子离他亲笔写下诗句，已经隔了好几代人。[baiJing][chenBook]",
+      "在宋刻李白集和《乐府诗集》里，开头是“床前看月光”，第三句是“举头望山月”。“看”先放进一个动作，床前已经有了看月光的人。举头望去，一个“山”字又把月亮放到了远处的山边。[baiJing][pJingye]",
+      "还有些书只换了一处。翻到沈德潜编的《唐诗别裁集》，可以读到“明月光”和“望山月”配在一起。有的明代选本则正好反过来，留下“看月光”，下边已经用上“望明月”了。[baiJing]",
+      "一位研究者把三十八种文本排在一起对看。按那次调查，两个“明”字都和今天一样的写法，已经见于明代李攀龙编选的《唐诗选》。后来《唐诗三百首》广为流传，这一版就进了许多人的记忆。[baiJing][chenReport]",
+      "所以在别处的课本上碰见“看月光”“望山月”，用不着急着替人改错。旧书里原有不同的读法。知道哪个本子怎样印，还不能就此拿出李白亲笔的一页纸来。[baiJing][chenBook]",
+      "最后两种都念一遍。读两个“明”，床前的光和天上的月彼此照应。读“看”和“山”，眼光走的那条路更分明。无论念哪一个本子，到“低头”时，那个在外过夜的人想起的都是家。[baiJing][pJingye]"
     ],
     "related": [
       "huaiyuan",
@@ -4777,7 +6811,29 @@ const POEMS = [
       ],
       "tip": "此处并列宋本李白集与《唐诗三百首》通行读法。另有只换一字的选本。[baiJing]"
     },
-    "anthology": 24
+    "anthology": 24,
+    "sections": [
+      {
+        "at": 1,
+        "title": "在看见月亮之前"
+      },
+      {
+        "at": 4,
+        "title": "谁把两个“明”字换掉了"
+      },
+      {
+        "at": 7,
+        "title": "一首小诗，怎样传到我们这里"
+      }
+    ],
+    "bookReadings": [
+      {
+        "book": "wenben",
+        "at": 5,
+        "kind": "作者另文",
+        "source": "baiJing"
+      }
+    ]
   }
 ];
 
@@ -5153,9 +7209,9 @@ const AUTHORS = {
         "xinglu"
       ],
       [
-        "天宝年间",
+        "开元、天宝间",
         "远寄朋友，席间放歌",
-        "听说王昌龄被贬，作诗遥寄。《将进酒》则呼唤眼前两位友人。下列作品按交游并读。[pLongbiao][pJinjiu]",
+        "《将进酒》呼唤岑勋、元丹丘。诗的作年有736年、751年、752年等说法。听说王昌龄被贬时，李白又把对远方朋友的牵挂托给明月。两篇按交游并读，先后未定。[pLongbiao][pJinjiu][gmYear][jinDate]",
         "longbiao",
         "jinjiu"
       ],
@@ -5227,7 +7283,7 @@ const AUTHORS = {
       [
         "青年时",
         "齐赵漫游",
-        "从前读书作赋，后来漫游各地。站在泰山前面时，他还在设想将来登上山顶。[weiDu][pWangyue]",
+        "考进士落第后，杜甫曾在齐赵漫游，后来又到东方游历。《望岳》常系于开元年间，也有后一次出游所作的可能。诗里的登顶还在设想中。[mapQi][weiDu][pWangyue][owenFull]",
         "wangyue"
       ],
       [
@@ -5765,7 +7821,7 @@ const BOOKS = [
     "lens": "唐诗从哪里来",
     "ref": "hanBook",
     "intro": "王勃送别朋友，为什么会用到曹植写给兄弟的话？这本书把唐诗的起点往前推到六朝。顺着这条路读下去，会在送别诗里遇到旧日的兄弟，在李白的酒桌前看见早他近三百年的鲍照。[hanBook][boCao][hanTalk]",
-    "scope": "前四篇据书目与目录中的诗人选读。末篇《行路难》接着作者访谈里的两次“拔剑”往下读，各篇另附原典和赏析出处。[hanIndex][hanTalk]",
+    "scope": "初唐诗人的宴集、诗歌走出宫廷和陈子昂追慕建安，见公开选文〈浪漫的初唐〉。末篇两次“拔剑”据作者访谈。各篇的句意另据原典和逐篇导赏。[hanIndex][hanStart][hanPeer][hanTalk]",
     "ids": [
       "shuzhou",
       "yuchan",
@@ -5793,14 +7849,16 @@ const BOOKS = [
     "edition": "文汇出版社 · 2024",
     "lens": "一代诗人的相遇",
     "ref": "guangBook",
-    "intro": "盛唐的开场，留给了在北固山下停船的王湾。再读下去，写海上明月的张九龄，也可能就是孟浩然希望引荐自己的那位丞相。把这些人放回同一个时代，一首写湖水的诗便有了收信人。[guangBook][liuTalk][shiMeng][pDongting]",
-    "scope": "据公开目录、导语与作者访谈，依人物和时代编排连读。下列篇目含同一诗人的延读作品，单篇解释随文标明出处。[guangBook][liuTalk]",
+    "intro": "把三个人放回开元二十四年。杜甫望泰山，李白在嵩山饮酒，王维重回朝廷。三个人还没走到一处，诗中“会当”“必有用”和“兼负松上月”，已经各自说起前程。若依另一种系年，这三幅画面又会错开。[gmYear][gmInterview][jinDate][owenFull]",
+    "scope": "开元二十四年的并叙据本书试读，王湾篇参照开篇选文。小船首尾相接的线索及其他人物的连读结合书讯和访谈。作年有分歧的地方，诗页与地图均保留别说。[guangBook][gmYear][liuTalk][gmBoats][gmInterview]",
     "ids": [
       "beigu",
       "huaiyuan",
       "dongting",
       "chusai",
       "zhongnan",
+      "saishang",
+      "wangyue",
       "jinjiu",
       "yueye",
       "guinian"
@@ -5811,7 +7869,9 @@ const BOOKS = [
       "再把张丞相放到收信的位置。写到“欲济无舟楫”，前四句的湖水有了什么用处？",
       "从“秦时”读到“汉时”，边关上等不到归人的又是哪一代？",
       "王维说“行到水穷处”，这一趟出门却还没有结束。",
-      "听一席酒上的人如何说自己，再对读敦煌写本里的“吾徒”。",
+      "王维与张九龄分赴两个方向。诗中的汉代地名，能照着连成一条出使的路线吗？[gmYear][pSaishang]",
+      "试把望泰山的杜甫和赴嵩山酒席的李白放在同一年。两人的志向，有哪些说法？[gmYear][owenFull]",
+      "若将酒席放迟十几年，隔着一次长安的起落，再听“天生我材必有用”。[gmYear][jinDate]",
       "长安陷落之后，杜甫把一家人的望月拆成两座城。",
       "再遇当年的乐师，四句里有几个地方写到了开元旧日？"
     ],
@@ -5858,7 +7918,7 @@ const BOOKS = [
     "lens": "跟杜甫走八站",
     "ref": "fengBook",
     "intro": "“烽火连三月”的家书，要从哪里寄到哪里？先读前一年杜甫和家人分处两地时写的《月夜》，就知道他为什么等信。冯至作传时重视诗与诗之间的印证。这里也让一首诗里的疑问，在另一首里接着问下去。[fengRead][duYue]",
-    "scope": "据本书介绍与冯至作传资料，按杜甫行迹另编八篇。各站所系的时间、地点和解释，分别列在诗人志与诗页中。[fengBook][fengRead]",
+    "scope": "李杜会合前后的家事及交游据冯至原书选文。成都草堂一段据刘咏涛转引。其余按传记章次，循杜甫自述与史料连读。《述怀》《得家书》《羌村》三篇，写一封家书怎样有了回音。[fengBook][fengRead][fengMeet][fengChapters][fengRain][duFamily][duLetter]",
     "ids": [
       "wangyue",
       "yueye",
@@ -5874,7 +7934,7 @@ const BOOKS = [
       "长安 · 他知道妻子在鄜州，那一晚她怎么望月，却只能遥想。",
       "长安 · 过了一个冬天，再读“家书抵万金”，这封信联系着哪两处？",
       "重逢 · 老友的孩子已经长大，问了来处，却等不及把话听完。",
-      "成都 · 从入夜想到天明，怎样的雨才担得起“好”字？",
+      "成都 · 未到成都就想回家的杜甫，为什么会盼着明早去看锦官城里的花？[fengRain]",
       "梓州 · 消息刚到，回家的路已经在诗里走完了。",
       "夔州 · 读到“新停”时，再数一数登台人身上已有几层愁。",
       "江南 · 诗人和乐师都在，曾经听歌的两处宅第却只在回忆里了。"
@@ -5892,7 +7952,7 @@ const BOOKS = [
     "lens": "一首诗怎样被读见",
     "ref": "wenBook",
     "intro": "在闻一多笔下，张若虚问江月的那几句，和全篇的离情紧紧相连。可这首今天脍炙人口的诗，在早期选本里一度难觅踪迹。把闻一多的读法与程千帆追查的选诗史合看，便又多了一个问题。我们是在什么时候开始这样读它的？[wenGong][chengQian]",
-    "scope": "首篇据《宫体诗的自赎》及程千帆的研究。其余三篇从本书论四杰、孟浩然、杜甫的篇目延伸选读。[wenBook][wenGong]",
+    "scope": "《春江花月夜》据闻一多原文与程千帆的考辨。另三篇通过葛晓音、潘裕民、莫砺锋所引的闻一多论述追读，与诗文原典合看。[wenBook][wenGong][chengQian][geTang][panMeng][moDu]",
     "ids": [
       "chunjiang",
       "shuzhou",
@@ -5919,7 +7979,7 @@ const BOOKS = [
     "lens": "词人的身世与声口",
     "ref": "yeBook",
     "intro": "词里有时藏着第二个听众。苏轼把酒问天，却在小序里写了弟弟的名字。辛弃疾写军营，题目上有位收词的朋友。沿着叶嘉莹把词人与作品合起来讲的思路，先找听词的人，再听一句话到了他耳中有几重意思。[yeGuide][pShuidiao]",
-    "scope": "从苏轼、辛弃疾两位词人延读六篇。《青玉案》另据叶嘉莹公开访谈讨论后人怎样借用词句。其余篇目逐篇列出小序、史料与导赏。[yeBook][yeDeng]",
+    "scope": "循本书把词人经历与作品合读的方式选篇。赤壁、沙湖、元夕与博山题壁另参考叶嘉莹的公开讲述及访谈。书中讲次与作者另文分别标记。[yeBook][yeGuide][yeCliff][yeWind][yeDeng][yeFeng]",
     "ids": [
       "shuidiao",
       "dingfengbo",
@@ -5931,10 +7991,10 @@ const BOOKS = [
     "lead": [
       "密州中秋 · “兼怀子由”四个字，到下阕怎样变成一句祝愿？",
       "黄州沙湖 · 一起赶路的人也淋了雨，小序里是谁先觉得狼狈？",
-      "黄州赤壁 · 把周瑜与临江的词人各自所处的年纪和境况放在一起。",
+      "黄州赤壁 · 把“我”字换到后一句开头，谁在笑，谁已白了头？[yeCliff]",
       "元夕 · 在叶嘉莹讲述的读词经验里，一句灯市中的寻觅又走到了哪里？[yeDeng]",
       "寄友 · 题里明明有个陈同甫，词里怎么只听到号角和弓弦？",
-      "题壁 · 年少时想说愁，后来为什么只肯谈天气？"
+      "题壁 · 叶嘉莹讲南唐词里贴身的寒意，怎么会想起这个爱写愁的少年？[yeFeng]"
     ],
     "art": "shuidiao",
     "tags": [
@@ -5979,7 +8039,7 @@ const BOOKS = [
     "lens": "背过的诗还有别本",
     "ref": "chenBook",
     "intro": "把“床前明月光”换成“床前看月光”，诗里突然多了一个动作。陈尚君编校唐诗时，要把别集、总集和不同时代的选本放在一起核对。这里可以亲手换一次版本，看看从一字到半首的差别怎样改变阅读。[chenBook][chenReport][baiJing]",
-    "scope": "《静夜思》据作者专文及书展讲演。其余三篇为同法延读，分别参照施蛰存、薛天纬的文章和所列传本。页面以两种读法为例，保留其他异文线索。[shiWan][baiJin][baiSui]",
+    "scope": "《静夜思》据作者专文和书展讲演。沿用比对传本的方法，另读施蛰存论王湾、薛天纬论《将进酒》、孙秀华辨“随风”与“随君”。[chenBook][chenReport][baiJing][shiWan][baiJin][baiSui]",
     "ids": [
       "jingye",
       "longbiao",
@@ -6005,14 +8065,16 @@ const BOOKS = [
     "lens": "李清照窗外的时辰",
     "ref": "tangZha",
     "intro": "“三杯两盏淡酒”是早晨喝的，还是傍晚喝的？唐圭璋读《声声慢》，从下文的“到黄昏”往回推，主张上阕读“晓来”。若按另一些选本读“晚来”，那么漫长的守候，也许都发生在一天将尽的时候。[tangZha][ningCi]",
-    "scope": "《声声慢》据本书公开节选《读李清照词札记》，并列宁源声的商榷。《如梦令》是同一词人的延读篇，另据宋人笔记及今人导赏。[tangZha][ningCi][huZai][pRumeng]",
+    "scope": "三篇均从本书公开节选《读李清照词札记》展开。《声声慢》对照宁源声的商榷，《如梦令》与《春晓》则把一问一答、问而无答放在一起读。[tangZha][ningCi][huZai][pRumeng]",
     "ids": [
       "shengsheng",
-      "rumeng"
+      "rumeng",
+      "chunxiao"
     ],
     "lead": [
       "切换“晚”和“晓”，再读“守着窗儿，独自怎生得黑”，这一天从哪里开始？[tangZha][ningCi]",
-      "延读 · 这里说清了是昨夜的风雨。第二天早晨，隔着帘子能知道多少花事？[huZai][pRumeng]"
+      "同样记起昨夜的风雨，海棠花在不在，卷帘的人怎么答？[tangZha][huZai]",
+      "《如梦令》的问话有人来答，孟浩然的“多少”字后面，留给了谁？[tangZha]"
     ],
     "art": "shengsheng",
     "tags": [
@@ -6075,22 +8137,32 @@ const BOOKS = [
     "edition": "生活·读书·新知三联书店 · 2014",
     "lens": "同代人怎样写聚散",
     "ref": "owenBook",
-    "intro": "这本诗史把盛唐分成几代人来写。这里顺着书中的诗人次序，把目光放在朋友远行的时刻。王维还在劝酒，李白已经望不见船。到了杜甫，朋友终于又见面了，读来却是另一番滋味。[owenBook][pSongyuan][pGuangling][pGuinian]",
-    "scope": "按第四、六至九、十一章的人物次序另编。聚焦送别与重逢是本组的选篇思路，各篇解释见诗页。[owenBook]",
+    "intro": "朋友眼里的孟浩然，是一位不慕官爵的高士。往他自己的诗里找，还找得到一次认真的求荐。这部诗史从诗人怎样写自己、旁人怎样记得他们出发，让同一段身世有了不同侧面。[owenFull][baiMeng][pDongting]",
+    "scope": "书目信息列中译本，诗页根据英文原著的相关段落转述或延读，出处列英文版印页。送元二、别董大等篇另以诗中人物和场合对读，末篇借全书章次回望盛唐旧交。[owenBook][owenFull][pSongyuan][gaoPoem]",
     "ids": [
       "songyuan",
+      "jiuyue",
       "guren",
+      "dongting",
+      "chunxiao",
       "furong",
       "guangling",
+      "jinjiu",
       "biedong",
+      "wangyue",
       "guinian"
     ],
     "lead": [
       "王维 · 阳关以西的漫长旅程，被推迟了喝一杯酒的工夫。",
+      "王维 · 十七岁的思乡诗里，谁看谁像个“异客”？[owenFull]",
       "孟浩然 · 临别时，是主人又发出邀请，还是客人主动约定了下次相见？",
+      "孟浩然 · 李白眼里的隐士，如何开口向宰相求荐？[owenFull][shiMeng]",
+      "孟浩然 · 鸟鸣、风雨都听得见，花落了多少却只能猜。[owenFull]",
       "王昌龄 · 朋友要到洛阳去。除了口信，他还得带回一片什么样的心？",
       "李白 · 目送孟浩然远去，最后一个出现在眼里的景物是什么？",
+      "李白 · 为什么非得听见他在席间催人、喊人？[owenFull]",
       "高适 · 把第二首放回去，读读说出“莫愁”的人自己的处境。",
+      "杜甫 · 望着泰山和从泰山上向下望，什么时候换了位置？[owenFull]",
       "杜甫 · 当年的演奏者和听众如今在哪里重逢？"
     ],
     "art": "guangling",
@@ -6106,16 +8178,18 @@ const BOOKS = [
     "lens": "相见隔了多少年",
     "ref": "moBook",
     "intro": "同样是隔了很久才相见，杜甫写卫八，用了整夜的灯烛、春韭、黄粱和一连十杯酒。写李龟年，却只有短短四句。把两首重逢诗挨在一起，试着找一找，哪些年头是诗人自己说出来的，哪些得从人名和地名里去找。[pWeiba][pGuinian]",
-    "scope": "从本书第二、三讲目录选出三篇。导读以相隔、重逢串联，诗页另据篇下注明的鉴赏与史料展开。[moBook]",
+    "scope": "《春江花月夜》据公开选文拆开中间四句。两首重逢诗据第三讲目录拟题，具体内容另据诗文和传记。《渔翁》延伸到莫砺锋专论唐诗删改的文章。[moBook][moRiver][mo]",
     "ids": [
       "chunjiang",
       "weiba",
-      "guinian"
+      "guinian",
+      "yuweng"
     ],
     "lead": [
       "从望而不见开始。江水不停地流，碣石和潇湘隔着多远？",
       "隔了二十年，老友家里的哪些人、哪些事，让人一下看见岁月的长度？",
-      "这次重逢连一句寒暄也没有，前两句为什么要留下两处旧地名？"
+      "这次重逢连一句寒暄也没有，前两句为什么要留下两处旧地名？",
+      "另文延读 · 读到“山水绿”停一停，再把最后两句接回去，听听诗怎么收尾。[mo]"
     ],
     "art": "weiba",
     "tags": [
@@ -6154,7 +8228,7 @@ const BOOKS = [
     "lens": "一句词的第二种读法",
     "ref": "guoci",
     "intro": "有人在元宵夜的人群里寻人，王国维却从中读到了做学问的工夫。再多读一句，就会发现他亲自给这种读法留了余地。把原词和后来借它说出的话放在一起，才看得见同一句词走过的两段路。[guoci][yeDeng]",
-    "scope": "首篇对读《人间词话》论三种境界的一则。后两篇为辛弃疾词延读，从题目和收尾辨认说话的场合。[guoci]",
+    "scope": "元夕一篇回看三种境界之后的自注。另两篇从《人间词话》论真感情、论辛弃疾词中性情的文字延伸，回到题壁与寄友的场合。[guoci]",
     "ids": [
       "qingyu",
       "chounuer",
@@ -6217,7 +8291,7 @@ const BOOKS = [
     "lens": "两个三百首",
     "ref": "ciShu",
     "intro": "为什么同叫“三百首”，却会读到不同的诗？蘅塘退士依诗体分卷，这部辞典重新选篇，把同一位诗人的作品放在一起。把两份目录放在一起，韩愈的早春和柳宗元的江雪就成了很好的路标。[ciShu][tang]",
-    "scope": "据新一版编选说明和目录选出六篇。李白、柳宗元四篇也见于本辑所据的蘅塘退士本，韩愈这两篇见于新选。各篇导赏另列出处。[ciShu][tang]",
+    "scope": "据新一版编选说明与目录，连读相邻的作品。李白、柳宗元四篇也见于本辑所据蘅塘退士本，韩愈这两篇见于新选。比较所用的诗文与导赏另附在段落旁。[ciShu][tang][baiTing][hanTiao][liuPeak]",
     "ids": [
       "duzhuo",
       "languan",
@@ -7525,17 +9599,40 @@ const ATLAS = {
     {
       "id": "duTai",
       "year": 736,
-      "end": 740,
-      "date": "约 736 至 740 年间",
+      "end": 744,
+      "date": "约 736 至 740 年间，或 744 年",
       "place": "tai",
       "people": [
         "du"
       ],
       "kind": "work",
       "title": "在山下望泰山",
-      "text": "漫游齐赵时，泰山进入了杜甫的视野。“会当凌绝顶”的登临还在设想中。这里标出望山的区域，诗人当时站在哪里，诗中没有说。[mapQi][pWangyue][wangDu]",
+      "text": "《望岳》通常放在开元年间杜甫游齐赵时读，也可能作于744年再次东游。诗中向往登顶，这里只标出望山的区域，确切的立足处未详。[mapQi][pWangyue][owenFull][wangDu]",
       "poems": [
         "wangyue"
+      ],
+      "loose": true
+    },
+    {
+      "id": "baiFeast",
+      "year": 736,
+      "end": 752,
+      "date": "作年有异说 · 736 或 751、752 年",
+      "place": "songshan",
+      "people": [
+        "bai"
+      ],
+      "kind": "meet",
+      "title": "岑夫子，丹丘生",
+      "text": "“岑夫子，丹丘生”，席上有岑勋、元丹丘。《唐诗光明顶》采用开元二十四年嵩山相聚的说法。若按天宝十年或十一年说，李白已经离开翰林多年。这里依嵩山说标出相聚地点，三种系年不作连续行程。[gmYear][jinDate][lifeBai][pJinjiu]",
+      "poems": [
+        "jinjiu"
+      ],
+      "relation": "友人宴饮 · 时间地点有异说",
+      "loose": true,
+      "guests": [
+        "岑勋",
+        "元丹丘"
       ]
     },
     {
@@ -7752,28 +9849,6 @@ const ATLAS = {
           "work": "遣怀",
           "ref": "mapRecall"
         }
-      ]
-    },
-    {
-      "id": "baiFeast",
-      "year": 744,
-      "end": 755,
-      "date": "天宝年间 · 一说在嵩山",
-      "place": "songshan",
-      "people": [
-        "bai"
-      ],
-      "kind": "meet",
-      "title": "岑夫子，丹丘生",
-      "text": "《将进酒》忽然喊出两个人的名字。选本将这场酒宴放在元丹丘的嵩山居处，另一位友人是岑勋。诗的作年和传本有不同意见，这里保留选本的读法。[pJinjiu][baiJin]",
-      "poems": [
-        "jinjiu"
-      ],
-      "relation": "席间放歌 · 一说",
-      "loose": true,
-      "guests": [
-        "岑勋",
-        "元丹丘"
       ]
     },
     {
@@ -9744,9 +11819,9 @@ Object.assign(SOURCES, {
   },
   "mapGaoHouse": {
     "type": "原典",
-    "title": "《全唐诗》卷二二六 · 王抡与高适过草堂",
+    "title": "《全唐诗》卷二二六 · 成都草堂诸作",
     "origin": "维基文库",
-    "where": "从《王十七侍御抡许携酒至草堂奉寄此诗便请邀高三十五使君同到》读到下一首《王竟携酒高亦同过共用寒字》。前题相邀，后题记两人皆来。",
+    "where": "查《王十五司马弟出郭相访兼遗营茅屋赀》《堂成》《春水》，读建屋、鸟巢和引水灌园。再查邀王抡、高适至草堂的两首诗，前题相邀，后题记两人皆来。",
     "url": "https://zh.wikisource.org/zh-hans/全唐詩/卷226"
   },
   "mapGaoTalk": {
@@ -10678,12 +12753,141 @@ function createJourney({esc, icon, rich, art, texts, bookTitle, showDialog, hide
 }
 
 ;
+/* 《江南》五个方位。小鱼只有在读者换字时才游动。 */
+'use strict';
+function createLotus() {
+  const stops={间:[203,114,-21],东:[333,114,18],西:[68,107,162],南:[192,198,193],北:[212,35,-15]};
+  const rad=Math.PI/180;
+  const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  const place=([x,y,angle])=>`translate(${x} ${y}) rotate(${angle})`;
+  let frame;
+
+  function painting() {
+    const leaves=[
+      [24,15,1.22,28],[69,40,.68,164],[109,-12,.76,-23],[145,102,.91,49],
+      [115,146,.55,210],[255,130,.87,192],[237,155,.51,302],[378,19,1.16,72],
+      [319,42,.45,164],[411,206,1.45,-120],[329,217,.92,32],[287,236,.56,151],
+      [18,215,1.22,-125],[80,204,.67,44],[104,238,.58,23]
+    ];
+    return `<svg class="pond" viewBox="0 0 400 232" aria-hidden="true">
+      <defs>
+        <radialGradient id="pond-water" cx=".44" cy=".45" r=".8"><stop stop-color="#fbf4de"/><stop offset=".5" stop-color="#d6e5d5"/><stop offset="1" stop-color="#88b2a6"/></radialGradient>
+        <linearGradient id="pond-leaf" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#aaba77"/><stop offset=".55" stop-color="#598b67"/><stop offset="1" stop-color="#336858"/></linearGradient>
+        <linearGradient id="pond-petal" x1=".4" y1="1" x2=".55" y2="0"><stop stop-color="#ffe4ae"/><stop offset=".45" stop-color="#fff3df"/><stop offset="1" stop-color="#d96872"/></linearGradient>
+        <linearGradient id="pond-red" x1="0" y1="0" x2=".18" y2="1"><stop stop-color="#ec9932"/><stop offset=".45" stop-color="#db4a1a"/><stop offset="1" stop-color="#a12b1d"/></linearGradient>
+        <path id="pond-pad" d="M-3 -2Q8 -18 24 -34C13 -44 4 -38 -5 -42Q-19 -43 -27 -32C-38 -28 -46 -12 -42 0C-47 13 -36 29 -27 31C-17 42 -6 38 1 42Q19 42 26 32C41 29 47 11 41 -1Q46 -18 30 -30Q9 -14 -3 -2"/>
+        <g id="pond-lily">
+          <use href="#pond-pad" fill="#294c48" opacity=".17" transform="translate(1 6)"/>
+          <use href="#pond-pad" fill="url(#pond-leaf)" stroke="#587959" stroke-width=".7"/>
+          <g fill="none" stroke="#e2dea4" stroke-linecap="round">
+            ${repeat(15,i=>`<path transform="rotate(${i*23+9})" stroke-width=".77" opacity=".48" d="M-2 0Q${12+i%4} ${i%4-2} ${i%3+36} 0M21 0l9 -4M25 0l7 3"/>`)}
+          </g>
+          <circle r="2.6" fill="#ffe9ac" opacity=".83"/>
+          <g fill="#fffef1" opacity=".82"><ellipse cx="-13" cy="-20" rx="3" ry="2.6"/><circle cx="-18" cy="-17" r="1.3"/><circle cx="21" cy="15" r="2"/></g>
+        </g>
+        <g id="pond-bloom">
+          ${repeat(3,n=>`<g transform="rotate(${n*18}) scale(${1-.24*n})">${repeat(9,i=>`<path transform="rotate(${i*40})" d="M0 3C-4 -1 -15 -13 0 -30C12 -17 10 -7 0 3" fill="url(#pond-petal)" stroke="#cf8174" stroke-width=".48"/>`)}</g>`)}
+          <circle r="7" fill="#d59725"/>
+          ${repeat(12,i=>`<circle transform="rotate(${i*30})" cy="-6.5" r="1.25" fill="#fff2a1"/>`)}
+        </g>
+        <g id="pond-waves" stroke="#fffdf5" stroke-width=".9" opacity=".7" fill="none"><ellipse rx="31" ry="12"/><ellipse rx="38" ry="17" stroke-dasharray="42 31 22"/></g>
+      </defs>
+      <path d="M0 0H400V232H0Z" fill="url(#pond-water)"/>
+      <g fill="none" stroke="#627e62" opacity=".28" stroke-width="1.5"><path d="M-14 83Q75 114 146 102M253 130Q295 165 309 245M355 -12Q304 31 239 89M22 242Q100 192 115 148"/></g>
+      <use href="#pond-waves" x="122" y="133"/><use href="#pond-waves" x="313" y="46"/><use href="#pond-waves" x="339" y="193"/>
+      ${repeat(27,i=>`<circle cx="${(i*143+43)%400}" cy="${(i*i*3+29)%232}" r="${.7+i%3*.32}" fill="#ffffee" opacity=".86"/>`)}
+      <g class="pond-ring"><ellipse rx="35" ry="17" fill="none" stroke="#fff" stroke-width="1.5"/></g>
+      <g class="pond-fish" transform="${place(stops.间)}">
+        <ellipse cx="-3" cy="7" rx="23" ry="7" fill="#657359" opacity=".17"/>
+        <g class="pond-tail" fill="url(#pond-red)">
+          <path d="M-10 -5Q-22 -3 -29 -10L-39 -15Q-39 -5 -29 0Q-40 6 -36 15C-25 11 -26 4 -10 5Z" opacity=".88"/>
+          <path d="M-17 0L-35 -10M-20 0L-33 9" stroke="#ffe4a6" opacity=".8" stroke-width=".7"/>
+        </g>
+        <g fill="#e77834" stroke="#c2532a" stroke-width=".4" opacity=".85"><path d="M8 -6Q3 -16 -9 -17Q-10 -9 1 -6M8 6Q4 16 -9 17Q-10 9 1 5"/></g>
+        <path d="M-22 0Q-6 -13 9 -10Q20 -8 23 0Q18 10 9 10Q-6 13 -22 0" fill="#fff4d9" stroke="#b56032" stroke-width=".8"/>
+        <path d="M-22 0Q-13 -8 -6 -7Q-12 -2 -6 6Q-15 5 -22 0M-3 -9Q2 -12 8 -10Q3 -3 6 2Q2 8 -6 5Q-10 -2 -3 -9M10 -8Q18 -7 23 0Q18 9 10 8Q14 3 8 0Q7 -5 10 -8" fill="url(#pond-red)"/>
+        <path d="M-12 0Q-5 -4 4 0" stroke="#f3c269" stroke-width=".9" fill="none"/>
+        <g fill="#462715" stroke="#fff9ed" stroke-width=".68"><circle cx="17" cy="-5.2" r="1.8"/><circle cx="17" cy="5.2" r="1.8"/></g>
+      </g>
+      ${leaves.map(([x,y,s,a])=>`<use href="#pond-lily" transform="translate(${x} ${y}) rotate(${a}) scale(${s})"/>`).join('')}
+      <use href="#pond-bloom" transform="translate(257 92) rotate(17) scale(.96)"/>
+      <use href="#pond-bloom" transform="translate(52 194) rotate(44) scale(.64)"/>
+      <use href="#pond-bloom" transform="translate(72 9) scale(.57)"/>
+      <path d="M308 76q-10 8 -19 0q9 -7 19 0M87 168q-10 8 -19 0q9 -7 19 0M172 213q-9 8 -18 0q9 -7 18 0" fill="#e4a298"/>
+    </svg>`;
+  }
+  function drawing() {
+    return `<figure class="lotus" tabindex="-1" aria-label="跟着诗句找小鱼">
+      ${painting()}
+      <figcaption><span class="lotus-verse" aria-live="polite" aria-atomic="true">鱼戏莲叶<b>间</b></span>
+        <span>换最后一个字，看鱼往哪儿游</span></figcaption>
+      <div class="lotus-choices" role="group" aria-label="换一个字">
+        ${Object.keys(stops).map(k=>`<button type="button" data-direction="${k}" aria-label="鱼戏莲叶${k}" aria-pressed="${k==='间'}">${k}</button>`).join('')}
+      </div>
+    </figure>`;
+  }
+  function move(el,key,instant=false) {
+    const target=stops[key];
+    if(!target) return;
+    const fish=el.querySelector('.pond-fish'),tail=el.querySelector('.pond-tail'),ring=el.querySelector('.pond-ring');
+    const from=fish.position||stops.间;
+    const [x,y,angle]=from, [tx,ty,turn]=target;
+    el.querySelector('.lotus-verse b').textContent=key;
+    el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.direction===key)));
+    cancelAnimationFrame(frame);
+    ring.classList.remove('rippling');
+    function draw(pos,wag=0) {
+      fish.position=pos;
+      fish.setAttribute('transform',place(pos));
+      tail.setAttribute('transform',`rotate(${wag} -12 0)`);
+    }
+    const distance=Math.hypot(tx-x,ty-y);
+    if(instant || distance<2 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      draw(target);
+      return;
+    }
+    // Cubic path tangents keep the head facing forward, including when the reader changes direction mid-swim.
+    const reach=Math.min(75,distance*.56);
+    const steer=(v,delta,min,max)=>Math.max(min,Math.min(max,v+delta*reach));
+    const ax=steer(x,Math.cos(angle*rad),25,375), ay=steer(y,Math.sin(angle*rad),26,206);
+    const bx=steer(tx,-Math.cos(turn*rad),25,375), by=steer(ty,-Math.sin(turn*rad),26,206);
+    const begin=performance.now(),duration=660+distance*2.4;
+    function swim(now) {
+      if(!el.isConnected) return;
+      const u=Math.min(1,Math.max(0,(now-begin)/duration));
+      const t=u*u*(3-2*u),s=1-t;
+      const point=(a,b,c,d)=>s*s*s*a+3*s*s*t*b+3*s*t*t*c+t*t*t*d;
+      const slope=(a,b,c,d)=>s*s*(b-a)+2*s*t*(c-b)+t*t*(d-c);
+      const heading=Math.atan2(slope(y,ay,by,ty),slope(x,ax,bx,tx))/rad;
+      draw([point(x,ax,bx,tx),point(y,ay,by,ty),heading],25*Math.sin(8*Math.PI*u)*Math.sin(Math.PI*u));
+      if(u<1) frame=requestAnimationFrame(swim);
+      else {
+        draw(target);
+        ring.setAttribute('transform',`translate(${tx} ${ty})`);
+        ring.classList.add('rippling');
+      }
+    }
+    frame=requestAnimationFrame(swim);
+  }
+  function mount(el,initial) {
+    if(!el) return;
+    if(initial)move(el,initial,true);
+    el.addEventListener('click',ev=>{
+      const b=ev.target.closest('[data-direction]');
+      if(b) move(el,b.dataset.direction);
+    });
+  }
+  return {drawing,mount};
+}
+
+;
 (() => {
 'use strict';
 
 const $ = (q, root = document) => root.querySelector(q);
 const $$ = (q, root = document) => [...root.querySelectorAll(q)];
 const main = $('#main'), dialog = $('#overlay');
+const lotus=createLotus();
 const texts = Object.fromEntries(POEMS.map(p => [p.id, p]));
 const authorEntries = Object.entries(AUTHORS);
 const bookList = typeof BOOKS !== 'undefined' && Array.isArray(BOOKS) ? BOOKS : [];
@@ -10759,7 +12963,7 @@ const savedView = new Map();
 let stickyWatch;
 function observeOriginal() {
   stickyWatch?.disconnect();
-  const target=$('.reading-layout > :first-child');
+  const target=$('.reading-layout > .original');
   if(!target) return;
   const fit=()=>target.classList.toggle('pin-eligible',target.offsetHeight < innerHeight - 48);
   fit();
@@ -10774,6 +12978,7 @@ function rememberView() {
   scrollPlaces.set(page.key, window.scrollY);
   savedView.set(page.key, {
     line:$('.couplet [aria-expanded=true]')?.dataset.line,
+    direction:$('.lotus [aria-pressed=true]')?.dataset.direction,
     alt:$('.variants [aria-pressed=true]')?.dataset.value==='1',
     details:$$('main details').map(d=>d.open), libraryCategory,libraryAuthor,libraryLayout,homeCategory,heroPos,bookFilter
   });
@@ -10816,7 +13021,7 @@ function mark(id, showText=false, big=false) {
   return `<button class="mark-btn${showText?' has-label':''}${big?' big':''}" data-save="${id}" aria-pressed="${saved.has(id)}" title="${saveLabel(id)}" aria-label="${saveLabel(id)}">${icon('mark',big?22:20)}${showText?`<span>${saved.has(id)?'已收藏':'收藏'}</span>`:''}</button>`;
 }
 function route() {
-  const [v, id, ctx1, ctx2] = location.hash.replace(/^#\/?/,'').split('/');
+  const [v, id, ctx1, ctx2, spot] = location.hash.replace(/^#\/?/,'').split('/');
   const ok = (v==='poem' && Object.hasOwn(texts,id))
     || (v==='poet' && Object.hasOwn(AUTHORS,id))
     || (v==='topic' && Object.hasOwn(topics,id))
@@ -10832,7 +13037,10 @@ function route() {
       context = ctx1;
     }
   }
-  return {view:ok?v:'home',id:ok?id:undefined,contextType,context,key:location.hash||'#/home'};
+  // A shared passage link follows the book, even when an editor moves the paragraph.
+  const passage=spot==='passage' && contextType==='book'
+    ? texts[id].bookReadings.find(r=>r.book===context)?.at : undefined;
+  return {view:ok?v:'home',id:ok?id:undefined,contextType,context,passage,key:location.hash||'#/home'};
 }
 function renderChrome() {
   const active = ({
@@ -11020,6 +13228,7 @@ function poemText(p,refs,alt=false) {
     <button data-line="${i}" title="查看句读" aria-expanded="false" aria-controls="gloss-${i}">${variantLine(l,other||edition?p.lines[i]:null)}</button>
     <div class="gloss" id="gloss-${i}" hidden>${rich(notes[i],refs)}</div></div>`).join('')}</div>
     <p class="hint">${icon('stroke',15)}点诗句看注释${other?' · 朱色为异文':''}</p>
+    ${p.id==='jiangnan'?`<button class="lotus-invite" data-action="lotus">换个字，找小鱼 ${icon('down',14)}</button>`:''}
     ${parallel?'':controls}
     ${tip?`<p class="variant-tip">${rich(tip,refs)}</p>`:''}
     <div class="base-source">原文出处${footnote(source,refs)}${p.anthology?'　'+(other?'选本篇序':'《唐诗三百首》')+footnote('tang',refs):''}</div>`;
@@ -11084,8 +13293,11 @@ function renderBook(b) {
     </div>
    </section>
    <div class="book-list-head"><h2 tabindex="-1">连读诗单</h2><span class="muted">共 ${b.ids.length} 篇</span></div>
-   <ol class="path-list book-poems">${b.ids.map((id,n)=>{const p=texts[id];return `<li class="book-step">${figure(p)}
-    <div class="path-copy"><div class="muted">${pad(n+1)}　·　${byline(p)}</div><h3><a href="${idLink(p.id,b.id,'book')}">${bookTitle(p)}</a></h3><p>${rich(b.lead[n],refs)}</p></div>
+   <ol class="path-list book-poems">${b.ids.map((id,n)=>{
+     const p=texts[id], url=idLink(p.id,b.id,'book'), match=p.bookReadings.find(row=>row.book===b.id);
+     return `<li class="book-step">${figure(p)}
+    <div class="path-copy"><div class="muted">${pad(n+1)}　·　${byline(p)}</div><h3><a href="${url}">${bookTitle(p)}</a></h3><p>${rich(b.lead[n],refs)}</p>
+      <a class="book-passage" href="${url}/passage" aria-label="在《${esc(bookTitle(p))}》中读这一段，${match.kind}">${icon('fold',15)}读这一段 <small>${match.kind}</small></a></div>
     ${icon('arrow',23)}</li>`}).join('')}</ol>
    ${bibliography(refs)}
   </div>`;
@@ -11139,6 +13351,80 @@ function pathRibbon(p){
     <a class="path-current" href="${dest}">${icon('book',15)}<span>${label}</span><small>${n+1} / ${track.ids.length}</small></a>
     ${next?`<a class="path-forward" href="${idLink(next,track.id,isBook?'book':'topic')}">下一篇 ${icon('next',14)}</a>`:''}</div>`;
 }
+function passageText(p,s,refs) {
+  if(!p.companions) return rich(s,refs);
+  // Only the exact, editorially selected works open here. Identical titles can name different poems.
+  return s.split(/(《[^《》]+》)/u).map(part=>{
+    const id=part.startsWith('《') && p.companions[part.slice(1,-1)];
+    if(!id) return rich(part,refs);
+    return `<a class="verse-link" href="#/poem/${id}" data-compare="${id}" aria-haspopup="dialog" aria-label="对读${esc(bookTitle(texts[id]))}">${esc(part)}</a>`;
+  }).join('');
+}
+function renderEssay(p,refs) {
+  const titles=new Map(p.sections.map(({at,title},n)=>[at,`<h3 data-section="${at}" tabindex="-1"><span>${pad(n+1)}</span>${esc(title)}</h3>`]));
+  return `<div class="essay-body">
+    <div class="reading-bar" role="group" aria-label="赏析导览">
+      <button data-action="chapters" aria-haspopup="dialog">${icon('list',17)}本篇目录</button>
+      <button data-action="traces" aria-haspopup="dialog">${icon('fold',16)}书中线索 <small>${p.bookReadings.length}</small></button>
+      <button data-action="peek" aria-haspopup="dialog">${icon('book',16)}看原诗</button>
+    </div>
+    <div class="prose">${p.reading.map((s,i)=>`${titles.get(i)||''}<p data-passage="${i}" tabindex="-1">${passageText(p,s,refs)}</p>${p.id==='jiangnan'&&i===0?lotus.drawing():''}`).join('')}</div>
+  </div>`;
+}
+function showChapters(p) {
+  const chapters=p.sections.map(({at,title},i)=>`<button data-action="chapter" data-value="${at}">
+    <span>${pad(i+1)}</span>${esc(title)}${icon('next',16)}</button>`);
+  showDialog(`<div class="reader-panel"><h2 id="dialog-title">${esc(bookTitle(p))}</h2>
+    <div class="chapters"><button data-action="chapter" data-value="0">${icon('stroke',17)}${esc(p.question)}${icon('next',16)}</button>${chapters.join('')}</div>
+    <button data-action="refs" class="text-link">${icon('note',16)}资料与出处 ${icon('next',15)}</button></div>`,'chapters-dialog');
+}
+function showTraces(p,backTo) {
+  showDialog(`<div class="reader-panel">
+    <h2 id="dialog-title">书中线索</h2>
+    <p class="trace-hint">点一段文字，回到它在《${esc(bookTitle(p))}》中的位置。选本对照、目录延读和读法延伸由本站串编。</p>
+    <ol class="trace-list">${p.bookReadings.map(({book,at,source,kind})=>{
+      const b=books[book], excerpt=noRef(p.reading[at]);
+      return `<li><a class="trace-book" href="#/book/${book}">《${esc(b.title)}》${icon('next',15)}</a>
+        <div class="trace-meta"><span>${kind}</span>${esc(b.author)}</div>
+        <button class="trace-text" data-action="passage" data-value="${at}">${esc(excerpt.slice(0,48))}${excerpt.length>48?'…':''} ${icon('return',16)}</button>
+        <button class="trace-ref" data-source="${source}" data-book="${book}">${icon('note',14)}查出处 · ${esc(SOURCES[source].title)}</button>
+      </li>`;
+    }).join('')}</ol></div>`,'traces-dialog');
+  if(backTo) $(`.trace-ref[data-book="${backTo}"]`,dialog)?.focus();
+}
+function showOriginal(p,compare=false) {
+  // Reuse the current edition and its highlighted variants, without copying gloss controls or IDs.
+  const title=compare?p.title:$('#poem-text h1').textContent;
+  const edition=compare?'':$('.variants [aria-pressed=true]')?.textContent;
+  const verses=compare
+    ? p.lines.map((v,i)=>`<div class="couplet${i===p.breakAt||p.groups?.includes(i)?' new-stanza':''}">${esc(v)}</div>`)
+    : $$('#poem-text .couplet').map(row=>`<div class="${row.className}">${$('[data-line]',row).innerHTML}</div>`);
+  showDialog(`<div class="peek-poem"><h2 id="dialog-title">${esc(title)}</h2>
+    ${p.subtitle?`<div class="poem-sub">${esc(p.subtitle)}</div>`:''}
+    <div class="peek-meta">${byline(p)}${edition?' · '+esc(edition):''}</div>
+    ${p.preface?`<p>${esc(p.preface)}</p>`:''}
+    <div class="peek-stanzas">${verses.join('')}</div>
+    <div class="peek-actions"><button class="text-link" data-action="close">${icon('return',16)}${compare?'回到原处':'接着读赏析'}</button>
+    ${compare?`<a class="text-link" href="#/poem/${p.id}">读这篇赏析 ${icon('next',15)}</a>`:''}</div></div>`,'peek-dialog');
+}
+function focusPassage(at,chapter=false) {
+  const target=$(chapter&&at?`[data-section="${at}"]`:`[data-passage="${at}"]`);
+  if(!target) return;
+  // The dialog's close event must not move keyboard focus back to the old position.
+  triggerEl=undefined;
+  hideDialog();
+  $('.essay .located')?.classList.remove('located');
+  target.focus({preventScroll:true});
+  const heading=target.previousElementSibling;
+  const start=(!chapter && heading?.matches('[data-section]'))?heading:target;
+  start.scrollIntoView({block:'start'});
+  if(!chapter) {
+    target.classList.add('located');
+    clearTimeout(passageTimer);
+    passageTimer=setTimeout(()=>target.classList.remove('located'),3800);
+  }
+}
+let passageTimer;
 function renderPoem(p) {
   const a=AUTHORS[p.author],refs=refList(p);
   const backLabel=page.contextType==='book'?'返回书单':page.contextType==='topic'?'返回专题':'返回';
@@ -11157,7 +13443,7 @@ function renderPoem(p) {
        <h2>${p.question.split(/(?<=，)/).map(s=>`<span>${esc(s)}</span>`).join('')}</h2>
        <div class="meta">${p.when}${p.author==='yuefu'||p.when.includes(p.place)?'':'<i></i>'+p.place}<i></i><button data-action="refs">查阅出处（${refs.length}） ${icon('down',13)}</button></div>
      </div>
-     <div class="prose">${p.reading.map(s=>`<p>${rich(s,refs)}</p>`).join('')}</div>
+     ${renderEssay(p,refs)}
      <a href="#/poet/${p.author}" class="meet">${portraitImg(p.author)}
        <span><small>${p.author==='yuefu'?'歌辞源流':'走近'+a.name}</small><strong>${a.line}</strong></span>${icon('arrow',21)}</a>
      ${journey.poemEntry(p)}
@@ -11290,10 +13576,14 @@ dialog.addEventListener('click',ev=>{
 function showSource(k,from) {
   const r=SOURCES[k];
   if(!r) return;
+  const p=page.view==='poem' ? texts[page.id] : null;
+  const at=from.closest('[data-passage]')?.dataset.passage ?? from.closest('[data-paragraph]')?.dataset.paragraph;
+  const origin=from.dataset.book;
+  const trace=p?.bookReadings.find(t=>t.source===k && (origin ? t.book===origin : t.at===Number(at)));
   const group=from.closest('.bound-ref, .source-options');
   const items=group ? $$('button[data-source]',group) : [];
   const switching=from.closest('.source-options');
-  const options=items.length>1?`<div class="source-options" role="group" aria-label="本段出处">
+  const options=items.length>1?`<div class="source-options" ${at!==undefined?`data-paragraph="${at}"`:''} role="group" aria-label="本段出处">
     <span>本段出处</span>${items.map(b=>{
       const key=b.dataset.source;
       const n=b.dataset.number||b.textContent;
@@ -11302,10 +13592,13 @@ function showSource(k,from) {
     }).join('')}</div>`:'';
   showDialog(`<div class="source-card">${overline('资料出处 · '+r.type)}
    <h2 id="dialog-title" aria-live="polite">${r.title}</h2><p class="origin">${r.origin}</p>
+   ${trace?`<div class="source-trace">${trace.kind} · <a href="#/book/${trace.book}">《${esc(books[trace.book].title)}》${icon('next',13)}</a></div>`:''}
    <p class="source-note">${r.where}</p>
    ${r.excerpt?`<blockquote class="quotation">${esc(r.excerpt)}<cite>${r.speaker||'原典选句'}</cite></blockquote>`:''}
    ${options}
-   <a class="primary" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">查看原文 ${icon('go',17)}</a></div>`,'reference-dialog');
+   <a class="primary" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">查看原文 ${icon('go',17)}</a>
+   ${origin?`<button class="text-link trace-back" data-action="traces" data-value="${origin}">${icon('back',16)}书中线索</button>`:''}</div>`,'reference-dialog');
+  if(origin) $('.trace-back',dialog).focus({preventScroll:true});
   if(switching) $('.source-options [aria-pressed=true]',dialog)?.focus({preventScroll:true});
 }
 function about() {
@@ -11315,7 +13608,9 @@ function about() {
   showDialog(`<div class="about"><h2 id="dialog-title">关于诗外</h2>
     <p>诗词之外，还有写诗的人和他经历的时代。这里的每篇赏析都从一句诗出发，沿着诗人的自述、同时代的记载和已有的鉴赏文章，回到原作。</p>
     <h3>选本与字句</h3><p>本辑共收录 ${POEMS.length} 篇作品（${genreSummary}），涵盖 ${namedPoetCount} 位诗人${Object.hasOwn(AUTHORS,'yuefu')?'及乐府古辞':''}，编排 ${TOPICS.length} 个共读专题${bookList.length?`与 ${bookList.length} 部书房书目`:''}。${anthologyCount?`其中 ${anthologyCount} 篇依蘅塘退士本《唐诗三百首》目录相对次序排列。`:''}原文随所列底本，通用简体字，标点与分行依阅读需要调整。点诗句可看注释。</p>
-    <h3>如何查证</h3><p>赏析是依据所列材料串编的导读，篇中标出原文短引。点段末数字可查书目、取材位置和原文链接。切换对读本时，朱色标出写法有别的字，句注和底本链接也随之切换。诗里的寄托属于有依据的读法，作品年代不明的仅记时期。${bookList.length?'书房标明哪些篇目据公开章节整理，哪些从目录或访谈延伸选读。':''}</p>
+    <h3>怎么读一篇赏析</h3><p>点「本篇目录」挑感兴趣的一节。读到半途忘了前面的诗句，点「看原诗」。正文中带点线的篇名可以打开另一首诗对读，合上还能接着往下读。切换对读版本时，朱色标出写法有别的字，句注和底本链接也随之切换。</p>
+    <h3>如何查证</h3><p>赏析据所列材料串编，点段末数字可查出处、取材位置和原文链接。解读有分歧时，列出判断的依据。作品年代不详的只记时期，有不同说法的分别注明。</p>
+    <h3>书中的线索</h3><p>点「书中线索」能找到一部书与这首诗相接的那一段。书中选文、作者另文、访谈和研究转引各有标记。只借用编选次序或读法时，标作选本对照、目录延读或读法延伸。具体诗意和史实另列依据。</p>
     <h3>诗人地图</h3><p>从两汉到南宋，按作品分成十段。唐宋诗人的行迹、同游和送别都有随文出处。点位取今市县附近位置，连线只说明先后。底图依据 GMT 地形与 Natural Earth 水系绘制，古今河道有别。详见<a class="text-link" href="#/atlas">诗人地图</a>中的读图说明。</p>
     <h3>图像与收藏</h3><p>诗词配图与诗人画像均为 AI 生成的示意插图。诗人画像不作考据。采用开源字体 Ma Shan Zheng、Zhi Mang Xing 和 Noto Serif SC。收藏及字号存在此浏览器，网站不要求登录。</p>
     <details class="refs"><summary>全部参考资料 <span>${Object.keys(SOURCES).length}</span>${icon('down',16)}</summary>
@@ -11344,7 +13639,7 @@ const searchDB=POEMS.map(p=>{
     all:simplify([bookTitle(p),p.short,...(p.aliases||[]),a.name,...a.aliases,p.type,p.form,p.when,p.place,
       p.anthology?'唐诗三百首':'',a.dynasty,p.question, p.preface||'', ...p.lines,
       p.parallel?.title||'',...(p.parallel?.labels||[]),...(p.parallel?.lines||[]),noRef(p.parallel?.tip),...(p.parallel?.focus||[]).map(noRef),
-      ...p.reading.map(noRef),...p.focus.map(noRef),...refList(p).map(k=>SOURCES[k].title)].join(' '))};
+      ...p.sections.map(s=>s.title),...p.reading.map(noRef),...p.focus.map(noRef),...refList(p).map(k=>SOURCES[k].title)].join(' '))};
 });
 const bookSearchDB=bookList.map(b=>({
   b,
@@ -11374,7 +13669,7 @@ function searchHint(p,pattern,parts) {
   const line=[...p.lines,...(p.parallel?.lines||[])].find(l=>simplify(l).includes(pattern));
   let value=line||p.quote;
   if(!line && pattern) {
-    const source=p.reading.map(noRef).find(s=>s.includes(pattern)) ||
+    const source=p.sections.map(s=>s.title).find(s=>s.includes(pattern)) || p.reading.map(noRef).find(s=>s.includes(pattern)) ||
       p.focus.map(noRef).find(s=>s.includes(pattern)) ||
       refList(p).map(k=>SOURCES[k].title).find(s=>s.includes(pattern));
     if(source) {
@@ -11451,6 +13746,7 @@ function navigate() {
   renderChrome();
   main.innerHTML=renderers[v]();
   if(v==='atlas')journey.mount();
+  if(v==='poem' && id==='jiangnan') lotus.mount($('.lotus'),restored?.direction);
   recoverView(restored);
   main.dataset.route=page.key;
   observeOriginal();
@@ -11459,6 +13755,7 @@ function navigate() {
   const restore=!['poem','poet'].includes(v) && ['poem','poet','topic','book'].includes(old?.view) && !navigationFresh;
   const y=(goingBack || restore) && dest ? dest : 0;
   scrollTo(0,y);
+  if(page.passage!==undefined && !goingBack) focusPassage(page.passage);
   goingBack=navigationFresh=false;
 }
 let goingBack=false,navigationFresh=false;
@@ -11469,6 +13766,10 @@ function internalLink(ev,anchor) {
   if (href==='#main') {ev.preventDefault(); main.focus();return;}
   if (!href?.startsWith('#/')) return;
   ev.preventDefault();
+  if(anchor.dataset.compare) {
+    showOriginal(texts[anchor.dataset.compare],true);
+    return;
+  }
   hideDialog();
   if(anchor.hasAttribute('data-back') && knownStack.length) {
     goingBack=true;
@@ -11488,6 +13789,16 @@ function act(key,b) {
   switch(key) {
     case 'search': openSearch(); break;
     case 'about': about(); break;
+    case 'chapters': showChapters(texts[page.id]); break;
+    case 'traces': showTraces(texts[page.id],v); break;
+    case 'peek': showOriginal(texts[page.id]); break;
+    case 'lotus': {
+      const pond=$('.lotus');
+      pond.focus({preventScroll:true});
+      pond.scrollIntoView({block:'center'});
+      break;
+    }
+    case 'chapter': case 'passage': focusPassage(Number(v),key==='chapter'); break;
     case 'close': hideDialog(); break;
     case 'top': scrollTo(0,0); main.focus({preventScroll:true}); break;
     case 'prev': case 'next':switchHero(key==='next'?1:-1,key);break;
@@ -11527,6 +13838,8 @@ function act(key,b) {
       break;
     }
     case 'refs': {
+      triggerEl=undefined;
+      hideDialog();
       const refs=$('main .refs');
       refs.open=true;
       refs.scrollIntoView({block:'start'});

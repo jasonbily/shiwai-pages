@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+ <title>诗外</title>
+ <defs>
+  <filter id="stone" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".31" numOctaves="3" seed="21" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="B"/></filter>
+ </defs>
+ <g filter="url(#stone)" fill="#ac3928">
+  <path d="M6.5 2.75 28 2l20.8.5q4.6 0 4.7 4.6l.35 40.4q0 5.4-5.8 5.5l-39 .5q-6.6-.1-6.5-6l-.6-39q.2-5.7 4.55-5.75Z"/>
+  <g fill="#fff9e9">
+   <circle cx="37.6" cy="14.8" r="5.4"/>
+   <path d="M6 35c4.8-4.4 6.7-10.3 9.1-15.8l1.8.5 1.6 4.8 6.3-14.9 1.4.1 2.6 9.4 7.1 13.1-5.5-5.1-2.5 1.1-3.3-10.5-4.5 12-3.8-4.1-3.9 7.3L6 38Zm15.7 8.9c8.2-7 15.4-13.7 18.7-19.9l1 .3 2.4 5L47 27l3.1 9.4-4.3-3.9-3 1.4-2.2-4.5c-4 4.7-10.4 9.8-18.9 14.5ZM6.3 43c6.4-2.4 11.6-6.1 16-10l5.8-.8-11.9 9.2-9.7 4.8Zm22.4 4.5L47 37.8l2.8 1.3-12 7.1Z"/>
+  </g>
+ </g>
+</svg>

@@ -1,0 +1,2599 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#faf8f2">
+  <meta name="description" content="从一首熟悉的诗，读到诗人的处境和思想。诗外收录唐诗、宋诗、宋词与汉乐府，随文可查原典与鉴赏出处。">
+  <title>诗外 · 古诗词赏析</title>
+  <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/art/jiangxue.webp" as="image" type="image/webp" fetchpriority="high">
+  <style>
+@font-face{font-family:ShiwaiSong;src:url("assets/fonts/serif.woff") format("woff");font-weight:200 900;font-display:swap}
+@font-face{font-family:ShiwaiKai;src:url("assets/fonts/ma.woff") format("woff");font-display:swap}
+@font-face{font-family:ShiwaiBrush;src:url("assets/fonts/zhi.woff") format("woff");font-display:swap}
+:root {
+  --paper:#faf9f5;
+  --surface:#fffefa;
+  --ink:#272825;
+  --ash:#696b64;
+  --dust:#77776e;
+  --thread:#e5e1d8;
+  --tint:#f5f1e9;
+  --red:#a33826;
+  --deep:#872e20;
+  --song:ShiwaiSong,"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --kai:ShiwaiKai,KaiTi,STKaiti,var(--song);
+  --body-size:18px;
+  --measure:min(85%,1216px);
+}
+*{box-sizing:border-box}
+html{min-width:300px;font-family:var(--sans);color:var(--ink);background:var(--paper);font-synthesis:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-padding-top:28px}
+body,h1,h2,h3,h4,p,ul,ol,figure,blockquote,button,input{margin:0;padding:0}
+ol,ul{list-style:none}
+body{font-size:15px;line-height:1.65;overflow-wrap:break-word}
+body[data-size="0"]{--body-size:16px}
+body[data-size="2"]{--body-size:20px}
+body[data-size="3"]{--body-size:22px}
+body.locked{overflow:hidden}
+button,a,input,summary{font:inherit;color:inherit}
+button,a,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,summary{border:0;background:none;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+a{color:inherit;text-decoration:none}
+button,a{transition:color .18s ease,background-color .18s ease,border-color .18s ease,transform .22s ease}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:4px}
+#main:focus,.hero:focus{outline:none}
+.hero:focus-visible{outline:2px solid var(--red);outline-offset:-3px}
+img{display:block;max-width:100%}
+svg.icon{display:inline-block;flex:none;vertical-align:middle}
+h1,h2,h3,h4{font-family:var(--song);line-height:1.44;font-weight:670;text-wrap:pretty}
+::selection{background:#ead6c6;color:#42261d}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.skip:focus{position:absolute;z-index:20;top:12px;left:10px;background:var(--surface);padding:8px 12px}
+.wrap{width:var(--measure);margin-inline:auto}
+#main{min-height:65vh}
+[hidden]{display:none!important}
+.muted{color:var(--ash);font-size:14px}
+.text-link,.more,.return-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--ash);font-size:14px;font-weight:450}
+.more svg,.text-link svg{transition:transform .22s ease}
+.text-link:hover,.more:hover,.return-link:hover,.card-target:hover h3,.row-link:hover h3,.portrait:hover h3{color:var(--red)}
+.more:hover svg,.topic-card:hover .more svg,.author-card:hover .more svg{transform:translateX(4px)}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:17px;background:var(--red);border-radius:6px;padding:0 25px;height:48px;color:#fffaf0;letter-spacing:.095em;font-size:16px;font-weight:500;box-shadow:0 2px 3px #5413060c;white-space:nowrap}
+.primary:hover{background:var(--deep);transform:translateY(-1px)}
+.round,.mark-btn,.dialog-x{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border:1px solid #c9c6bc;border-radius:50%;color:#383a33}
+.round:hover,.mark-btn:hover,.dialog-x:hover{color:var(--red);border-color:#b87c6a;background:#fcf8f2}
+.mark-btn{color:#737369;border-color:transparent}
+.mark-btn.big{height:48px;width:48px;border-color:#bcb4a5;color:#464238;background:#fffdfa40}
+.mark-btn.big:hover{border-color:var(--red);color:var(--red);background:#fffaf0b3}
+.mark-btn.has-label{width:auto;gap:6px;padding:0 8px;border-radius:6px}
+.mark-btn[aria-pressed=true]{color:var(--red);border-color:transparent}
+.mark-btn.big[aria-pressed=true]{border-color:#c08b7d;background:#f9e9e0}
+.mark-btn[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
+/* 顶栏 */
+#header{position:relative;z-index:3;background:#fcfbf7;border-bottom:1px solid #28221413}
+.topbar,.brand,.navigation,.tools,.find-box,.saved-nav,.foot{display:flex;align-items:center}
+.topbar{height:78px;gap:clamp(56px,6.1vw,98px)}
+.brand{gap:11px;white-space:nowrap;flex-shrink:0;color:#20201d}
+.brand img{width:36px;height:36px}
+.brand span{font:39px/1 var(--kai);letter-spacing:.02em;transform:translateY(-1px)}
+.navigation{align-self:stretch;gap:clamp(30px,3.55vw,56px);white-space:nowrap}
+.navigation a{display:flex;align-items:center;height:100%;position:relative;font-weight:500;font-size:16px;letter-spacing:.055em;color:#464740}
+.navigation a[aria-current],.saved-nav[aria-current],.navigation a:hover,.saved-nav:hover{color:var(--red)}
+.navigation a[aria-current]{font-weight:600}
+.navigation a[aria-current]:after{content:"";position:absolute;bottom:13px;left:50%;width:25px;height:2.5px;background:var(--red);border-radius:60% 55% 45% 70%;transform:translateX(-50%) rotate(-2deg)}
+.tools{margin-left:auto;gap:24px}
+.find-box{height:38px;width:242px;border-radius:21px;background:#f4f2ec;border:1px solid #e9e5dc;color:#77796f;gap:9px;padding:0 12px 0 15px;text-align:left;font-size:13.5px;white-space:nowrap}
+.find-box svg{color:#54564e}
+.find-box kbd{font:12px/18px var(--sans);width:18px;text-align:center;border:1px solid #d9d6ce;background:#faf9f5;border-radius:4px;color:#99958a;margin-left:auto}
+.find-box:hover{border-color:#cfc6b8}
+.divider,.hero-byline i,.meta i,.reader-tools i,.row-title i{display:inline-block;height:1em;width:1px;background:#d7d3c8}
+.tools .divider{height:21px;background:#e4dfd6}
+.saved-nav{gap:8px;font-size:15px;color:#393a34;white-space:nowrap;font-weight:500}
+/* 卷首 */
+.hero{height:clamp(464px,36.8vw,612px);background:#f5eddf;position:relative;isolation:isolate;overflow:hidden;touch-action:pan-y}
+.hero-paint,.hero-paint:after{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero-paint:not(.art-jiangxue) + .hero-frame .slider:before{content:"";position:absolute;inset:-4px;border-radius:24px;background:#fffcf1c9;z-index:-1;backdrop-filter:blur(7px)}
+.slider{isolation:isolate}
+.hero-paint img{height:100%;width:100%;max-width:none;object-fit:cover;object-position:54% 60%;filter:saturate(.73) brightness(1.035);animation:wash .48s ease-out both}
+.hero-paint:after{content:"";z-index:1;background:linear-gradient(90deg,rgba(255,252,245,.52) 0,rgba(255,252,245,.38) 24%,rgba(255,252,245,0) 62%);box-shadow:inset 0 -1px #55412114}
+.art-spring img{object-position:55% 48%}
+.art-pozhenzi img{object-position:60% 48%}
+.hero-frame{position:relative;height:100%;display:flex;align-items:center}
+.hero-type{padding-left:3.3%;padding-bottom:3px;width:max-content;animation:reveal .4s ease-out both;color:#252620}
+.eyeline{display:flex;align-items:center;color:var(--red);font-size:14px;letter-spacing:.24em;line-height:23px;font-weight:520;gap:14px}
+.hair{width:36px;height:1px;display:inline-block;background:currentColor;position:relative}
+.hair:after{content:"";position:absolute;top:-2px;right:0;width:5px;height:5px;transform:rotate(45deg);background:currentColor}
+.display-row{display:flex;align-items:center;gap:12px;margin:clamp(11px,1.2vw,22px) 0 8px}
+.display-row h1{font:clamp(86px,7.15vw,115px)/.99 ShiwaiBrush,var(--kai);margin-left:-.045em;letter-spacing:.05em;color:#171916;white-space:nowrap}
+.display-row h1 a{display:block}
+.genre-seal{display:flex;align-items:center;justify-content:center;position:relative;writing-mode:vertical-rl;width:24px;height:46px;border:1.5px solid var(--red);border-radius:5px 4px 6px 4px;color:var(--red);font:17px/1 var(--kai);letter-spacing:.085em;transform:rotate(3deg);padding-top:2px}
+.genre-seal:after{content:"";position:absolute;inset:1.2px;border:1px solid #a338263a;border-radius:2px;pointer-events:none}
+.hero-byline{display:flex;align-items:center;gap:11px;font-size:17px;font-family:var(--song);font-weight:540;letter-spacing:.095em;color:#55534b}
+.hero-byline i{margin:0 6px 0 5px;height:14px;background:#ada596}
+.hero-byline b{font-weight:600}
+.hero-byline a:hover{color:var(--red)}
+.hero-verse{display:block;width:max-content;margin:clamp(19px,1.7vw,30px) 0 clamp(26px,2.3vw,40px);font-size:clamp(25px,1.96vw,33px);line-height:1.88;font-family:var(--song);letter-spacing:.115em;font-weight:560}
+.hero-verse span{display:block}
+.hero-commands{display:flex;gap:17px;align-items:center}
+.hero-commands .primary{min-width:157px}
+.slider{position:absolute;bottom:32px;right:0;display:flex;align-items:center;gap:16px}
+.slider .round{width:36px;height:36px;border-color:#524f4660;background:#fffdf3bf;backdrop-filter:blur(4px)}
+.slider .round:hover{border-color:var(--red);background:#fff9ef}
+.counter{display:flex;align-items:baseline;gap:12px;color:#514d43;font:16px/1.2 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:.015em;text-shadow:0 1px 5px #fff,0 0 6px #fff}
+.counter strong{font-size:23px;font-weight:500;color:#22221e}
+.slider-track{height:1.5px;width:62px;display:block;align-self:center;margin-top:3px;background:#4b473e55}
+.slider-track i{display:block;height:100%;background:var(--red)}
+@keyframes wash{from{opacity:.58}to{opacity:1}}
+@keyframes reveal{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+/* 诗词画册 */
+.selection{padding-top:42px}
+.section-head,.section-actions,.section-title,.tabs,.layout-buttons,.filterbar{display:flex;align-items:center}
+.section-head{gap:32px;margin-bottom:23px;min-height:40px}
+.section-title{gap:12px;white-space:nowrap;letter-spacing:.085em;font-size:27px;font-weight:690}
+.flower{color:var(--red);flex:none}
+.section-actions{margin-left:auto}
+.tabs{gap:7px;flex-wrap:wrap}
+.tabs button{font-size:14px;padding:5px 15px;min-height:32px;line-height:1.5;font-weight:450;border-radius:18px;color:#67685e;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:#f3e7de;color:var(--red);font-weight:550}
+.tabs button:hover{color:var(--red);background:#f6eee6}
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
+.poem-card{position:relative;min-width:0}
+.card-target{display:block;height:100%;border-radius:10px}
+.landscape{position:relative;overflow:hidden;isolation:isolate;background:#e9e4d8;border-radius:9px;aspect-ratio:2.13}
+.landscape img{width:100%;height:100%;object-fit:cover;object-position:center 54%;transition:transform .54s cubic-bezier(.2,.68,.26,1)}
+.wide-art img{width:158%;max-width:none;margin-left:-55%;object-position:74% 58%}
+.painting-jiangxue img{object-position:72% 66%}
+.painting-dingfengbo img{object-position:72% 54%}
+.painting-congjun img,.painting-yuweng img{object-position:50% 65%}
+.poem-card .landscape:after,.topic-card .landscape:after{content:"";position:absolute;inset:0;border:1px solid #4c351112;border-radius:inherit;pointer-events:none}
+.card-target:hover .landscape img,.topic-card:hover .landscape img,.row-link:hover .landscape img{transform:scale(1.045)}
+.card-type{position:absolute;left:16px;top:14px;border-radius:4px;line-height:1.4;background:#fffaf0eb;border:1px solid #ffffff70;box-shadow:0 1px 7px #4533190f;padding:4px 10px;font-family:var(--song);font-size:13px;color:#544b40;letter-spacing:.08em;font-weight:600}
+.card-copy{padding:17px 1px 0}
+.card-name{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-right:28px;row-gap:5px}
+.card-name h3{font-size:22px;letter-spacing:.045em;font-weight:670;transition:color .2s ease}
+.card-name span{font-size:14px;color:var(--ash);white-space:nowrap}
+.card-name h3,.reading-link strong,.row-title h3{text-wrap:balance}
+.card-copy p{font-size:15px;color:#65665d;line-height:1.75;margin-top:6px;letter-spacing:.01em}
+.poem-card>.mark-btn{position:absolute;top:calc((100vw - 15vw - 48px) / 6.39 + 14px);right:-5px}
+@media(min-width:1431px){.poem-card>.mark-btn{top:197px}}
+.poem-card{container-type:inline-size}
+.poem-card>.mark-btn{top:calc(100cqw / 2.13 + 14px)}
+.home-authors,.home-themes{margin-top:62px}
+.portraits{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.portrait{display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center}
+.portrait img{background:#f3eee2;width:clamp(105px,10vw,145px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:1px solid #dbd5c8}
+.portrait h3{font-size:21px;letter-spacing:.08em}
+.portrait p{font-size:13px;color:var(--dust);margin-top:5px}
+.portrait:hover img{border-color:#ba968b}
+.home-authors .section-head{margin-bottom:32px}
+#footer{margin-top:84px;border-top:1px solid var(--thread)}
+.foot{height:96px;gap:22px;color:var(--dust);font-size:13px}
+.foot .brand{gap:6px}
+.foot .brand img{height:24px;width:24px}
+.foot .brand span{font-size:26px}
+.foot .text-link{margin-left:auto;font-size:13px}
+.to-top{width:32px;height:32px}
+
+/* 目录、专题和诗人 */
+.page{padding-top:56px;min-height:60vh}
+.page-heading{margin-bottom:35px}
+.page-heading .eyeline{margin-bottom:15px}
+.page-heading h1{font-size:clamp(34px,3.15vw,48px);letter-spacing:.07em;line-height:1.35;margin-bottom:13px}
+.page-heading p{color:var(--ash);font-size:16px;line-height:1.8;letter-spacing:.03em}
+.filterbar{justify-content:space-between;gap:18px;padding-bottom:18px;margin-bottom:28px;border-bottom:1px solid var(--thread)}
+.filterbar .tabs{gap:9px}
+.filterbar .tabs button{font-size:15px}
+.filterbar .tabs button:last-child:before{content:"《"}
+.filterbar .tabs button:last-child:after{content:"》"}
+.layout-buttons{gap:4px}
+.layout-buttons button{height:34px;width:36px;color:var(--dust);border-radius:6px}
+.layout-buttons button[aria-pressed=true]{background:var(--tint);color:var(--red)}
+.layout-buttons button:hover{color:var(--red)}
+.collection-note{font-size:14px;margin:-7px 0 22px;color:var(--ash)}
+.collection-note button{color:var(--red)}
+.poem-row{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--thread)}
+.row-link{flex:1;display:grid;grid-template-columns:124px minmax(0,1.1fr) minmax(0,1fr) 24px;align-items:center;gap:28px;padding:19px 0}
+.row-link .landscape{aspect-ratio:1.7}
+.row-title h3{font-size:21px;margin-bottom:7px}
+.row-title div{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ash)}
+.row-excerpt{font:490 18px/1.65 var(--song);color:var(--ash)}
+.row-link>svg{color:var(--dust)}
+.author-grid,.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.author-card,.topic-card{display:flex;align-items:center;border-radius:10px;overflow:hidden;background:var(--surface);border:1px solid var(--thread)}
+.author-card{background:#f7f2e9;padding:24px;gap:clamp(18px,2vw,35px)}
+.author-card:hover,.topic-card:hover{border-color:#c5b498}
+.author-card h2,.topic-card h2{font-size:25px;margin:5px 0 7px;letter-spacing:.035em}
+.author-card p,.topic-card p{color:#5b5e54;font-size:15px;line-height:1.85}
+.author-card .more,.topic-card .more{margin-top:19px;color:var(--red)}
+.author-card img{width:36%;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 70% 74% at 50% 48%,#000 63%,transparent 100%);border-radius:6px;flex:none}
+.topic-card{gap:24px;padding-right:25px;min-height:206px}
+.topic-card .landscape{flex:none;width:39%;height:auto;align-self:stretch;border-radius:0;aspect-ratio:auto}
+.topic-card .landscape img{position:absolute;inset:0;margin:0;width:100%;object-position:center}
+.topic-card .wide-art img{object-position:73% center}
+.topic-card>.landscape+div{padding:23px 0}
+.topic-card h2{font-size:22px}
+.topic-card p{font-size:14px}
+.topic-card .more{margin-top:13px}
+.path-list li{border-top:1px solid var(--thread)}
+.path-list a{display:flex;align-items:center;gap:32px;padding:25px 0}
+.path-list .landscape{width:30%;flex:none;aspect-ratio:1.88}
+.path-list h2{font-size:25px;margin:4px 0 10px}
+.path-list p{color:var(--ash);font-size:16px}
+.path-list svg{margin-left:auto}
+.path-list a:hover{color:var(--red)}
+.empty{max-width:100%;text-align:center;padding:70px 10px 100px}
+.empty-icon{display:grid;place-items:center;margin:0 auto 22px;width:78px;height:78px;background:#f0ebe1;border-radius:50%;color:#987861}
+.empty h2{font-size:25px;letter-spacing:.06em}
+.empty p{font-size:15px;margin:14px 0 25px;color:var(--ash)}
+/* 原文与赏析 */
+.reading-wrap{max-width:1170px}
+.slim{max-width:940px}
+.slim .page-heading{margin-top:22px}
+.subnav,.reader-tools,.type-controls,.meta,.mini-heading,.variants,.variants>div,.moment{display:flex;align-items:center}
+.subnav{justify-content:space-between;height:84px}
+.subnav a,.reader-tools{color:var(--ash);font-size:15px}
+.subnav a:hover{color:var(--red)}
+.reader-tools{gap:22px}
+.type-controls{gap:1px;background:#f4f0e9;border:1px solid #ebe5db;border-radius:20px;color:#575951;line-height:1}
+.type-controls button{width:34px;height:32px;border-radius:50%}
+.type-controls>span{font-family:var(--song);font-weight:600}
+.type-controls button:not([disabled]):hover{color:var(--red);background:#ebe5db}
+.reading-layout{display:grid;align-items:start;grid-template-columns:minmax(380px,40.5%) minmax(0,1fr);gap:clamp(36px,5.35vw,83px)}
+.original{border-radius:11px;position:relative;background:#f7f1e6;overflow:hidden;box-shadow:0 0 0 1px #dfd7c87a;isolation:isolate;text-align:center}
+.original:before,.bio-summary:before{content:"";position:absolute;pointer-events:none;inset:10px;border:1px solid #9979522d;z-index:2;border-radius:5px}
+#poem-text{padding:40px 23px 0;position:relative;z-index:1}
+.original .landscape{margin-top:-10px;border-radius:0;aspect-ratio:2.45;mask-image:linear-gradient(transparent 0,#000 50%);mix-blend-mode:multiply}
+.original .landscape img{object-position:center 58%}
+.original .wide-art img{width:160%;margin-left:-49%;object-position:70% 64%}
+.original .painting-jiangxue img{object-position:70% 75%}
+.poem-heading{margin:0 0 25px}
+.poem-heading h1{font-size:37px;letter-spacing:.09em;font-weight:680;line-height:1.45}
+.poem-heading .long-title{font-size:clamp(23px,1.8vw,29px);letter-spacing:.045em}
+.poem-sub{margin:4px auto 0;color:#525047;font:530 17px/1.7 var(--song)}
+.poem-author{color:var(--red);display:inline-flex;align-items:center;gap:2px;margin:12px auto 0;font-size:15px;letter-spacing:.07em}
+.poem-author:hover{text-decoration:underline;text-underline-offset:5px}
+.preface{margin:-8px auto 20px;max-width:335px;font-size:14px;color:#716b5f}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+.preface summary{display:flex;align-items:center;justify-content:center;gap:5px}
+.preface p{text-align:justify;line-height:1.9;margin:9px auto 0}
+details[open]>summary>.icon:last-child{transform:rotate(180deg)}
+.stanzas{font-family:var(--song);font-size:clamp(19.5px,1.53vw,23px);font-weight:560;letter-spacing:.045em;line-height:2.08}
+.stanzas.dense{line-height:1.95}
+.couplet.new-stanza{margin-top:14px}
+.couplet>button{letter-spacing:inherit;font:inherit;max-width:100%;padding-inline:2px;transition:color .18s;line-break:strict;user-select:text;text-wrap:pretty}
+.couplet>button:hover,.couplet>button[aria-expanded=true]{color:var(--red);text-decoration:underline;text-decoration-color:#b45c4040;text-underline-offset:6px;text-decoration-thickness:1.2px}
+.gloss,.variant-tip{border-radius:5px;background:#fffcf5c4;padding:12px 14px;font:400 14px/1.8 var(--sans);text-align:left;color:#595449;margin:7px auto 10px;letter-spacing:.01em;max-width:355px;line-break:strict}
+.gloss sup button,.variant-tip sup button{min-width:15px;height:18px;font-size:10px}
+.hint{margin:17px 0 0;color:#746d60;display:flex;align-items:center;gap:6px;justify-content:center;font-size:13px}
+.base-source{font-size:13px;color:#756a5a;margin-top:17px;line-height:1.9}
+.variants{margin:22px auto 0;padding-top:15px;border-top:1px solid #dacfbf;max-width:323px;justify-content:space-between;gap:8px;color:#716b60;font-size:13px}
+.variants>div{padding:3px;gap:3px;border:1px solid #dcd1bf;border-radius:6px}
+.variants button{padding:4px 11px;border-radius:4px}
+.variants button[aria-pressed=true]{background:var(--surface);box-shadow:0 1px 4px #6b451412;color:var(--red)}
+.variant-tip{max-width:323px}
+.essay{padding-top:5px;min-width:0}
+.essay-head h2 span{display:inline-block;max-width:100%;text-wrap:balance}
+.bound-ref{white-space:nowrap}
+@media(min-width:851px){.pin-eligible{position:sticky;top:23px}}
+.roles{margin-top:9px;font:520 15px/1.7 var(--song);letter-spacing:.15em;color:var(--red)}
+.quotation{margin-top:19px;padding:12px 16px;border-left:2px solid #bd7b60;background:var(--tint);font:530 18px/1.85 var(--song);color:#39372f}
+.quotation cite{display:block;margin-top:5px;font:13px/1.6 var(--sans);color:var(--ash)}
+.essay-head{padding-bottom:23px;border-bottom:1px solid var(--thread);margin-bottom:23px}
+.essay .eyeline,.page-heading .eyeline{font-size:13px;gap:11px}
+.essay .hair,.page-heading .hair{width:25px}
+.essay h2{font-size:clamp(26px,2.1vw,34px);letter-spacing:.028em;line-height:1.52;margin:14px 0 16px;font-weight:680;line-break:strict;text-wrap:balance}
+.meta{gap:14px;flex-wrap:wrap;row-gap:3px;color:var(--ash);font-size:14px}
+.meta i{height:12px}
+.meta button{display:flex;align-items:center;gap:5px;color:var(--red)}
+.prose{font-size:var(--body-size);text-align:justify;line-height:2.06;letter-spacing:.032em;line-break:strict;font-family:var(--song);font-weight:470;color:#30312d}
+.prose p+p{margin-top:1.12em}
+sup{font-size:0;vertical-align:baseline;line-height:0;white-space:nowrap;display:inline-block;position:relative}
+sup button{display:inline-flex;align-items:center;justify-content:center;vertical-align:baseline;color:var(--red);font:550 11px/1 var(--sans);height:19px;min-width:17px;letter-spacing:0;margin:0 .5px;transform:translateY(-.46em);border-radius:4px;background:#a8482410;padding:0 3px}
+sup button:hover{background:var(--red);color:white}
+.meet,.reading-link,.result-author{display:flex;align-items:center;gap:16px}
+.meet{margin:32px 0 24px;padding:15px 20px;border-radius:9px;gap:19px;background:#f5f0e6}
+.meet img,.result-author img{width:64px;height:64px;border-radius:50%;flex:none;mix-blend-mode:multiply}
+.meet small{color:var(--ash);font-size:13px}
+.meet strong{display:block;font:630 18px/1.6 var(--song);margin-top:3px}
+.meet svg,.reading-link svg,.result-author svg{margin-left:auto;color:var(--dust)}
+.meet:hover,.reading-link:hover,.result-author:hover,.refs summary:hover,.preface summary:hover{color:var(--red)}
+.refs{margin:26px 0 0;border-block:1px solid var(--thread)}
+.refs summary{display:flex;align-items:center;padding:18px 0;font-size:15px;gap:9px;color:#54544c}
+.refs summary span,.mini-heading span{color:var(--dust);font:14px/1.4 Georgia,serif}
+.refs summary svg:last-child{margin-left:auto;transition:transform .2s}
+.refs ol{padding:3px 0 3px}
+.refs li{display:flex;align-items:flex-start;gap:15px;padding:0 0 21px}
+.ref-no{font:15px/1.72 Georgia,serif;color:#a48a73}
+.refs li a{color:#843322;font-size:15px;line-height:1.65}
+.refs li a:hover{text-decoration:underline;text-underline-offset:4px}
+.refs li p{font-size:13px;line-height:1.8;color:var(--ash);margin:4px 0 0}
+.continue{margin-top:36px}
+.mini-heading{font:660 21px/1.6 var(--song);margin-bottom:10px;justify-content:space-between}
+.reading-link{padding:14px 0}
+.reading-link+.reading-link,.result-author+.reading-link{border-top:1px solid var(--thread)}
+.reading-link .landscape{flex:none;width:100px;aspect-ratio:1.75;border-radius:5px}
+.reading-link span{min-width:0}
+.reading-link strong{display:block;font:610 17px/1.5 var(--song)}
+.reading-link small{display:block;color:var(--ash);font-size:13px;margin-top:5px}
+.bio-summary{position:relative;border:1px solid var(--thread);border-radius:9px;text-align:center;padding:32px 38px 40px;background:#f8f3e9}
+.bio-summary img{width:80%;max-width:270px;margin:0 auto 18px;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 69% 73% at 50% 49%,#000 62%,transparent 100%)}
+.bio-summary h1{font-size:36px;letter-spacing:.1em;margin-bottom:7px}
+.bio-summary p,.pairing p{font-size:15px;line-height:1.97;text-align:justify;color:#5e584e;margin-top:18px}
+.life h2{margin-bottom:22px}
+.life h3{font-size:24px;margin:35px 0 27px}
+.timeline{padding-left:7px}
+.timeline li{position:relative;padding:0 0 27px 26px;border-left:1px solid #d8c9b4}
+.timeline li:before{content:"";position:absolute;left:-5px;top:9px;border-radius:50%;width:7px;height:7px;background:var(--red);border:1px solid var(--paper);box-shadow:0 0 0 1px #b76d5e}
+.timeline li:last-child{border-left-color:transparent;padding-bottom:5px}
+.moment{gap:14px;margin-bottom:6px;flex-wrap:wrap;row-gap:0}
+.moment time{color:var(--red);font-size:14px;letter-spacing:.02em}
+.moment h4{font-size:19px;letter-spacing:.035em}
+.timeline .prose{font-size:calc(var(--body-size) - 1px);line-height:1.97}
+.timeline .reading-link{margin-top:13px;padding:12px;border:1px solid var(--thread);background:var(--surface);border-radius:7px}
+.timeline .reading-link:hover{border-color:#bea796}
+.pairing{margin-top:20px;padding:21px 23px;background:var(--tint);border-radius:8px}
+.pairing a{display:flex;align-items:center;justify-content:space-between;color:var(--red);font-weight:550}
+.pairing p{margin-top:8px}
+/* 搜索、书目与反馈 */
+dialog{position:fixed;inset:0;color:var(--ink);background:var(--surface);margin:auto;border:1px solid #e6e0d4;border-radius:14px;padding:0;width:min(90%,540px);max-width:none;max-height:84dvh;box-shadow:0 25px 120px #20180b23;overscroll-behavior:contain;outline:none}
+dialog[open]{animation:reveal .2s ease-out}
+dialog::backdrop{background:#28272065;backdrop-filter:blur(3.5px)}
+.dialog-x{position:absolute;right:16px;top:15px;border:0;color:var(--ash);background:var(--surface);z-index:1}
+.source-card,.about{padding:38px 36px}
+.source-card h2,.about h2{font-size:25px;line-height:1.5;margin:15px 0 10px;letter-spacing:.02em}
+.source-card .origin{font-size:14px;color:var(--ash)}
+.source-note,.about p{font-size:16px;font-weight:460;line-height:1.93;color:#42433d;font-family:var(--song)}
+.source-note{border-top:1px solid var(--thread);padding-top:19px;margin-top:19px}
+.source-options{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:22px;color:var(--ash);font-size:13px}
+.source-options span{margin-right:2px}
+.source-options button{height:32px;padding:0 9px;background:var(--tint);color:var(--ash);border-radius:5px}
+.source-options button[aria-pressed=true]{color:var(--red);background:#aa402016;font-weight:600;box-shadow:inset 0 0 0 1px #aa402044}
+.source-options button:hover{color:var(--red)}
+.source-card .primary{margin-top:27px;font-size:14px;height:42px;padding:0 18px;gap:10px}
+.about-dialog{width:min(92%,660px)}
+.about h2{margin-top:0}
+.about h3{font-size:18px;margin:20px 0 8px}
+.about .refs li p{font-family:var(--sans)}
+#search-field::-webkit-search-cancel-button{appearance:none}
+.search-dialog{width:min(92%,610px);margin-top:clamp(34px,12vh,146px)}
+#search-form{border-bottom:1px solid var(--thread);padding:0 64px 0 26px}
+#search-form label{display:flex;align-items:center;gap:16px}
+#search-form svg{color:var(--ash)}
+#search-field{width:100%;min-width:0;height:68px;outline:none;border:none;background:transparent;color:var(--ink);font-size:17px}
+#results{padding:0 26px 15px;overflow:auto;max-height:min(596px,calc(80dvh - 70px));scrollbar-width:thin}
+.search-panel mark{background:#ad3c2612;color:var(--red);border-radius:2px}
+.search-caption{font-size:13px;color:#737267;margin:23px 0 9px}
+.quick-picks{display:flex;flex-wrap:wrap;gap:8px}
+.quick-picks a{padding:6px 16px;border-radius:20px;background:var(--tint);color:#514938;font-size:14px}
+.quick-picks a:hover{color:var(--red)}
+.no-match{padding:50px 12px;text-align:center;overflow-wrap:anywhere}
+.no-match p+p{font-size:14px;color:var(--ash)}
+.no-match a{margin-top:20px;color:var(--red)}
+.result-author{padding:14px 0}
+.result-author img{width:50px;height:50px}
+.result-author b{flex:none}
+.result-author span{color:var(--ash);font-size:14px}
+.toast{position:fixed;max-width:min(90%,460px);bottom:40px;left:50%;z-index:6;transform:translate(-50%,10px);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s;font-size:14px;color:#fffefa;background:#2e2a23ee;border-radius:8px;padding:11px 22px;box-shadow:0 5px 22px #28210f18}
+.toast.visible{transform:translate(-50%,0);opacity:1}
+
+/* 小屏与阅读偏好 */
+@media(min-width:1760px){
+  :root{--measure:min(81%,1410px)}
+  .hero{height:min(34vw,730px)}
+  .hero-paint img{object-position:50% 63%}
+  .reading-wrap{max-width:1240px}
+  .slim{max-width:940px}
+}
+@media(max-width:1199px){
+  :root{--measure:89%}
+  .topbar{height:73px;gap:5vw}
+  .navigation{gap:3vw}
+  .tools{gap:18px}
+  .find-box{width:216px}
+  .hero-type{padding-left:2%}
+  .hero-paint img{object-position:55% 55%}
+  .hero-paint:after{background:linear-gradient(90deg,#fffaf1ad 0%,#fffaf187 28%,#fffaf100 58%)}
+  .slider{bottom:24px}
+  .selection{padding-top:35px}
+  .card-grid{gap:29px 20px}
+  .card-name{gap:10px}
+  .card-name h3{font-size:20px}
+  .card-copy p{font-size:14px}
+  .section-head{gap:24px}
+  .section-title{font-size:25px}
+  .tabs button{padding-inline:13px}
+  .author-card{padding:19px}
+  .topic-card{padding-right:18px;gap:17px}
+  .reading-layout{gap:4.4vw;grid-template-columns:40.5% minmax(0,1fr)}
+  .stanzas{letter-spacing:.02em;font-size:clamp(18px,1.88vw,21px)}
+  #poem-text{padding-inline:18px}
+  .bio-summary{padding:28px}
+}
+@media(max-width:1010px){
+  :root{--measure:91%}
+  .find-box{width:36px;justify-content:center;background:none;border:0;color:var(--ink);padding:0}
+  .find-box svg{width:21px;height:21px}
+  .find-box span,.find-box kbd{display:none}
+  .topbar{gap:6vw}
+  .tools{gap:14px}
+  .navigation{gap:4vw}
+  .hero{height:436px}
+  .hero-byline{font-size:16px}
+  .hero-verse{font-size:23px;line-height:1.9}
+  .hero-paint img{object-position:60% 53%}
+  .hero-paint:after{background:linear-gradient(90deg,#fdf6e9f0 0%,#fdf6e9a8 33%,#fdf6e900 64%)}
+  .hero-type{padding-left:1.5%}
+  .hero-commands .primary{height:45px;min-width:142px;font-size:15px;gap:14px}
+  .mark-btn.big{width:45px;height:45px}
+  .slider{right:2px;bottom:20px;gap:11px}
+  .slider .round{width:33px;height:33px}
+  .counter{gap:9px;font-size:14px}
+  .counter strong{font-size:19px}
+  .slider-track{width:42px}
+  .section-title{font-size:23px;gap:9px}
+  .section-head{gap:20px}
+  .tabs{gap:3px}
+  .tabs button{padding-inline:12px}
+  .card-grid{column-gap:16px}
+  .poem-card .landscape{aspect-ratio:1.8}
+  .poem-card>.mark-btn{top:calc(100cqw / 1.8 + 11px)}
+  .card-copy{padding-top:14px}
+  .card-type{left:10px;top:10px;padding:3px 7px;font-size:12px}
+  .card-name{gap:9px}
+  .card-name span{font-size:13px}
+  .author-card{gap:13px}
+  .author-card h2{font-size:22px}
+  .author-card p{font-size:14px}
+  .author-card .more{margin-top:12px}
+  .topic-grid{grid-template-columns:1fr}
+  .topic-card{gap:27px;min-height:180px}
+  .topic-card .landscape{width:35%}
+  .reading-layout{gap:3.5vw;grid-template-columns:minmax(336px,41%) minmax(0,1fr)}
+  .stanzas{letter-spacing:.005em;font-size:17.4px}
+  .poem-heading .long-title{font-size:21px}
+  .essay h2{font-size:25px}
+  .row-link{grid-template-columns:100px 1fr minmax(0,.75fr) 16px;gap:18px}
+  .row-title h3{font-size:19px}
+  .row-excerpt{font-size:15px}
+}
+@media(max-width:850px){
+  .brand img{width:32px;height:32px}
+  .brand span{font-size:35px}
+  .brand{gap:8px}
+  .topbar{gap:5vw;height:68px}
+  .navigation{gap:3.4vw}
+  .navigation a{font-size:15px}
+  .tools .divider{display:none}
+  .tools{gap:12px}
+  .hero{height:406px}
+  .hero-paint img{object-position:61% center}
+  .hero-paint:after{background:linear-gradient(90deg,#fcf4e7ed 0%,#fcf4e7b0 39%,#fcf4e700 68%)}
+  .hero-verse{font-size:22px;letter-spacing:.065em;margin:18px 0 25px}
+  .display-row h1{font-size:76px}
+  .genre-seal{height:40px;width:22px;font-size:15px}
+  .eyeline{font-size:13px}
+  .slider{gap:8px}
+  .selection{padding-top:29px}
+  .section-head{margin-bottom:16px;gap:12px}
+  .section-actions .more{gap:4px;font-size:13px}
+  .tabs button{font-size:13px;padding:4px 10px}
+  .tabs{gap:3px}
+  .filterbar .tabs{gap:3px}
+  .filterbar .tabs button{font-size:14px}
+  .card-grid:not(.home-cards){grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+  .home-cards .card-name{display:block}
+  .home-cards .card-name span{display:block;margin-top:4px}
+  .card-name h3{font-size:19px}
+  .card-copy p{font-size:14px}
+  .portraits{gap:8px}
+  .portrait img{width:92px}
+  .portrait h3{font-size:19px}
+  .portrait p{font-size:12px}
+  .home-themes,.home-authors{margin-top:46px}
+  .reading-wrap{max-width:665px}
+  .subnav{height:70px}
+  .reading-layout{display:block}
+  .original{display:flex;align-items:center;justify-content:center}
+  #poem-text{width:100%;padding:34px 25px 32px}
+  .original .landscape{position:absolute;inset:0;margin:0;opacity:.27;mask-image:linear-gradient(130deg,transparent,transparent 37%,#000 100%);z-index:0;aspect-ratio:auto}
+  .original .landscape img{width:100%;height:100%;margin:0;object-position:50% 56%}
+  .original .wide-art img{object-position:67% center}
+  .stanzas{font-size:21px;letter-spacing:.04em}
+  .poem-heading .long-title{font-size:25px}
+  .essay{padding-top:37px}
+  .essay h2{font-size:27px}
+  .bio-summary{display:flex;align-items:center;gap:27px;text-align:left}
+  .bio-summary img{width:30%;margin:0}
+  .bio-summary h1{font-size:31px}
+  .bio-summary p{margin-top:11px}
+  .author-grid{gap:14px}
+  .author-card{padding:17px}
+  .author-card img{width:35%}
+  .author-card h2{font-size:20px}
+  .author-card p{line-height:1.6}
+}
+@media(max-width:680px){
+  :root{--measure:calc(100% - 40px);--body-size:17px}
+  body[data-size="0"]{--body-size:15px}
+  body[data-size="2"]{--body-size:19px}
+  body[data-size="3"]{--body-size:21px}
+  .topbar{height:auto;flex-wrap:wrap;gap:0;justify-content:space-between}
+  .topbar .brand,.tools{height:57px}
+  .brand img{width:29px;height:29px}
+  .brand span{font-size:32px}
+  .navigation{order:3;flex-basis:100%;justify-content:space-around;height:42px;gap:0}
+  .navigation a{font-size:15px;padding:0 8px 9px}
+  .navigation a[aria-current]:after{bottom:4px;width:23px}
+  .saved-nav{gap:6px;font-size:14px}
+  .saved-nav svg{width:19px}
+  .tools .divider{display:block;height:17px}
+  .tools{gap:12px}
+  .find-box{width:31px}
+  .hero{height:490px;background:#faf1e3}
+  .hero-frame{align-items:flex-start}
+  .hero-type{padding:30px 0 0 7px}
+  .hero-paint{background:#fbf3e6}
+  .hero-paint:before{content:"";position:absolute;inset:0;background:var(--painting) no-repeat left top/auto 148%;opacity:.32}
+  .hero-paint.art-jiangxue img{height:57%;object-position:57% bottom;mask-image:linear-gradient(to bottom,transparent,#000 24%)}
+  .hero-paint img{position:absolute;bottom:0;left:0;width:100%;height:66%;object-position:71% bottom;mask-image:linear-gradient(to bottom,transparent,#000 32%)}
+  .hero-paint:after{background:linear-gradient(117deg,#fffaf1a4 3%,#fdf5e983 37%,#f9f1e500 68%)}
+  .hero-paint.art-pozhenzi img,.hero-paint.art-dingfengbo img{object-position:60% bottom}
+  .hero-paint.art-chunwang img{object-position:61% bottom}
+  .hero-paint:not(.art-jiangxue):after{background:linear-gradient(120deg,#fbf3e6aa 15%,#fbf3e6a0 48%,#fbf3e600 72%),linear-gradient(180deg,transparent 32%,#fbf3e64a 44%,transparent 64%)}
+  .hero-paint.art-chunwang img{height:62%;object-position:66% bottom}
+  .hero-paint.art-dingfengbo img{object-position:65% bottom}
+  .hero-paint.art-pozhenzi img{height:62%;object-position:62% bottom}
+  .eyeline{font-size:12px;line-height:21px;gap:11px}
+  .hair{width:28px}
+  .display-row{margin:8px 0 5px;gap:9px}
+  .display-row h1{font-size:71px;letter-spacing:.02em}
+  .genre-seal{height:37px;width:20px;border-radius:4px;font-size:14px}
+  .hero-byline{font-size:14px;gap:8px}
+  .hero-byline i{margin:0 4px;height:12px}
+  .hero-verse{font-size:clamp(20px,5.5vw,24px);font-weight:560;letter-spacing:.073em;line-height:1.86;margin:17px 0 21px}
+  .hero-commands{gap:12px}
+  .hero-commands .primary{min-width:130px;height:42px;padding:0 18px;font-size:15px}
+  .mark-btn.big{width:42px;height:42px;background:#fffaf0aa}
+  .mark-btn.big svg{width:19px}
+  .slider{bottom:17px;right:0;gap:9px}
+  .slider .round{height:32px;width:32px}
+  .slider .round svg{width:16px}
+  .counter{font-size:13px;gap:7px}
+  .counter strong{font-size:18px}
+  .slider-track{width:35px}
+  .section-head{gap:8px;flex-wrap:wrap}
+  .section-title{font-size:22px}
+  .section-title .flower{width:20px;height:20px}
+  .section-head .tabs{flex-basis:100%;order:3;margin-top:6px;gap:5px}
+  .tabs button{font-size:14px;padding:5px 12px;min-height:31px}
+  .tabs button:last-child{padding-inline:9px}
+  .section-actions .more{font-size:13.5px}
+  .selection{padding-top:26px}
+  .card-grid,.card-grid:not(.home-cards),.author-grid{grid-template-columns:1fr;gap:27px}
+  .poem-card .landscape{aspect-ratio:2.14}
+  .poem-card>.mark-btn{top:calc(100cqw / 2.14 + 9px);right:-6px}
+  .card-name,.home-cards .card-name{display:flex;align-items:baseline;gap:12px;row-gap:2px}
+  .card-name h3{font-size:20px}
+  .card-copy p{margin-top:5px;font-size:14px}
+  .card-type{left:13px;top:12px}
+  .home-authors,.home-themes{margin-top:43px}
+  .home-authors .section-head{margin-bottom:19px}
+  .portraits{display:flex;gap:19px;overflow:auto;padding:3px 2px 9px;scrollbar-width:thin}
+  .portrait{gap:9px;flex:none}
+  .portrait img{width:83px}
+  .portrait h3{font-size:17px}
+  .portrait p{font-size:11px;margin-top:3px}
+  .topic-grid,.author-grid{gap:15px}
+  .topic-card{padding-right:14px;gap:14px;min-height:165px}
+  .topic-card .landscape{width:33%}
+  .topic-card>.landscape+div{padding:16px 0}
+  .author-card p,.topic-card p{font-size:13px;line-height:1.7}
+  .topic-card h2{font-size:18px;margin:4px 0}
+  .author-card .more,.topic-card .more{margin-top:8px;font-size:13px}
+  .topic-card .muted,.author-card .muted{font-size:12px}
+  .author-card img{width:33%;max-width:125px}
+  .author-card{padding:17px;gap:20px}
+  .author-card h2{font-size:22px;margin:3px 0}
+  #footer{margin-top:55px}
+  .foot{height:82px;gap:14px}
+  .foot>span{display:none}
+  .foot .brand img{width:21px;height:21px}
+  .foot .brand span{font-size:23px}
+  .page{padding-top:31px}
+  .page-heading{margin-bottom:24px}
+  .page-heading h1{font-size:30px;margin-bottom:9px}
+  .page-heading p{font-size:14px;letter-spacing:.01em}
+  .filterbar{align-items:start;flex-direction:column;gap:12px;padding-bottom:14px;margin-bottom:21px;position:relative}
+  .filterbar .tabs{gap:5px 4px}
+  .filterbar .tabs button:last-child{flex-basis:auto}
+  .layout-buttons{position:absolute;bottom:11px;right:0;display:flex}
+  .filterbar .tabs{padding-right:76px}
+  .layout-buttons button{width:32px}
+  .collection-note{font-size:13px}
+  .poem-row{gap:8px}
+  .row-link{grid-template-columns:80px 1fr;gap:13px;padding:16px 0}
+  .row-link .landscape{aspect-ratio:1.38}
+  .row-link>svg,.row-excerpt{display:none}
+  .row-title h3{font-size:16px;line-height:1.5;margin-bottom:5px}
+  .row-title div{font-size:12px;gap:6px}
+  .subnav{height:60px}
+  .subnav a,.reader-tools{font-size:14px}
+  .reader-tools .mark-btn{padding:0}
+  .reader-tools{gap:12px}
+  .type-controls button{width:31px;height:30px}
+  .slim .page-heading{margin-top:12px}
+  .path-list a{gap:15px;padding:18px 0}
+  .path-list .landscape{width:30%;aspect-ratio:1.15}
+  .path-list .muted{font-size:12px}
+  .path-list h2{font-size:17px;margin:4px 0}
+  .path-list p{font-size:13px}
+  .path-list svg{display:none}
+  .original:before,.bio-summary:before{inset:7px}
+  #poem-text{padding:26px 15px 23px}
+  .poem-heading{margin-bottom:18px}
+  .poem-heading h1{font-size:31px}
+  .poem-heading .long-title{font-size:clamp(18px,5vw,23px);letter-spacing:.025em}
+  .poem-author{font-size:14px;margin-top:8px}
+  .poem-sub{font-size:16px}
+  .stanzas{font-size:clamp(16px,5.28vw,21px);line-height:2.1;letter-spacing:0}
+  .stanzas.long-lines{font-size:clamp(14px,calc((100vw - 80px)/16),21px)}
+  .stanzas.short-lines{font-size:clamp(18px,5.55vw,22px);letter-spacing:.02em}
+  .hint{margin-top:14px;font-size:12px}
+  .gloss,.variant-tip{font-size:13.5px;line-height:1.83;padding:10px 12px;margin:6px auto}
+  .base-source{margin-top:10px;font-size:12px}
+  .essay{padding-top:29px}
+  .essay h2{font-size:24px;margin:10px 0 14px}
+  .essay-head{margin-bottom:17px;padding-bottom:17px}
+  .meta{font-size:13px;gap:0 9px}
+  .prose{letter-spacing:.01em;line-height:1.99}
+  .prose p+p{margin-top:1.05em}
+  .meet{padding:14px;gap:12px;margin:25px 0 20px}
+  .meet img{width:54px;height:54px}
+  .meet strong{font-size:16px}
+  .meet small{font-size:12px}
+  .bio-summary{display:block;padding:22px}
+  .bio-summary img{float:right;width:30%;margin:0 0 6px 12px}
+  .bio-summary h1{font-size:28px}
+  .bio-summary p,.pairing p{font-size:14px}
+  .bio-summary .muted{font-size:13px}
+  .timeline li{padding:0 0 21px 19px}
+  .moment h4{font-size:17px}
+  .moment{gap:0 11px}
+  .reading-link{gap:13px}
+  .reading-link .landscape{width:82px;aspect-ratio:1.48}
+  .reading-link strong{font-size:16px}
+  .life h3{font-size:21px;margin:26px 0 21px}
+  .reading-link small{font-size:12px}
+  .timeline .reading-link .landscape{width:75px}
+  .refs{margin-top:20px}
+  .refs li{gap:10px}
+  .refs summary{font-size:14px;padding:15px 0}
+  .refs li p,.refs li a{font-size:13px}
+  .source-card,.about{padding:32px 23px 27px}
+  .source-card h2,.about h2{font-size:21px}
+  .source-note,.about p{font-size:15px}
+  .source-options{font-size:12px;gap:5px}
+  .source-options button{padding:0 7px}
+  sup button{min-width:22px;height:22px;font-size:12px;margin-inline:1px}
+  .search-dialog{margin-top:30px}
+  #search-form{padding-left:16px}
+  #search-field{font-size:16px}
+  #results{padding:0 17px 15px}
+  .quick-picks{gap:7px}
+  .quick-picks a{font-size:13px;padding:5px 11px}
+  .no-match{font-size:14px;padding:42px 0}
+  .toast{width:max-content;bottom:24px;font-size:13px}
+}
+@media(max-width:380px){
+  :root{--measure:calc(100% - 32px)}
+  .hero{height:465px}
+  .hero-paint.art-jiangxue img{height:56%;object-position:59% bottom}
+  .hero-paint.art-dingfengbo img{height:59%}
+  .hero-type{padding-left:2px;padding-top:22px}
+  .tabs button{font-size:13px;padding:4px 10px}
+  .section-head .tabs{gap:2px}
+  .section-head{margin-bottom:13px}
+  .section-title{font-size:21px}
+  .hero-verse{letter-spacing:.05em}
+  .counter{gap:6px}
+  .slider-track{width:28px}
+  .poem-heading .long-title{font-size:18px}
+  .stanzas.long-lines{font-size:calc((100vw - 71px)/16)}
+  .stanzas:not(.short-lines):not(.long-lines){font-size:calc((100vw - 71px)/14)}
+  .variants{flex-wrap:wrap;justify-content:center}
+  .filterbar .tabs{padding-right:67px}
+  .layout-buttons{gap:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media print{
+  #header,#footer,.subnav,.toast,.hint,.variants,.continue,.meet,.skip,dialog{display:none!important}
+  .reading-layout{display:block}
+  .wrap{width:100%}
+  .original{background:none;border:none;box-shadow:none}
+  .pin-eligible{position:static}
+  .original .landscape,.original:before{display:none}
+  #poem-text{padding:0}
+  .essay{padding-top:26px}
+  .prose{font-size:12pt}
+  .prose p,.refs li{break-inside:avoid}
+  details.refs>*{display:block}
+  .refs li a:after{content:" (" attr(href) ")";font-size:9pt;overflow-wrap:anywhere}
+}
+
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header id="header"></header>
+  <main id="main" tabindex="-1"></main>
+  <footer id="footer"></footer>
+  <dialog id="overlay" aria-labelledby="dialog-title"></dialog>
+  <div id="message" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript>请在浏览器中启用 JavaScript 后打开诗外。原诗、赏析和插图均收录在本地。</noscript>
+<script>
+// 出处单独维护。每个标识对应一个可直接查阅的页面，where 标明取材位置。
+const SOURCES = {
+  "stone": {
+    "type": "原典",
+    "title": "《论语·宪问》",
+    "origin": "《论语》第十四篇 · 维基文库",
+    "where": "查“子路宿于石门”一章。守门人的话可帮助理解后人对独钓的解释，不能据此断定柳宗元有意用典。",
+    "url": "https://zh.wikisource.org/zh-hans/論語/憲問第十四",
+    "excerpt": "子路宿于石门。晨门曰：“奚自？”子路曰：“自孔氏。”曰：“是知其不可而为之者与？”"
+  },
+  "horse": {
+    "type": "字词",
+    "title": "《汉典》“的卢”条",
+    "origin": "汉典 · 词语解释",
+    "where": "字头下标出拼音 dì lú，书证引《三国志注》所记的卢马与檀溪的故事。",
+    "url": "https://www.zdic.net/hans/的卢"
+  },
+  "lun": {
+    "type": "原典",
+    "title": "《论语·雍也》",
+    "origin": "《论语》第六篇 · 维基文库",
+    "where": "樊迟问知，孔子答以“务民之义，敬鬼神而远之”。与韩愈表中所引对读。",
+    "url": "https://zh.wikisource.org/zh-hans/論語/雍也第六",
+    "excerpt": "务民之义，敬鬼神而远之，可谓知矣。"
+  },
+  "homeless": {
+    "type": "注释",
+    "title": "《十五从军征》译注",
+    "origin": "古文岛 · 乐府诗集",
+    "where": "参看“旅”“舂”“饴”等字的注释。另列“遥望”“东向望”等异文。",
+    "url": "https://www.gushiwen.cn/shiwenv_5f6efd08156d.aspx"
+  },
+  "snow": {
+    "type": "赏析",
+    "title": "吕国康《江雪》",
+    "origin": "永州市人民政府 · 柳文化",
+    "where": "诗文、字词注解及赏析。参看四句首字的对举、独钓的寓意与不同解读。",
+    "url": "https://www.yzcity.gov.cn/cnyz/lwh/200509/2c63fe31dd924fb9abdce14353d745d1.shtml",
+    "excerpt": "千、万、孤、独，两两对说，亦妙。",
+    "speaker": "吕国康文中所引朱子荆评语"
+  },
+  "snow2": {
+    "type": "赏析",
+    "title": "《友联活叶文选》及香港教育局《积累与感兴》",
+    "origin": "中国古诗文精读 · 江雪",
+    "where": "“导赏”从江面的寂静中读出生机。“创作背景”把渔翁看作柳宗元自况的一种可能。",
+    "url": "https://www.classicalchineseliterature.org/article.php?article=江雪",
+    "excerpt": "一片死寂中的生意",
+    "speaker": "《友联活叶文选》导赏"
+  },
+  "liuLife": {
+    "type": "史料",
+    "title": "《柳宗元》",
+    "origin": "永州市地情网 · 永州名人",
+    "where": "查贞元年间入仕、永贞革新、两次贬官、抵达永州及其后行迹。",
+    "url": "https://dsfz.yzcity.gov.cn/yzdqw/yzmr/202005/b3b0274dc6b74da09e40d314d9245ce4.shtml"
+  },
+  "xiShan": {
+    "type": "自述",
+    "title": "柳宗元《始得西山宴游记》",
+    "origin": "《全唐文》卷五八一 · 维基文库",
+    "where": "开头记贬居时的忧惧，后半记登上西山的感受。下文还注明了元和四年。",
+    "url": "https://zh.wikisource.org/zh-hans/始得西山宴遊記",
+    "excerpt": "自余为僇人，居是州，恒惴栗。"
+  },
+  "mu": {
+    "type": "传记",
+    "title": "韩愈《柳子厚墓志铭》",
+    "origin": "《全唐文》卷五六八 · 维基文库",
+    "where": "中段记柳宗元任柳州刺史后的施政，以及愿替刘禹锡去播州的始末。",
+    "url": "https://zh.wikisource.org/zh-hans/柳子厚墓誌銘",
+    "excerpt": "请于朝，将拜疏，愿以柳易播，虽重得罪，死不恨。"
+  },
+  "wei": {
+    "type": "自述",
+    "title": "柳宗元《答韦中立论师道书》",
+    "origin": "柳宗元文集 · 维基文库",
+    "where": "前段谈韩愈收徒、南方大雪，末段自述以五经为本，旁参诸子、《离骚》和《史记》。",
+    "url": "https://zh.wikisource.org/zh-hant/答韋中立論師道書",
+    "excerpt": "参之《离骚》以致其幽"
+  },
+  "yu": {
+    "type": "赏析",
+    "title": "《彩图唐诗三百首》与《中国文学古典精华》",
+    "origin": "商务印书馆（香港） · 中国古诗文精读",
+    "where": "诗文与“欸乃”两解见注释。“导赏”将这首诗与《江雪》并读，区分独钓与放舟。",
+    "url": "https://www.classicalchineseliterature.org/article.php?article=漁翁&class=0&lang=cs&p=0"
+  },
+  "mo": {
+    "type": "考辨",
+    "title": "莫砺锋《论后人对唐诗名篇的删改》",
+    "origin": "爱思想 · 文章第二类例证",
+    "where": "检索“柳宗元《渔翁》”。文中引苏轼题跋，论及持相反意见的刘辰翁、李东阳等人。",
+    "url": "https://www.aisixiang.com/data/81146.html",
+    "excerpt": "然其尾两句，虽不必亦可。",
+    "speaker": "莫砺锋文中所引苏轼题跋"
+  },
+  "tower": {
+    "type": "原典",
+    "title": "柳宗元《登柳州城楼寄漳汀封连四州》",
+    "origin": "《全唐诗》卷三五一 · 维基文库",
+    "where": "核对题名、四联原文及“飐”“薜荔”“百越”等字。",
+    "url": "https://zh.wikisource.org/zh-hans/登柳州城樓寄漳汀封連四州"
+  },
+  "towerLife": {
+    "type": "背景",
+    "title": "《登柳州城楼寄漳汀封连四州》创作背景",
+    "origin": "古文岛 · 诗文与参考书目",
+    "where": "列出四位友人的姓名及元和十年的行迹。作于夏、秋两说并存。页面列有《唐诗鉴赏辞典》第920—922页等参考。",
+    "url": "https://m.gushiwen.cn/shiwenv_c07738629b7d.aspx"
+  },
+  "tower2": {
+    "type": "赏析",
+    "title": "“惊风乱飐芙蓉水，密雨斜侵薜荔墙”赏析",
+    "origin": "古文岛 · 唐诗名句",
+    "where": "结合《离骚》解读芙蓉、薜荔的比兴，以及近景、远景和末联书信的关系。",
+    "url": "https://www.guwendao.net/mingju/juv_4f8b5a2e0e08.aspx"
+  },
+  "sao": {
+    "type": "原典",
+    "title": "屈原《离骚》",
+    "origin": "《楚辞》 · 维基文库",
+    "where": "检索“薜荔之落蕊”和“芙蓉以为裳”。两种植物分见诗中两处。",
+    "url": "https://zh.wikisource.org/zh-hans/离骚",
+    "excerpt": "制芰荷以为衣兮，集芙蓉以为裳。",
+    "speaker": "《离骚》原句"
+  },
+  "blue": {
+    "type": "赏析",
+    "title": "邱镇京、邱宜文《古典诗词鉴赏》",
+    "origin": "文津出版社 · 中国古诗文精读 · 左迁至蓝关示侄孙湘",
+    "where": "原诗采用所录“潮阳”“圣朝”本。“注释”载“潮州”异文。“导赏”分析朝夕对举和横、拥二字。",
+    "url": "https://www.classicalchineseliterature.org/article.php?article=左遷至藍關示姪孫湘&class=0&lang=cs&p=0"
+  },
+  "dao": {
+    "type": "原典",
+    "title": "韩愈《原道》",
+    "origin": "韩愈文集 · 维基文库",
+    "where": "末段自述尧、舜至孔子、孟子的传承。这里用来说明韩愈的儒学立场。",
+    "url": "https://zh.wikisource.org/zh-hans/原道",
+    "excerpt": "文、武、周公传之孔子，孔子传之孟轲。轲之死，不得其传焉。"
+  },
+  "fo": {
+    "type": "奏疏",
+    "title": "韩愈《论佛骨表》",
+    "origin": "《全唐文》 · 维基文库",
+    "where": "检索“凤翔”“解衣散钱”“敬鬼神而远之”，可见谏阻的具体理由和所引儒家典据。",
+    "url": "https://zh.wikisource.org/zh-hans/論佛骨表",
+    "excerpt": "焚顶烧指，百十为群，解衣散钱，自朝至暮，转相仿效，惟恐后时。"
+  },
+  "liYi": {
+    "type": "自述",
+    "title": "韩愈《答李翊书》",
+    "origin": "韩愈文集 · 维基文库",
+    "where": "中段回忆年轻时的阅读取舍，并谈到作文时力求去除陈言。",
+    "url": "https://zh.wikisource.org/zh-hans/答李翊書",
+    "excerpt": "始者非三代、两汉之书不敢观，非圣人之志不敢存。"
+  },
+  "ning": {
+    "type": "研究",
+    "title": "刘宁《从〈论佛骨表〉看韩愈崇儒排佛思想中的身体关切》",
+    "origin": "北京大学期刊网 · 2022 年第 2 期，第 110—119 页",
+    "where": "此处仅据论文摘要，涉及韩愈对百姓身体损伤、君臣关系与儒者践行道义的关注。",
+    "url": "https://ccj.pku.edu.cn/Article/info?aid=330612284"
+  },
+  "grass": {
+    "type": "原典",
+    "title": "韩愈《早春呈水部张十八员外二首》",
+    "origin": "《全唐诗》 · 维基文库",
+    "where": "两首联读。第一首写草色，第二首有“莫道官忙身老大”，末句仍问柳色。",
+    "url": "https://zh.wikisource.org/zh-hans/早春呈水部張十八員外二首",
+    "excerpt": "莫道官忙身老大，即无年少逐春心。",
+    "speaker": "同题第二首"
+  },
+  "rain2": {
+    "type": "赏析",
+    "title": "香港教育局《积累与感兴》",
+    "origin": "中国古诗文精读 · 初春小雨",
+    "where": "“创作背景”介绍张籍的官职、排行和写作时间。“导赏”解释远近草色的变化。",
+    "url": "https://www.classicalchineseliterature.org/article.php?article=初春小雨&class=0&lang=cs&p=0"
+  },
+  "lishan": {
+    "type": "赏析",
+    "title": "李山《早春呈水部张十八员外》赏析",
+    "origin": "新华广播 · 听来总是诗 · 第三十六期",
+    "where": "参阅文中关于邀友出游以及早春草色难以摹写的讲解。",
+    "url": "https://www.sohu.com/a/294143870_697781"
+  },
+  "spring": {
+    "type": "赏析",
+    "title": "《友联活叶文选》与《中国文学古典精华》",
+    "origin": "中国古诗文精读 · 春望",
+    "where": "“导赏”按四联解说长安陷落、花鸟触发离情和盼家书的关系。另附杜甫生平。",
+    "url": "https://www.classicalchineseliterature.org/article.php?article=春望&class=0&lang=cs&p=0"
+  },
+  "changan": {
+    "type": "背景",
+    "title": "《春望》创作背景",
+    "origin": "古文岛 · 诗文与参考书目",
+    "where": "核对安史之乱中家人暂居鄜州、杜甫陷于长安及写作时间。",
+    "url": "https://m.gushiwen.cn/shiwenv_89d3a63c6d7f.aspx"
+  },
+  "sima": {
+    "type": "诗话",
+    "title": "司马光《续诗话》",
+    "origin": "又称《温公续诗话》 · 维基文库",
+    "where": "检索“草木深”。司马光以《春望》为例，说明如何从诗句所写读出未写之事。",
+    "url": "https://zh.wikisource.org/wiki/續溫公詩話",
+    "excerpt": "山河在，明无余物矣；草木深，明无人矣。"
+  },
+  "weiDu": {
+    "type": "自述",
+    "title": "杜甫《奉赠韦左丞丈二十二韵》",
+    "origin": "《全唐诗》 · 维基文库",
+    "where": "开篇自叙少年求学与志向，赋、诗分别提到扬雄与曹植。",
+    "url": "https://zh.wikisource.org/zh-hans/奉贈韋左丞丈二十二韻",
+    "excerpt": "赋料扬雄敌，诗看子建亲。"
+  },
+  "victory": {
+    "type": "赏析",
+    "title": "邱镇京、邱宜文《古典诗词鉴赏》",
+    "origin": "文津出版社 · 中国古诗文精读 · 闻官军收河南河北",
+    "where": "“导赏”讲一联中的动作与归途想象。“创作背景”记梓州闻捷。",
+    "url": "https://www.classicalchineseliterature.org/article.php?article=聞官軍收河南河北&class=0&lang=cs&p=0"
+  },
+  "zi": {
+    "type": "赏析",
+    "title": "《闻官军收河南河北》作品鉴赏",
+    "origin": "山西省财政税务专科学校 · 公共课教学部 · 2017 年第 2 期",
+    "where": "可查“初闻”之后的悲喜交集、“妻子”的古义及末联设想中的行程。",
+    "url": "https://www.sxftc.edu.cn/ggkb/info/1064/1154.htm"
+  },
+  "ding": {
+    "type": "赏析",
+    "title": "刘少雄《有情风万里卷潮来》",
+    "origin": "麦田出版 · 中国古诗文精读 · 定风波",
+    "where": "词前小序、元丰五年的沙湖之行，以及从雨中徐行到回望晴雨的导赏。",
+    "url": "https://www.classicalchineseliterature.org/article.php?article=定風波（莫聽穿林打葉聲）&class=0&lang=cs&p=0"
+  },
+  "shahu": {
+    "type": "自述",
+    "title": "苏轼《游沙湖》",
+    "origin": "《东坡志林》 · 维基文库",
+    "where": "开篇交代沙湖距黄州的路程和看田经历，可与词序对读。",
+    "url": "https://zh.wikisource.org/wiki/遊沙湖",
+    "excerpt": "黄州东南三十里为沙湖，亦曰螺师店，予买田其间。"
+  },
+  "suMem": {
+    "type": "传记",
+    "title": "苏辙《亡兄子瞻端明墓志铭》",
+    "origin": "苏辙文集 · 维基文库",
+    "where": "开篇写幼时受教和科场经历。检索“黄州”“东坡”，可见他与田父往来和筑室的记载。",
+    "url": "https://zh.wikisource.org/zh-hans/東坡先生墓誌銘",
+    "excerpt": "筑室于东坡，自号东坡居士。"
+  },
+  "suLife": {
+    "type": "传记",
+    "title": "《苏轼》",
+    "origin": "故宫博物院 · 人物词条",
+    "where": "核对公历生卒年、籍贯、进士及第、地方任职及诗词书画成就。",
+    "url": "https://www.dpm.org.cn/lemmas/242068.html"
+  },
+  "suRead": {
+    "type": "传记",
+    "title": "《宋史》卷三三八 · 苏轼传",
+    "origin": "列传第九十七 · 维基文库",
+    "where": "传首记苏轼读《庄子》的感受，并叙欧阳修取士等事。",
+    "url": "https://zh.wikisource.org/zh-hans/宋史_(維基文庫點校本)/卷338",
+    "excerpt": "吾昔有见，口未能言，今见是书，得吾心矣。",
+    "speaker": "《宋史》所记苏轼语"
+  },
+  "lu": {
+    "type": "赏析",
+    "title": "邱镇京、邱宜文《古典诗词鉴赏》",
+    "origin": "文津出版社 · 中国古诗文精读 · 题西林壁",
+    "where": "作者赴汝州途中游庐山的背景，以及由观山位置引申出的认识局限。",
+    "url": "https://www.classicalchineseliterature.org/article.php?article=題西林壁&class=0&lang=cs&p=0"
+  },
+  "suYou": {
+    "type": "自述",
+    "title": "苏轼《记游庐山》",
+    "origin": "《东坡志林》 · 维基文库题作《记游卢山》",
+    "where": "记从入山到游西林的经过。本篇末尾所引第二句与通行本不同。",
+    "url": "https://zh.wikisource.org/wiki/記遊盧山",
+    "excerpt": "横看成岭侧成峰，到处看山了不同。"
+  },
+  "west": {
+    "type": "原典",
+    "title": "苏轼《题西林壁》",
+    "origin": "苏轼诗集 · 维基文库",
+    "where": "正文取“远近高低各不同”“只缘”。校注另列“总不同”“无一同”等异文。",
+    "url": "https://zh.wikisource.org/zh-hans/題西林壁"
+  },
+  "dream": {
+    "type": "赏析",
+    "title": "胡晨曦《破阵子·为陈同甫赋壮词以寄之》",
+    "origin": "新华网 · 未来讲堂",
+    "where": "从醉中看剑、梦里点兵写到末句忽转，辨明词中的理想与现实。",
+    "url": "https://app.xinhuanet.com/news/article.html?articleId=2fd2d252-6777-4e2d-a378-9bcd6862b818"
+  },
+  "xinHist": {
+    "type": "史料",
+    "title": "《宋史》卷四〇一 · 辛弃疾传",
+    "origin": "列传第一百六十 · 维基文库",
+    "where": "记耿京军中任职、奉表归宋、擒张安国及上呈恢复方略等事。",
+    "url": "https://zh.wikisource.org/zh-hans/宋史/卷401",
+    "excerpt": "安国方与金将酣饮，即众中缚之以归，金将追之不及。"
+  },
+  "xinLife": {
+    "type": "传记",
+    "title": "《辛弃疾志》概述",
+    "origin": "山东地情档案 · 诸子名家库",
+    "where": "记从军、南归、治理地方、创置飞虎军与退居上饶等经历。",
+    "url": "https://shandong-chorography.org/database/zzmj/section/7/article/1/"
+  },
+  "xinPoem": {
+    "type": "赏析",
+    "title": "邱镇京、邱宜文《古典诗词鉴赏》",
+    "origin": "文津出版社 · 中国古诗文精读 · 破阵子",
+    "where": "注释收“八百里”“五十弦”“的卢”等典故，另见有关陈亮与恢复之志的说明。",
+    "url": "https://www.classicalchineseliterature.org/article.php?article=破陣子（醉裏挑燈看劍）&class=0&lang=cs&p=0"
+  },
+  "autumn": {
+    "type": "赏析",
+    "title": "邱镇京、邱宜文《古典诗词鉴赏》",
+    "origin": "文津出版社 · 中国古诗文精读 · 丑奴儿",
+    "where": "见带湖闲居的背景、“尽”字的分量和由忧愁转向谈天气的解读。",
+    "url": "https://www.classicalchineseliterature.org/article.php?article=醜奴兒（少年不識愁滋味）&class=0&lang=cs&p=0"
+  },
+  "home": {
+    "type": "赏析",
+    "title": "潘慧君《古诗选读》",
+    "origin": "文津出版社 · 中国古诗文精读 · 十五从军征",
+    "where": "梳理乐府题名的沿革，并按途中问答、入门所见、做饭落泪三个场景阅读。",
+    "url": "https://www.classicalchineseliterature.org/article.php?article=十五從軍征&lang=cs"
+  },
+  "y25": {
+    "type": "原典",
+    "title": "郭茂倩编《乐府诗集》卷二十五",
+    "origin": "横吹曲辞 · 紫骝马歌辞 · 维基文库",
+    "where": "据“十五从军征”以下的古辞，保留“遥看”“饴”“东向看”的用字。",
+    "url": "https://zh.wikisource.org/wiki/樂府詩集/025卷",
+    "excerpt": "“十五从军征”以下是古诗。",
+    "speaker": "所引《古今乐录》"
+  },
+  "lotus": {
+    "type": "赏析",
+    "title": "香港教育局《中国语文课程建议篇章》",
+    "origin": "中国古诗文精读 · 江南",
+    "where": "解释“田田”、方位词的复沓，以及将前三句与末四句分作唱、和的读法。",
+    "url": "https://www.classicalchineseliterature.org/article.php?article=江南&class=0&lang=cs&p=0"
+  },
+  "y26": {
+    "type": "原典",
+    "title": "郭茂倩编《乐府诗集》卷二十六",
+    "origin": "相和歌辞一 · 维基文库",
+    "where": "查“江南”古辞及卷首关于相和歌的记载。",
+    "url": "https://zh.wikisource.org/zh-hans/樂府詩集/026卷"
+  },
+  "tang": {
+    "type": "选本",
+    "title": "蘅塘退士编《唐诗三百首》",
+    "origin": "清代选本 · 维基文库目录",
+    "where": "所选五首依原书各体目录的先后排列。《登柳州城楼》在本目录中题作《登柳州城楼寄漳汀封连四州刺史》。",
+    "url": "https://zh.wikisource.org/wiki/唐詩三百首"
+  }
+};
+
+// [key] 对应 sources.js 中的可核对出处。focus 与原诗的每行一一对应。
+// anthology 按本选本中所录篇目的目录次序排列，feature 表示卷首展读次序。
+const POEMS = [
+  {
+    "id": "jiangxue",
+    "author": "liu",
+    "title": "江雪",
+    "type": "唐诗",
+    "form": "五言绝句",
+    "when": "贬居永州时",
+    "place": "永州",
+    "anthology": 5,
+    "src": "snow",
+    "feature": 1,
+    "lines": [
+      "千山鸟飞绝，万径人踪灭。",
+      "孤舟蓑笠翁，独钓寒江雪。"
+    ],
+    "quote": "独钓寒江雪",
+    "question": "千山万径，为什么只写一个人？",
+    "focus": [
+      "“绝”与“灭”都是说踪影全无。“径”指山间小路。两句写到山和路，还没有点明“雪”。[snow]",
+      "“蓑”是披在身上的雨衣，“笠”是戴在头上的斗笠。诗里把“孤”给了舟，把“独”留给人的动作。[snow]"
+    ],
+    "reading": [
+      "把四句开头的字连起来读一遍。“千”和“万”写山多、路多，可山再多，也寻不到一只飞鸟。路再多，也找不到一个行人。等读到“孤”和“独”，目光从满山遍野收回到一条小船上。写到这里，江上偏偏还有一个人在钓鱼。[snow]",
+      "这首诗通常被认为写于柳宗元贬居永州期间。永贞元年（805），他参与的政治革新失败，先被贬为邵州刺史，还没到任，途中又改贬永州司马。到永州后，等着他的是一个没有实权的闲职。[liuLife][snow2]",
+      "在《始得西山宴游记》里，柳宗元写贬居时的日子，说自己“恒惴栗”，心里常常不安。可同一篇文章写到登高远望，他又说“心凝形释，与万化冥合”。山水也曾让这个惴惴不安的人，一时忘了自身的拘束。[xiShan]",
+      "再看那个“钓”字。江水这样冷，鱼都潜伏起来了，还能钓到什么？后人从这份坚持中，读出过“知其不可而为之”的意味。追到《论语·宪问》，这原是石门的守门人听子路说起孔子时，反问他的一句话。[snow][stone]",
+      "这样读，江上的人像极了身处逆境仍有持守的柳宗元。也可以从他身上读出另一种自在。四周的踪迹都消失了，江心却还有人独自垂钓。直到末尾一个“雪”字落下，千山万径一片寂静，这一点生机反倒格外分明。[snow][snow2]"
+    ],
+    "related": [
+      "yuweng",
+      "languan"
+    ]
+  },
+  {
+    "id": "yuweng",
+    "author": "liu",
+    "title": "渔翁",
+    "type": "唐诗",
+    "form": "七言古诗",
+    "when": "贬居永州时",
+    "place": "永州",
+    "anthology": 1,
+    "src": "yu",
+    "variant": "stop",
+    "lines": [
+      "渔翁夜傍西岩宿，晓汲清湘燃楚竹。",
+      "烟销日出不见人，欸乃一声山水绿。",
+      "回看天际下中流，岩上无心云相逐。"
+    ],
+    "quote": "欸乃一声山水绿",
+    "question": "读到“山水绿”，诗可以结束了吗？",
+    "focus": [
+      "“西岩”指永州西山临水的岩壁。“汲”是打水。湘水和楚竹都点出了渔翁所在的地方。[yu]",
+      "“欸乃”读 ǎi nǎi。注家有两种解释，或是橹声，或是行船时的歌声。[yu]",
+      "“下中流”写船顺流远去。诗里又留出回望的时间，岸上白云相逐。[yu][mo]"
+    ],
+    "reading": [
+      "入夜还有个人傍着岩石停船过宿，天一亮，又见他打水、生火。等到日头出来，照理最该看清的时候，诗里却忽然说“不见人”。[yu]",
+      "眼睛一时找不到渔翁，耳朵先找到了他。“欸乃”可以是摇橹声，也有人解作棹歌。随着那一声响，日光下的青山绿水一下子显了出来。[yu]",
+      "在这里停一停，试着把“绿”当作结尾。这正是苏轼题跋引出的读法。声音一落，舟往哪里去、人有多自在，都留在诗外。再读回末两句，船已经顺流远下，岩上还有白云追逐。收得快，声色格外鲜明。收得慢，才有回望的余裕。这两种读法，宋代就有了分歧。[mo]",
+      "和《江雪》一样，这首诗也写于柳宗元的永州岁月。雪里的人守着一处，晨光里的人却已行远。两首放在一起读，独钓令人想到贬居时的孤寂，放舟远去，便多了一层挣脱拘束的向往。[yu]"
+    ],
+    "related": [
+      "jiangxue",
+      "liuzhou"
+    ]
+  },
+  {
+    "id": "liuzhou",
+    "author": "liu",
+    "title": "登柳州城楼寄漳汀封连四州",
+    "short": "登柳州城楼",
+    "type": "唐诗",
+    "form": "七言律诗",
+    "when": "元和十年 · 815 年",
+    "place": "柳州",
+    "anthology": 4,
+    "src": "tower",
+    "lines": [
+      "城上高楼接大荒，海天愁思正茫茫。",
+      "惊风乱飐芙蓉水，密雨斜侵薜荔墙。",
+      "岭树重遮千里目，江流曲似九回肠。",
+      "共来百越文身地，犹自音书滞一乡。"
+    ],
+    "quote": "江流曲似九回肠",
+    "question": "柳州风雨里，为什么偏写芙蓉和薜荔？",
+    "focus": [
+      "题里的“漳汀封连”是四个州。写给四位友人的诗，第一联先交代登楼所见。[towerLife]",
+      "“飐”读 zhǎn，风吹物动。芙蓉即荷花，薜荔是攀缘在墙上的植物。[tower2]",
+      "“遮”写重重山树阻隔视线，登高却还能望见江流。“九回肠”用来写愁思，正和江流的曲折相应。[tower2]",
+      "“音书”即音信、书信。身处南方的五位朋友，消息仍然难通。[towerLife][tower2]"
+    ],
+    "reading": [
+      "一个“寄”字后面，连着四个州名。元和十年（815），柳宗元被召回长安，旋即又远赴柳州。同他一起遭贬的韩泰、韩晔、陈谏、刘禹锡也各自去往南方。登楼本为望远，远处却只剩下茫茫海天。[towerLife]",
+      "近处倒看得真切。水上荷花被急风吹得乱颤，密雨斜打在爬满薜荔的墙上。柳宗元谈自己怎样学写文章时，曾说“参之《离骚》以致其幽”。沿着他亲自指明的这条线索，能在《离骚》里找到这两种植物。[wei][sao]",
+      "屈原写过拿芙蓉做衣裳，也写过把薜荔的落花串起来佩戴。这些芳洁之物到了柳州城下，都正经受风雨。沿着这层比兴去读，“乱飐”“斜侵”写出了眼前的天气，也让人联想到几位友人共同的遭遇。[sao][tower2]",
+      "再往远处看，山岭上树木重重，遮不尽曲折的江流。原来，眼前的山和水也是朋友们互通音信要走的路。陆路隔着山岭，水路九曲回环。读到末句才明白，大家明明一起来到南方，连一封信也难以送到彼此手中。[tower2][towerLife]"
+    ],
+    "related": [
+      "jiangxue",
+      "chunwang"
+    ],
+    "aliases": [
+      "登柳州城楼寄漳汀封连四州刺史"
+    ]
+  },
+  {
+    "id": "languan",
+    "author": "han",
+    "title": "左迁至蓝关示侄孙湘",
+    "type": "唐诗",
+    "form": "七言律诗",
+    "when": "元和十四年 · 819 年",
+    "place": "蓝关",
+    "src": "blue",
+    "lines": [
+      "一封朝奏九重天，夕贬潮阳路八千。",
+      "欲为圣朝除弊事，肯将衰朽惜残年！",
+      "云横秦岭家何在？雪拥蓝关马不前。",
+      "知汝远来应有意，好收吾骨瘴江边。"
+    ],
+    "quote": "雪拥蓝关马不前",
+    "question": "蓝关的大雪，要从哪一封奏疏读起？",
+    "focus": [
+      "“一封”指《论佛骨表》。“潮阳”另本作“潮州”。朝与夕相对，极写获罪之快。[blue][fo]",
+      "“肯”在这里是反问，意思是哪里肯。“弊事”指朝廷迎奉佛骨一事。[blue]",
+      "秦岭的云遮断回望的目光，蓝关的雪阻住前路。“横”写广，“拥”写高。[blue]",
+      "“汝”指远道而来的侄孙韩湘。“好收吾骨”是请他日后替自己收葬。[blue]"
+    ],
+    "reading": [
+      "从早到晚，从朝廷到八千里外的贬所。诗的头两句把时间压得极短，把路程拉得极长。改变这一切的“一封”，就是韩愈任刑部侍郎时递给唐宪宗的《论佛骨表》。[blue]",
+      "元和十四年（819），朝廷要把佛骨从凤翔迎入宫中。韩愈在表里写到，百姓见天子如此崇奉，便会争相仿效，散钱、弃业，甚至灼伤身体。他请皇帝制止此事，还引用了《论语·雍也》里的“敬鬼神而远之”。[fo][lun][ning]",
+      "他为什么把这件事看得这样重？在《原道》中，韩愈把自己所说的“道”从尧舜一路追到孔子、孟子。他说“轲之死，不得其传焉”，担忧孟子之后传承中断，又把这条传承与佛老之学分开。再看诗里那句“欲为圣朝除弊事”，便能明白，他眼中守护儒家教化的责任，怎样落实为一位官员对皇帝的劝谏。[dao][fo][blue]",
+      "到了蓝关，语气变了。方才还在反问，怎肯顾惜自己这几年余生，眼下却回头问起家在哪里。云横在身后，雪堵在前面。等侄孙韩湘赶来，他托付给亲人的，竟是身后的收骨之事。[blue]",
+      "读到这里再看“马不前”，眼前有雪压关山的险阻，也有一个刚刚说过不惜残年的老人，对家人的牵挂。[blue]"
+    ],
+    "related": [
+      "zaochun",
+      "jiangxue"
+    ]
+  },
+  {
+    "id": "zaochun",
+    "author": "han",
+    "title": "早春呈水部张十八员外",
+    "subtitle": "二首·其一",
+    "short": "早春呈水部张十八员外",
+    "type": "唐诗",
+    "form": "七言绝句",
+    "when": "长庆三年 · 823 年",
+    "place": "长安",
+    "src": "grass",
+    "aliases": [
+      "初春小雨",
+      "早春呈水部张十八员外二首其一"
+    ],
+    "lines": [
+      "天街小雨润如酥，草色遥看近却无。",
+      "最是一年春好处，绝胜烟柳满皇都。"
+    ],
+    "quote": "草色遥看近却无",
+    "question": "走近就看不见的草色，好在哪里？",
+    "focus": [
+      "“天街”指京城街道。隔着一段距离，极细的草芽才能连成一层淡绿。[rain2]",
+      "“绝胜”是远远胜过。“皇都”指长安，“烟柳”写柳色已经浓得如烟。[rain2]"
+    ],
+    "reading": [
+      "想看清一株草，当然要走近些。可韩愈要写的是一片“草色”。小雨刚过，稀疏的草芽才从土里探出一点，远远望去，绿色连成了片。走到脚边，每一株都还太细，那层颜色反倒散了。[rain2][lishan]",
+      "等到柳色如烟，满城都是，再不会有这番忽隐忽现的景象。“最是”“绝胜”两个分量很重的词，偏偏都给了这一抹最淡的绿。[rain2]",
+      "这份偏爱还有一位特定的收信人。长庆三年（823），韩愈把两首早春诗送给在水部任职的朋友张籍。题里的“十八”是他的排行。翻到第二首，开头就是劝朋友别拿官忙、年长作推辞。[rain2][grass]",
+      "“凭君先到江头看，柳色如今深未深。”原来这两首诗读到最后，竟成了一次邀约。早春好在哪里，得趁柳色还浅，亲自到江边看一看。[grass][lishan]"
+    ],
+    "related": [
+      "languan",
+      "xilin"
+    ]
+  },
+  {
+    "id": "chunwang",
+    "author": "du",
+    "title": "春望",
+    "type": "唐诗",
+    "form": "五言律诗",
+    "when": "至德二载 · 757 年",
+    "place": "长安",
+    "src": "spring",
+    "anthology": 2,
+    "feature": 3,
+    "lines": [
+      "国破山河在，城春草木深。",
+      "感时花溅泪，恨别鸟惊心。",
+      "烽火连三月，家书抵万金。",
+      "白头搔更短，浑欲不胜簪。"
+    ],
+    "quote": "烽火连三月，家书抵万金",
+    "question": "长安春草茂盛，杜甫看见了什么？",
+    "focus": [
+      "“国”在这里指国都长安。“深”形容草木茂盛，也让人想到城中少有行人。[spring][sima]",
+      "“感时”是感伤时局，“恨别”是怅恨离别。花与鸟原本是春天最能娱人的景物。[spring]",
+      "“烽火”在这里指战乱。战火绵延，能报平安的一封家信变得格外珍贵。[spring]",
+      "“搔”是用手抓挠。“簪”用来固定发髻。“不胜簪”是头发稀少得几乎插不住簪子。[spring]"
+    ],
+    "reading": [
+      "春天来了，草木长得深密。倘若把这句诗放在山野，眼前尽可以是一片好春光。杜甫用的却是一个“城”字。这是长安，往日车马行人来往的地方。[spring][sima]",
+      "安史之乱中，长安陷落。杜甫把家人安顿在鄜州，自己北上途中被俘，困在城里。至德二载（757）春天，他和家人仍分在两地。[changan]",
+      "司马光谈诗的言外之意，特意举了这一联。说山河还在，言外便要问还有什么留得住。写草木深，读者会想到人迹的稀少。再接着听鸟看花，原本最能让人欣喜的声色，落在一个忧时念家的人心里，竟惹出了泪水和惊悸。[sima][spring]",
+      "于是有了那封价值万金的家书。开头望的是一座都城，到这里，牵挂落在远方一家人的安危。结尾连远望也停了，只剩下手搔白发的动作。忧思有多深，看簪子还能不能插住就知道了。[spring]"
+    ],
+    "related": [
+      "wenguanjun",
+      "congjun"
+    ]
+  },
+  {
+    "id": "wenguanjun",
+    "author": "du",
+    "title": "闻官军收河南河北",
+    "type": "唐诗",
+    "form": "七言律诗",
+    "when": "广德元年 · 763 年",
+    "place": "梓州",
+    "src": "victory",
+    "anthology": 3,
+    "lines": [
+      "剑外忽传收蓟北，初闻涕泪满衣裳。",
+      "却看妻子愁何在，漫卷诗书喜欲狂。",
+      "白日放歌须纵酒，青春作伴好还乡。",
+      "即从巴峡穿巫峡，便下襄阳向洛阳。"
+    ],
+    "quote": "青春作伴好还乡",
+    "question": "等到捷报，为什么先落了泪？",
+    "focus": [
+      "“剑外”指剑门关以南的蜀地。“蓟北”指当时叛军据守的北方地区。[victory]",
+      "“却看”是回头看，“妻子”指妻子和孩子。“漫卷”是随手卷起。[zi]",
+      "“青春”在这里指明媚的春日，写春光可以一路相伴。[zi]",
+      "“即从”“便下”一气连过四处地名，是诗人在梓州想象的归途。[victory][zi]"
+    ],
+    "reading": [
+      "一首写“喜欲狂”的诗，最先让人看见的却是湿透的衣裳。广德元年（763），安史之乱接近尾声，流寓蜀地梓州的杜甫听到了官军收复失地的消息。[victory][zi]",
+      "一边是“忽传”，一边是“初闻”。消息来得快，积在心里的却是多年的离乱。人还来不及说话，眼泪已经落下来。这是喜极而泣，也是一路颠沛之后的悲喜交集。[zi]",
+      "接下来他回过头去。“妻子”在这里包括孩子，他先要看看同受漂泊之苦的一家人。见愁容消了，手里的诗书也顾不上细收，随便一卷，就想放声唱起歌来。[zi]",
+      "真要动身，前面还有漫长的水陆行程。诗里只用“即从”“便下”，便把巴峡、巫峡、襄阳、洛阳接在了一起。身体还在梓州，心里已经走完了归程。[victory][zi]"
+    ],
+    "related": [
+      "chunwang",
+      "congjun"
+    ]
+  },
+  {
+    "id": "dingfengbo",
+    "author": "su",
+    "title": "定风波",
+    "subtitle": "莫听穿林打叶声",
+    "type": "宋词",
+    "form": "词",
+    "when": "元丰五年 · 1082 年",
+    "place": "黄州 · 沙湖",
+    "src": "ding",
+    "feature": 2,
+    "preface": "三月七日，沙湖道中遇雨。雨具先去，同行皆狼狈，余独不觉，已而遂晴，故作此。",
+    "lines": [
+      "莫听穿林打叶声，何妨吟啸且徐行。",
+      "竹杖芒鞋轻胜马，谁怕？",
+      "一蓑烟雨任平生。",
+      "料峭春风吹酒醒，微冷，",
+      "山头斜照却相迎。",
+      "回首向来萧瑟处，归去，",
+      "也无风雨也无晴。"
+    ],
+    "breakAt": 3,
+    "quote": "一蓑烟雨任平生",
+    "question": "雨已经停了，为什么还说“也无晴”？",
+    "focus": [
+      "“吟啸”是吟咏长啸。“徐行”是慢慢走。下雨了，词里的脚步却没有加快。[ding]",
+      "“芒鞋”即草鞋。“轻”说的是人在雨里行走时的自在感受。[ding]",
+      "“蓑”是草或棕制的雨衣。“平生”把沙湖路上的片刻推向一生。[ding]",
+      "“料峭”指春风带来的寒意。词里写得很轻，只有“微冷”二字。[ding]",
+      "“斜照”写傍晚的日光。词序里的“遂晴”在这里有了具体景象。[ding]",
+      "“向来”在这里指刚才。“回首”把目光带回方才走过的风雨之处。[ding]",
+      "末句对举“风雨”和“晴”，把面对天气的态度推及人生的得失。[ding]"
+    ],
+    "reading": [
+      "词前有一篇小序，把事情的结局先告诉了读者。三月七日，沙湖路上遇雨，雨具已被带到前头去了。同行的人淋得狼狈，过了一会儿，天果然放晴。[ding]",
+      "这一年是元丰五年（1082），苏轼因乌台诗案贬到黄州，正过着与从前很不一样的日子。弟弟苏辙写他穿着草鞋，同乡间老人往来。苏轼自己也记过，黄州东南三十里有个沙湖，他曾去那里看田。[suMem][shahu][ding]",
+      "再听那阵“穿林打叶声”，雨点分明打得很响。说一声“莫听”，他给自己换了个走法，吟咏着，慢慢走。词写到“任平生”，这条路才从眼前的一小段，伸展到人的一生。[ding]",
+      "雨过之后，他也会觉得冷，见了斜阳也觉得亲切。最耐人寻味的地方在“回首”。方才还身在雨中，此刻已经能回过头去看那段路了。倘若还有个“晴”字值得一直盼着，人的心便仍悬在天气上。连“晴”也放下了，回看一路的得意和失意，便都能坦然相对。[ding]"
+    ],
+    "related": [
+      "xilin",
+      "jiangxue"
+    ]
+  },
+  {
+    "id": "xilin",
+    "author": "su",
+    "title": "题西林壁",
+    "type": "宋诗",
+    "form": "七言绝句",
+    "when": "元丰七年 · 1084 年",
+    "place": "庐山",
+    "src": "west",
+    "variant": "edition",
+    "lines": [
+      "横看成岭侧成峰，远近高低各不同。",
+      "不识庐山真面目，只缘身在此山中。"
+    ],
+    "quote": "只缘身在此山中",
+    "question": "走了十多天，怎么反倒“不识”庐山？",
+    "focus": [
+      "西林指庐山西林寺。“横看”与“侧”说看山的方向不同。第二句另有几种写法。[lu][west]",
+      "“缘”意为因为。“此山”回指上句庐山，点出看山人自己也在山中。[lu]"
+    ],
+    "reading": [
+      "刚进庐山，苏轼先起了个念头，索性不作诗了。照他在游记里的说法，满眼山谷奇秀，光是看就已经应接不暇。没过多久，他便破了例，一首接着一首地写起来。[suYou]",
+      "元丰七年（1084），苏轼从黄州改赴汝州，途中游庐山。他自己记下，在山中往来十多天，最后与友人同游西林，才有了这首题壁诗。[lu][suYou]",
+      "读第一句，山始终在那里，看山的人却在移动。正面望去绵延成岭，转到侧面，高峰就显了出来。远近、高低再一换，眼前所得又各有不同。[west][lu]",
+      "末句把看山的人也放进了画面。身在山中，才看得到这么多面貌，也正因身在其中，每一次看见的都有位置的限制。从这里读出身在局中难见全局的道理，前两句写过的每一步就都有了用处。[lu]"
+    ],
+    "related": [
+      "dingfengbo",
+      "zaochun"
+    ]
+  },
+  {
+    "id": "pozhenzi",
+    "author": "xin",
+    "title": "破阵子",
+    "subtitle": "为陈同甫赋壮词以寄之",
+    "type": "宋词",
+    "form": "词",
+    "when": "闲居江西时",
+    "place": "信州",
+    "src": "dream",
+    "feature": 4,
+    "aliases": [
+      "陈亮",
+      "陈同父",
+      "为陈同甫赋壮语以寄之"
+    ],
+    "lines": [
+      "醉里挑灯看剑，梦回吹角连营。",
+      "八百里分麾下炙，五十弦翻塞外声，",
+      "沙场秋点兵。",
+      "马作的卢飞快，弓如霹雳弦惊。",
+      "了却君王天下事，赢得生前身后名。",
+      "可怜白发生！"
+    ],
+    "breakAt": 3,
+    "quote": "醉里挑灯看剑，梦回吹角连营",
+    "question": "一首“壮词”，为何用五个字收住？",
+    "focus": [
+      "题中的陈同甫就是陈亮。“挑灯”指拨亮灯火，“连营”指一座接一座的军营。[xinPoem][dream]",
+      "“炙”是烤肉。“八百里”一说用名牛八百里驳的典故。“五十弦”在这里写军中奏乐。[xinPoem]",
+      "“沙场”指操练或作战的场地。“点兵”是检阅军队。[xinPoem]",
+      "“的卢”读 dì lú，是传说中刘备的坐骑。“霹雳”比喻拉弓放箭时的巨响。[horse][xinPoem]",
+      "“天下事”在词里指收复中原。“生前身后”从在世一直说到身后。[xinPoem]",
+      "“可怜”在此作可惜解。梦里的功业写得越满，这五个字就越显沉重。[dream]"
+    ],
+    "reading": [
+      "题里特地点出一个“壮”字。收信人陈亮和辛弃疾一样，关心的是怎样恢复中原。词开篇却把人放在一盏灯下，喝了酒，拨亮灯芯，拿起剑来看。[dream][xinPoem]",
+      "握剑的人确实上过战场。年轻时，辛弃疾在耿京军中任掌书记。奉命南下联络宋廷后，听说耿京被害，他曾与同伴直入金营，捉回叛将张安国。后来，他又把自己对南北形势和用兵的看法写成奏议。[xinHist]",
+      "填这首词时，他正闲居。手里的剑只能看，一入梦，四周便响起了军号。分肉，奏乐，秋日点兵，马快弓响。词从上片跨进下片，梦也没有断，一直写到收复中原、功成名就。[dream][xinPoem]",
+      "读到“可怜白发生”，才又回到灯下。前面那一长串动作，似乎已足够做完一生的大事。落在眼前的，却只有头上新添的白发。这首寄给知己的“壮词”，最重的一声叹息，到末了才听见。[dream]"
+    ],
+    "related": [
+      "chounuer",
+      "congjun"
+    ]
+  },
+  {
+    "id": "chounuer",
+    "author": "xin",
+    "title": "丑奴儿",
+    "subtitle": "书博山道中壁",
+    "type": "宋词",
+    "form": "词",
+    "when": "闲居带湖时",
+    "place": "信州 · 博山",
+    "src": "autumn",
+    "aliases": [
+      "采桑子"
+    ],
+    "lines": [
+      "少年不识愁滋味，爱上层楼。",
+      "爱上层楼，为赋新词强说愁。",
+      "而今识尽愁滋味，欲说还休。",
+      "欲说还休，却道天凉好个秋。"
+    ],
+    "breakAt": 2,
+    "quote": "欲说还休，却道天凉好个秋",
+    "question": "话到嘴边，怎么说起了天气？",
+    "focus": [
+      "“层楼”指高楼。旧时诗人常登高远眺，借此抒写心事。[autumn]",
+      "“强”读 qiǎng，意为勉强。少年为了写一首新词，特意找愁来说。[autumn]",
+      "“尽”与开篇的“不”正相对。“休”是停下，不再往下说。[autumn]",
+      "“却道”是转而说。两次“欲说还休”之后，说出口的只有天气。[autumn]"
+    ],
+    "reading": [
+      "上片的“爱上层楼”重复了两遍。第一遍只见一个少年喜欢登高，第二遍才知道，他还要为写新词找一点愁。心里没多少愁，嘴上倒说个不停。[autumn]",
+      "下片也有一句重复。辛弃疾被罢职后退居上饶带湖，常走博山这条路。此前他带过兵，也曾向朝廷谈恢复中原的方略。退下来以后，放在心上的事并没有就此了结。[xinLife][xinHist][autumn]",
+      "从“不识”到“识尽”，分量都压在这个“尽”字上。要说的太多，从哪里说起？“欲说还休”说了一遍，又停了一遍。好容易等到他开口，听见的竟是一句再寻常不过的秋凉。[autumn]",
+      "回头看上片，少年要借登楼来找愁。到下片，连说天气都让人听出了愁。两段用的几乎是同一副句式，人的阅历已经走得很远。[autumn]"
+    ],
+    "related": [
+      "pozhenzi",
+      "dingfengbo"
+    ]
+  },
+  {
+    "id": "congjun",
+    "author": "yuefu",
+    "title": "十五从军征",
+    "type": "汉乐府",
+    "form": "五言乐府",
+    "when": "汉乐府古辞 · 具体年代未详",
+    "place": "故园",
+    "src": "y25",
+    "aliases": [
+      "紫骝马歌辞",
+      "十五从军行"
+    ],
+    "lines": [
+      "十五从军征，八十始得归。",
+      "道逢乡里人，家中有阿谁？",
+      "遥看是君家，松柏冢累累。",
+      "兔从狗窦入，雉从梁上飞。",
+      "中庭生旅谷，井上生旅葵。",
+      "舂谷持作饭，采葵持作羹。",
+      "羹饭一时熟，不知饴阿谁？",
+      "出门东向看，泪落沾我衣。"
+    ],
+    "quote": "十五从军征，八十始得归",
+    "question": "饭已经做好了，他想端给谁？",
+    "focus": [
+      "“始”即才。开头用两个年龄，一下跨过老兵在外的漫长岁月。[home]",
+      "“阿谁”就是谁。老兵先在路上打听家里还有什么人。[homeless][home]",
+      "“冢”读 zhǒng，即坟墓。“累累”说坟冢众多。此处是乡里人的答话。[homeless]",
+      "“狗窦”指墙脚供狗出入的洞。“雉”读 zhì，指野鸡。[homeless]",
+      "“旅”表示未经播种而自行长出。院里和井沿已经长满野谷、野葵。[homeless]",
+      "“舂”读 chōng，指用杵和臼捣去谷壳。“羹”是把菜煮成的浓汤。[homeless]",
+      "“饴”在这里通“贻”，是给的意思。“阿谁”呼应路上问乡人的话。[homeless][y25]",
+      "这份古辞写作“东向看”。直到走出门去，才直接写老兵落泪。[y25][home]"
+    ],
+    "reading": [
+      "十五岁离家，八十岁才获准回来。漫长的军旅只占了十个字。诗把余下的篇幅留给了归来以后，留给老兵问的一句话，“家中有阿谁？”[y25][home]",
+      "乡里人没有报出一个名字，只指给他看，松柏下，有一座又一座的坟。再往家里走，兔子钻进墙洞，野鸡从梁上飞起。院子和井边倒有谷有菜，那个“旅”字却说明，已经没有人播种照料了。[home][homeless]",
+      "老人动手舂谷、采葵，做好了一顿饭。于是那句“阿谁”又回来了。路上问的是家里还有谁，现在问的是羹饭能给谁吃。到这里，他才走出门去，落下眼泪。[y25][home]",
+      "这首古辞收入《乐府诗集》卷二十五的《紫骝马歌辞》，编者所引《古今乐录》特意标出“十五从军征”以下是古诗。通常归入汉乐府，确切写作年代难定。诗里没有交代哪一场战事，读者却从这一顿无人同吃的饭里，看到了久战留给一个家的后果。[y25][home]"
+    ],
+    "related": [
+      "chunwang",
+      "pozhenzi"
+    ]
+  },
+  {
+    "id": "jiangnan",
+    "author": "yuefu",
+    "title": "江南",
+    "type": "汉乐府",
+    "form": "相和歌辞",
+    "when": "汉乐府古辞",
+    "place": "江南",
+    "src": "y26",
+    "aliases": [
+      "江南可采莲"
+    ],
+    "lines": [
+      "江南可采莲，莲叶何田田。",
+      "鱼戏莲叶间，",
+      "鱼戏莲叶东，鱼戏莲叶西，",
+      "鱼戏莲叶南，鱼戏莲叶北。"
+    ],
+    "quote": "江南可采莲，莲叶何田田",
+    "question": "“鱼戏莲叶”，为什么要唱五遍？",
+    "focus": [
+      "“可”说正宜采莲。“田田”形容水面上的莲叶一片连一片，长得茂密。[lotus]",
+      "“间”字先笼统说鱼儿在莲叶之间游动，下文才一一指出方向。[lotus]",
+      "“鱼戏莲叶”接连重复，换一个方位，仿佛换一处水面的动静。[lotus]",
+      "最后两句仍是五个字一个节拍。东、西、南、北轮换，唱和时很容易接上前一句。[lotus]"
+    ],
+    "reading": [
+      "如果只为交代鱼儿在哪里，一句“鱼戏莲叶间”已经足够。可这首歌还要再唱四遍，每一遍只换掉最后一个字。[y26]",
+      "先看那片水面。“田田”说的是莲叶相连，长得茂密，正好到了采莲的时候。视线再从叶面落到水里，鱼从叶子底下穿行，一忽儿在东，一忽儿又到了西。[lotus]",
+      "把《江南》放回《乐府诗集》，它在“相和歌辞”一类里。试着按相和歌的一种唱法来读，前三句由一人唱起，后四句由众人接和。这样一来，“鱼戏莲叶”一出口，旁人就知道怎样接下去。[y26][lotus]",
+      "如此再读那四个方位字，眼前是鱼游来游去，耳边又多了人声的往复。开头只说可以采莲，到结尾，采莲人的快活已经在一声声应和里了。[lotus]"
+    ],
+    "related": [
+      "congjun",
+      "yuweng"
+    ]
+  }
+];
+
+// 生平事件依次为时间、标题、带出处的叙事和关联作品。没有确切系年的作品按时期并列。
+const AUTHORS = {
+  "liu": {
+    "name": "柳宗元",
+    "courtesy": "字子厚",
+    "dynasty": "唐",
+    "years": "773—819",
+    "roles": "文学家、柳州刺史",
+    "line": "从长安到永州，再到柳州",
+    "aliases": [
+      "柳河东",
+      "柳子厚",
+      "柳柳州"
+    ],
+    "ref": "yu",
+    "overview": "河东人，世称柳河东。与韩愈共同倡导古文，贬居永州时留下《永州八记》，后来在柳州任刺史。[yu][mu]",
+    "thread": "他读过哪些书",
+    "origins": "柳宗元在给韦中立的信里，为自己的文章列过一张书单。他以《书》《诗》《礼》《春秋》《易》为根本，还读孟、荀、庄、老和司马迁。他特别说，要参读《离骚》，体会其中的幽深。读到柳州城下的芙蓉、薜荔，可以沿这条线索往回找。[wei][sao][tower2]",
+    "events": [
+      [
+        "793 年",
+        "长安入仕",
+        "进士及第，后来历任蓝田尉、监察御史等职。[liuLife][mu]"
+      ],
+      [
+        "805 年",
+        "由京官到永州司马",
+        "参与永贞革新。事败后，先贬邵州，赴任途中再贬永州。下面两首诗都系于永州时期，写作先后未定。[liuLife][snow2][yu]",
+        "jiangxue",
+        "yuweng"
+      ],
+      [
+        "809 年",
+        "登西山",
+        "《始得西山宴游记》追述贬居时的心情，也记下登山所见。[xiShan]"
+      ],
+      [
+        "815 年",
+        "与故友再别",
+        "奉召回京后改任柳州刺史。刘禹锡原定去播州，柳宗元愿与他交换任地。后来刘禹锡改赴连州。[liuLife][mu]",
+        "liuzhou"
+      ],
+      [
+        "819 年",
+        "柳州任上",
+        "卒于柳州。韩愈为他写下墓志，记述他曾设法让因债被抵押的孩子回家。[liuLife][mu]"
+      ]
+    ],
+    "peer": [
+      "han",
+      "柳宗元在信里写韩愈怎样收徒，韩愈在墓志里记柳宗元怎样待友。[wei][mu]"
+    ]
+  },
+  "han": {
+    "name": "韩愈",
+    "courtesy": "字退之",
+    "dynasty": "唐",
+    "years": "768—824",
+    "roles": "儒学家、刑部侍郎",
+    "line": "从儒者的书房到蓝关的雪",
+    "aliases": [
+      "韩昌黎",
+      "韩文公",
+      "韩退之"
+    ],
+    "ref": "blue",
+    "overview": "河阳人，世称韩昌黎。主张学习古文，曾任刑部侍郎、潮州刺史。写给皇帝的奏表和寄给朋友的绝句，都保留了他亲自说话的口气。[blue][fo][grass]",
+    "thread": "从谁那里学文章",
+    "origins": "韩愈在《答李翊书》中回忆，自己起初专读三代、两汉的书，下笔却要“惟陈言之务去”。学前人，也要想办法摆脱现成的说法。至于他如何理解儒家传承，《原道》把这条线从尧、舜写到孔子、孟子。[liYi][dao]",
+    "events": [
+      [
+        "792 年",
+        "进士及第",
+        "早年苦学，中进士后历任幕职、四门博士等。[blue]"
+      ],
+      [
+        "819 年",
+        "上表与远谪",
+        "反对迎奉佛骨，触怒唐宪宗，贬为潮州刺史。途中在蓝关写诗给前来相送的侄孙韩湘。[blue][fo]",
+        "languan"
+      ],
+      [
+        "823 年",
+        "长安早春",
+        "邀朋友张籍留意雨后的春草。两首诗一首写景，一首劝人去看。[rain2][grass]",
+        "zaochun"
+      ],
+      [
+        "824 年",
+        "谥号文",
+        "晚年官至吏部侍郎，世称韩文公。[blue]"
+      ]
+    ],
+    "peer": [
+      "liu",
+      "韩愈给柳宗元写的墓志，留下了朋友眼中的另一幅生平。[mu]"
+    ]
+  },
+  "du": {
+    "name": "杜甫",
+    "courtesy": "字子美",
+    "dynasty": "唐",
+    "years": "712—770",
+    "roles": "诗人、左拾遗",
+    "line": "从长安盼信到梓州闻捷",
+    "aliases": [
+      "杜工部",
+      "杜子美",
+      "少陵野老",
+      "诗圣"
+    ],
+    "ref": "spring",
+    "overview": "曾任左拾遗，后来入蜀，寓居成都草堂。诗中留下了大量安史之乱前后的见闻，后人因而称其诗为“诗史”。[spring]",
+    "thread": "少年的志向",
+    "origins": "写给韦济的长诗里，杜甫说起自己年少时读书作赋，把扬雄、曹植当作可以比肩的前人。接下去写的志向，是“致君尧舜上，再使风俗淳”。从他自己的这番追述里，可以读到他对文章和仕途的两重期待。[weiDu]",
+    "events": [
+      [
+        "早年",
+        "读书与漫游",
+        "少年读书，后来漫游齐、赵、梁、宋等地。[weiDu][spring]"
+      ],
+      [
+        "756—757 年",
+        "长安陷落",
+        "家人留在鄜州。杜甫被困在长安，次年春天写《春望》。后来脱身至凤翔，任左拾遗。[changan][spring]",
+        "chunwang"
+      ],
+      [
+        "入蜀后",
+        "成都草堂",
+        "离开官职后入蜀，在成都筑草堂居住。[spring]"
+      ],
+      [
+        "763 年",
+        "梓州闻捷",
+        "唐军收复失地，杜甫在梓州听到消息，立刻想到一家人还乡的路。[victory]",
+        "wenguanjun"
+      ]
+    ]
+  },
+  "su": {
+    "name": "苏轼",
+    "courtesy": "字子瞻，号东坡居士",
+    "dynasty": "北宋",
+    "years": "1037—1101",
+    "roles": "词人、书画家、知州",
+    "line": "一段沙湖路，十余日庐山",
+    "aliases": [
+      "东坡居士",
+      "苏东坡",
+      "苏子瞻"
+    ],
+    "ref": "suLife",
+    "overview": "眉山人，与父亲苏洵、弟弟苏辙合称“三苏”。曾在密州、徐州、湖州等地为官，诗文书画皆有成就。[suLife]",
+    "thread": "家中读史，后来读庄",
+    "origins": "苏轼小的时候，母亲程氏教他读史。后来读到《庄子》，据《宋史》记载，他感叹自己从前想过却说不出来的话，竟在这本书里找到了。年轻的苏轼又因一篇讨论刑赏的文章，得到欧阳修的赏识。[suRead][suMem]",
+    "events": [
+      [
+        "1057 年",
+        "科场知遇",
+        "欧阳修主持礼部考试，赏识苏轼的文章。这一年，苏轼进士及第。[suMem][suLife]"
+      ],
+      [
+        "黄州时期",
+        "从官署到田间",
+        "乌台诗案后被贬为黄州团练副使，与当地农人往来，在东坡筑室，自号东坡居士。[suMem][ding]"
+      ],
+      [
+        "1082 年",
+        "沙湖遇雨",
+        "三月七日，和朋友往沙湖，途中遇雨，后来天晴。经过写在词前的小序里。[ding]",
+        "dingfengbo"
+      ],
+      [
+        "1084 年",
+        "题诗西林",
+        "离开黄州，赴汝州途中游庐山。最后与友人同游西林，在寺壁题诗。[lu][suYou]",
+        "xilin"
+      ]
+    ]
+  },
+  "xin": {
+    "name": "辛弃疾",
+    "courtesy": "字幼安，号稼轩",
+    "dynasty": "南宋",
+    "years": "1140—1207",
+    "roles": "词人、将领、地方官",
+    "line": "军营的号角与带湖的秋天",
+    "aliases": [
+      "辛稼轩",
+      "辛幼安",
+      "稼轩居士"
+    ],
+    "ref": "xinLife",
+    "overview": "历城人。青年时参加抗金义军，南归后任地方官，曾在湖南创置飞虎军。退居江西期间，仍与陈亮等人来往唱和。[xinHist][xinLife]",
+    "thread": "一位将领怎样谈恢复",
+    "origins": "辛弃疾在金人占领的北方长大，少年时受祖父影响，立下恢复中原的志向。归宋以后，他曾写《美芹十论》《九议》等，谈南北局势与用兵之策。《破阵子》中写到的“天下事”，由此可以读出实指。[xinLife][xinHist][xinPoem]",
+    "events": [
+      [
+        "青年时",
+        "加入义军",
+        "参加耿京率领的抗金义军，任掌书记。[xinHist]"
+      ],
+      [
+        "1162 年",
+        "奉表南归",
+        "奉命联络宋廷。得知耿京遇害后，与同伴入金营擒张安国。[xinHist]"
+      ],
+      [
+        "1180 年",
+        "湖南练兵",
+        "在湖南创置飞虎军。[xinLife]"
+      ],
+      [
+        "1181 年以后",
+        "退居江西",
+        "罢职后退居上饶带湖，往来博山。与陈亮也有交游唱和。以下两首词按题材并列。[xinLife][autumn][dream]",
+        "chounuer",
+        "pozhenzi"
+      ]
+    ]
+  },
+  "yuefu": {
+    "name": "汉乐府",
+    "courtesy": "古辞，作者多佚名",
+    "dynasty": "汉",
+    "years": "乐府古辞",
+    "roles": "歌辞与民歌",
+    "line": "从歌唱的场合读古辞",
+    "aliases": [
+      "古辞",
+      "佚名",
+      "乐府诗集",
+      "乐府民歌"
+    ],
+    "ref": "home",
+    "overview": "“乐府”原是掌管音乐的官署名，后来也用来称呼入乐的歌辞。许多作品没有留下作者姓名，歌唱的场合、传抄的题名，便成了重要线索。[home][lotus]",
+    "thread": "歌辞怎样传下来",
+    "origins": "宋人郭茂倩编《乐府诗集》，依照乐曲类别收录历代歌辞。《江南》和《十五从军征》虽然常被一起称作汉乐府，在这部总集里却分属两卷，题名的来历也不同。[y25][y26][home]",
+    "events": [
+      [
+        "卷二十五",
+        "横吹曲辞",
+        "《紫骝马歌辞》里保留了一位老人回乡的故事。《古今乐录》把“十五从军征”以下标作古诗。[y25]",
+        "congjun"
+      ],
+      [
+        "卷二十六",
+        "相和歌辞",
+        "从“江南可采莲”开始的这支歌，以相同的节拍反复唱到四个方位。[y26][lotus]",
+        "jiangnan"
+      ]
+    ]
+  }
+};
+
+// 专题提供阅读顺序和导读问题，结论与出处随所链接的原作显示。
+const TOPICS = [
+  {
+    "id": "away",
+    "title": "贬谪路上的山水",
+    "intro": "一封奏疏，一叶孤舟，一阵过路雨。境遇相近，诗里的人如何行动？",
+    "ids": [
+      "languan",
+      "jiangxue",
+      "dingfengbo"
+    ],
+    "lead": [
+      "从“朝奏”到“夕贬”，看一位官员怎样走到蓝关。",
+      "千山万径之间，目光最后停在独自垂钓的人身上。",
+      "沿着黄州沙湖的路，看“徐行”怎样写到“平生”。"
+    ]
+  },
+  {
+    "id": "home",
+    "title": "战乱中的家书与归路",
+    "intro": "有人等信，有人急着回乡，有人回到了家，却找不到一起吃饭的人。",
+    "ids": [
+      "chunwang",
+      "wenguanjun",
+      "congjun"
+    ],
+    "lead": [
+      "在被围困的都城，一封信有多重？",
+      "还没离开梓州，诗里已经走完了几千里的归途。",
+      "从“家中有阿谁”读到“不知饴阿谁”。"
+    ]
+  },
+  {
+    "id": "eyes",
+    "title": "远看与近看",
+    "intro": "换一步，草色、山形和渔舟会怎样变化？",
+    "ids": [
+      "zaochun",
+      "xilin",
+      "yuweng"
+    ],
+    "lead": [
+      "草色的有无，和脚下的距离有关。",
+      "站在山中，有多少种看山的位置？",
+      "烟雾散去，人却消失在一声“欸乃”里。"
+    ]
+  },
+  {
+    "id": "sound",
+    "title": "听见诗里的声音",
+    "intro": "从采莲歌的应和到欲言又止的秋词，听一听重唱、转折与停顿。",
+    "ids": [
+      "jiangnan",
+      "pozhenzi",
+      "chounuer"
+    ],
+    "lead": [
+      "只换最后一个字，唱四次有什么不同？",
+      "听遍军号、乐声、弓弦，最后五个字怎样落下？",
+      "一声“欲说还休”之后，为什么还要再停一次？"
+    ]
+  },
+  {
+    "id": "classics",
+    "title": "古人也在读古人",
+    "intro": "翻看柳宗元和韩愈的书信、奏表与文章，找出诗里留着的前人印迹。",
+    "ids": [
+      "liuzhou",
+      "languan",
+      "xilin"
+    ],
+    "lead": [
+      "从《离骚》的芳草读到柳州城下的风雨。",
+      "《原道》里的儒学传承，怎样与一封奏疏相遇？",
+      "对读苏轼的游记，看看一首题壁诗的另一种写法。"
+    ]
+  }
+];
+
+(() => {
+'use strict';
+
+const $ = (q, root = document) => root.querySelector(q);
+const $$ = (q, root = document) => [...root.querySelectorAll(q)];
+const main = $('#main'), dialog = $('#overlay');
+const texts = Object.fromEntries(POEMS.map(p => [p.id, p]));
+const authorEntries = Object.entries(AUTHORS);
+const featured = POEMS.filter(p => p.feature).sort((a, b) => a.feature - b.feature);
+const topics = Object.fromEntries(TOPICS.map(t => [t.id,t]));
+const categories = ['全部','唐诗','宋词','宋诗','汉乐府'];
+const suggested = ['chunwang','dingfengbo','congjun','languan','jiangnan','pozhenzi','yuweng','xilin','chounuer','liuzhou','zaochun','wenguanjun','jiangxue'];
+const index = [...suggested.map(id=>texts[id]).filter(Boolean), ...POEMS.filter(p=>!suggested.includes(p.id))];
+const art = id => (window.LOCAL_ART || {})[id] || `assets/art/${id}.webp`;
+const seal = () => window.LOCAL_SEAL || 'assets/seal.svg';
+const pad = n => String(n).padStart(2, '0');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+const noRef = s => s.replace(/\[(\w+)\]/g, '');
+const bookTitle = p => p.title + (p.subtitle ? (p.form==='词'?'·':'') + p.subtitle : '');
+const byline = p => p.author === 'yuefu' ? '汉乐府 · 佚名' : `${AUTHORS[p.author].dynasty} · ${AUTHORS[p.author].name}`;
+const idLink = (id, context = '') => `#/poem/${id}${context ? '/' + context : ''}`;
+const routes = [['home','首页'],['library','诗词库'],['poets','诗人志'],['topics','专题']];
+const pict = {
+  search:'<circle cx="10.7" cy="10.7" r="7.3"/><path d="m16.1 16.1 5.1 5.1"/>',
+  mark:'<path d="M6 3.2h12q1 0 1 1v17.1L12 17l-7 4.3V4.2q0-1 1-1Z"/>',
+  book:'<path d="M2 4.3c3.2-1.4 6.8-.8 10 1.2 3.2-2 6.8-2.6 10-1.2v15.1c-3.1-1.3-6.6-.8-10 1.1-3.4-1.9-6.9-2.4-10-1.1Z"/><path d="M12 5.5v15"/>',
+  arrow:'<path d="M3 12h17m-6.6-6.5L20 12l-6.6 6.5"/>',
+  back:'<path d="M21 12H4m6.6-6.5L4 12l6.6 6.5"/>',
+  prev:'<path d="m14.5 5-7 7 7 7"/>', next:'<path d="m9.5 5 7 7-7 7"/>',
+  down:'<path d="m5.5 9 6.5 6.5L18.5 9"/>', up:'<path d="M12 20V4m-7 7 7-7 7 7"/>',
+  go:'<path d="M5.5 18.5 18 6M6.5 6H18v11.5"/>', close:'<path d="M5 5l14 14M19 5 5 19"/>',
+  cross:'<path d="m7 7 10 10M17 7 7 17"/>',
+  tick:'<path d="m4 12 5 5L20 6"/>', minus:'<path d="M5 12h14"/>', plus:'<path d="M5 12h14M12 5v14"/>',
+  menu:'<path d="M3 5h18M3 12h18M3 19h18"/>',
+  swap:'<path d="M20.5 11a8.7 8.7 0 0 0-15-5l-2 2.1m0-5v5h5M3.5 13a8.7 8.7 0 0 0 15 5l2-2.1m0 5v-5h-5"/>',
+  note:'<path d="M5.5 2.6h10l4 4v14.8h-14Z"/><path d="M15 3v4h4M9 11h7M9 15h5"/>',
+  pin:'<path d="M19 10c0 5.4-7 11.5-7 11.5S5 15.4 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>',
+  fold:'<path d="M5 20V3h14v17h-9q-3 0-3-2t3-2h9M9 3v13m3-9h4m-4 3h3"/>',
+  stroke:'<path d="M3.5 17.5C7 14 15.5 4 20.7 3.3c-.7 5.2-9.4 12.5-13 15.1"/><path d="M9.7 16.3c-1.2 4.3-4 5-7.6 4.7 1.4-1.1 1.2-2.4 1.7-3.8.6-2 2.2-2.8 4.1-2.5"/>',
+  list:'<path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/>',
+  all:'<rect x="3.5" y="3.5" width="6.5" height="6.5" rx=".8"/><rect x="14" y="3.5" width="6.5" height="6.5" rx=".8"/><rect x="3.5" y="14" width="6.5" height="6.5" rx=".8"/><rect x="14" y="14" width="6.5" height="6.5" rx=".8"/>',
+  return:'<path d="M20 5v9H4m5-5-5 5 5 5"/>'
+};
+function icon(id, sz=20, extra='') {
+  return `<svg class="icon ${extra}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${pict[id]}</svg>`;
+}
+function flower() {
+  return `<svg width="23" height="23" viewBox="0 0 32 32" aria-hidden="true" class="flower">
+    <g fill="currentColor">${[0,72,144,216,288].map(a=>`<path transform="rotate(${a} 16 16)" d="M16 13.8c-4.9-3.7-6.4-7.3-4.6-9.9C12.5 2.1 14.8 2 16 3.6c1.4-1.6 3.5-1.4 4.5.3 1.9 2.7.4 6.3-4.5 9.9Z"/>`).join('')}<circle cx="16" cy="16" r="1.5"/></g></svg>`;
+}
+function sectionTitle(s, level='h2') {
+  return `<${level} class="section-title">${flower()}${s}</${level}>`;
+}
+function logo() {
+  return `<a class="brand" href="#/home" aria-label="诗外，回到首页"><img width="38" height="38" src="${seal()}" alt=""><span>诗外</span></a>`;
+}
+function readStorage(key, fallback) {
+  try { return JSON.parse(localStorage.getItem('shiwai.v1.' + key) || 'null') ?? fallback; } catch { return fallback; }
+}
+function writeStorage(key, val) {
+  try { localStorage.setItem('shiwai.v1.' + key,JSON.stringify(val)); return true; } catch { return false; }
+}
+const storedMarks = readStorage('marks', []);
+const saved = new Set((Array.isArray(storedMarks) ? storedMarks : []).filter(id=>texts[id]));
+let textSize = Number(readStorage('scale',1));
+if (![0,1,2,3].includes(textSize)) textSize = 1;
+let page, heroPos=0, homeCategory='全部', libraryCategory='全部', libraryLayout='all';
+let notifyTimeout, triggerEl, touchStart;
+const scrollPlaces = new Map();
+const savedView = new Map();
+// A long poem needs to scroll with the page. A shorter one can stay next to the essay.
+let stickyWatch;
+function observeOriginal() {
+  stickyWatch?.disconnect();
+  const target=$('.reading-layout > :first-child');
+  if(!target) return;
+  const fit=()=>target.classList.toggle('pin-eligible',target.offsetHeight < innerHeight - 48);
+  fit();
+  if('ResizeObserver' in window) {
+    stickyWatch=new ResizeObserver(fit);
+    stickyWatch.observe(target);
+    stickyWatch.observe(document.documentElement);
+  }
+}
+function rememberView() {
+  if (!page) return;
+  scrollPlaces.set(page.key, window.scrollY);
+  savedView.set(page.key, {
+    line:$('.couplet [aria-expanded=true]')?.dataset.line,
+    alt:$('.variants [aria-pressed=true]')?.dataset.value==='1',
+    details:$$('main details').map(d=>d.open), libraryCategory,libraryLayout,homeCategory,heroPos
+  });
+}
+function recoverView(state) {
+  if (!state) return;
+  if (page.view==='poem') {
+    const p=texts[page.id];
+    if(state.alt) $('#poem-text').innerHTML=poemText(p,refList(p),true);
+    if(state.line!==undefined) {
+      const row=$(`[data-line="${state.line}"]`);
+      if(row){ row.setAttribute('aria-expanded','true');row.nextElementSibling.hidden=false; }
+    }
+  }
+  $$('main details').forEach((d,i)=>d.open=!!state.details[i]);
+}
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+function notify(text) {
+  const bar=$('#message');
+  bar.textContent=text;
+  bar.classList.add('visible');
+  clearTimeout(notifyTimeout);
+  notifyTimeout=setTimeout(()=>bar.classList.remove('visible'),2050);
+}
+function toggleMark(id) {
+  if (!texts[id]) return;
+  if (saved.has(id)) saved.delete(id); else saved.add(id);
+  const ok=writeStorage('marks',[...saved]);
+  notify((saved.has(id) ? '已收藏' : '已取消收藏') + `《${texts[id].title}》` + (ok?'':'（仅本次打开有效）'));
+  for(const item of $$(`[data-save="${id}"]`)) {
+    item.setAttribute('aria-pressed',String(saved.has(id)));
+    item.setAttribute('aria-label',saveLabel(id));
+    item.title=saveLabel(id);
+    if ($('span',item)) $('span',item).textContent=saved.has(id)?'已收藏':'收藏';
+  }
+  if (page.view==='saved') { main.innerHTML=renderSaved(); if(!saved.size) scrollTo(0,0); }
+}
+function saveLabel(id) {return `${saved.has(id)?'取消收藏':'收藏'}《${bookTitle(texts[id])}》`;}
+function mark(id, showText=false, big=false) {
+  return `<button class="mark-btn${showText?' has-label':''}${big?' big':''}" data-save="${id}" aria-pressed="${saved.has(id)}" title="${saveLabel(id)}" aria-label="${saveLabel(id)}">${icon('mark',big?22:20)}${showText?`<span>${saved.has(id)?'已收藏':'收藏'}</span>`:''}</button>`;
+}
+function route() {
+  const [v, id, context] = location.hash.replace(/^#\/?/,'').split('/');
+  const ok = (v==='poem' && Object.hasOwn(texts,id)) || (v==='poet' && Object.hasOwn(AUTHORS,id)) || (v==='topic' && Object.hasOwn(topics,id)) || ['home','library','poets','topics','saved'].includes(v);
+  return {view:ok?v:'home',id:ok?id:undefined,context:Object.hasOwn(topics,context)?context:'',key:location.hash||'#/home'};
+}
+function renderChrome() {
+  const active = ({poem:'library',poet:'poets',topic:'topics'})[page.view] || page.view;
+  $('#header').innerHTML=`<div class="wrap topbar">${logo()}
+    <nav class="navigation" aria-label="主导航">${routes.map(([key,label])=>`<a href="#/${key}"${active===key?' aria-current="page"':''}>${label}</a>`).join('')}</nav>
+    <div class="tools"><button class="find-box" data-action="search" aria-label="搜索诗词、诗人、名句" aria-keyshortcuts="/">
+      ${icon('search',19)}<span>搜索诗词、诗人、名句</span><kbd>/</kbd>
+    </button><span class="divider"></span><a href="#/saved" class="saved-nav" aria-label="我的收藏"${page.view==='saved'?' aria-current="page"':''}>${icon('mark',21)}<span>我的收藏</span></a></div></div>`;
+  $('#footer').innerHTML=`<div class="wrap foot">${logo()}<span>在诗句之外，读懂诗中人。</span><button class="text-link" data-action="about">选编说明与出处 ${icon('go',16)}</button><button class="round to-top" data-action="top" title="回到顶部" aria-label="回到顶部">${icon('up',17)}</button></div>`;
+}
+function tabs(names,current,act) {
+  return `<div class="tabs">${names.map(name=>`<button data-action="${act}" data-value="${name}" aria-pressed="${name===current}">${name}</button>`).join('')}</div>`;
+}
+function further(label,path) {
+  return `<a class="more" href="#/${path}">${label}${icon('arrow',18)}</a>`;
+}
+function figure(p, larger=false) {
+  return `<div class="landscape${p.feature?' wide-art':''} painting-${p.id}"><img src="${art(p.id)}" loading="${larger?'eager':'lazy'}" alt="" decoding="async"></div>`;
+}
+function card(p, context='') {
+  return `<article class="poem-card">
+    <a class="card-target" href="${idLink(p.id,context)}" aria-label="赏析《${bookTitle(p)}》">
+      ${figure(p)}<span class="card-type">${p.type}</span>
+      <div class="card-copy"><div class="card-name"><h3>${p.title}</h3><span>${byline(p)}</span></div><p>${p.question}</p></div>
+    </a>${mark(p.id)}
+  </article>`;
+}
+function poemRow(p,context='') {
+  return `<div class="poem-row"><a class="row-link" href="${idLink(p.id,context)}">${figure(p)}
+   <div class="row-title"><h3>${bookTitle(p)}</h3><div>${byline(p)}<i></i>${p.form}</div></div>
+   <div class="row-excerpt">${p.quote}</div>${icon('next',17)}</a>${mark(p.id)}</div>`;
+}
+function heroInner() {
+  const p=featured[heroPos], a=AUTHORS[p.author];
+  const captions = p.id==='dingfengbo' ? p.lines.slice(1,3)
+    : p.id==='pozhenzi' ? p.lines[0].split(/(?<=，)/) : p.lines.slice(0,2);
+  // CSS custom properties resolve relative URLs against the external stylesheet.
+  const painting = new URL(art(p.id),document.baseURI).href.replaceAll("'",'%27');
+  return `<div class="hero-paint art-${p.id}" style="--painting:url('${painting}')"><img alt="" decoding="sync" fetchpriority="high" src="${art(p.id)}"></div>
+    <div class="wrap hero-frame">
+     <div class="hero-type">
+       <div class="eyeline"><span class="hair"></span>卷首精读</div>
+       <div class="display-row"><h1><a href="${idLink(p.id)}">${p.title}</a></h1>
+        <span class="genre-seal">${p.type}</span>
+       </div>
+       <div class="hero-byline">${a.dynasty}<b>·</b><a href="#/poet/${p.author}">${a.name}</a><i></i>${p.form==='词'?p.subtitle:p.form}</div>
+       <a href="${idLink(p.id)}" class="hero-verse">${captions.map(l=>`<span>${l}</span>`).join('')}</a>
+       <div class="hero-commands"><a class="primary" href="${idLink(p.id)}">阅读赏析 ${icon('arrow',20)}</a>${mark(p.id,false,true)}</div>
+     </div>
+     <div class="slider" role="group" aria-label="切换精读篇目">
+       <button class="round" data-action="prev" aria-label="上一篇">${icon('prev',18)}</button>
+       <span class="counter" aria-live="polite"><span class="sr">${p.title}，第</span><strong>${pad(heroPos+1)}</strong><span class="sr">篇，共</span><span class="slider-track"><i style="width:${(heroPos+1)/featured.length*100}%"></i></span>${pad(featured.length)}</span>
+       <button class="round" data-action="next" aria-label="下一篇">${icon('next',18)}</button>
+     </div>
+    </div>`;
+}
+function homeCards() {
+  let subset=index.filter(p=>homeCategory==='全部'||p.type===homeCategory);
+  if(homeCategory==='全部')subset = subset.filter(p=>p.feature!==heroPos+1);
+  const list = subset.slice(0,3);
+  return list.map(p=>card(p)).join('');
+}
+function homeBlock() {
+  return `<div class="section-head">${sectionTitle('精选赏析')}${tabs(categories,homeCategory,'home-filter')}
+    <div class="section-actions">${further(homeCategory==='全部'?'全部诗词':'全部'+homeCategory,'library')}</div></div>
+    <div class="card-grid home-cards" id="home-cards">${homeCards()}</div>`;
+}
+function homeAuthors() {
+  return `<section class="wrap home-authors"><div class="section-head">${sectionTitle('遇见诗人')}<div class="section-actions">${further('全部诗人','poets')}</div></div>
+     <div class="portraits">${authorEntries.filter(([key])=>key!=='yuefu').map(([key,a])=>`<a class="portrait" href="#/poet/${key}"><img src="${art(key)}" loading="lazy" alt=""><div><h3>${a.name}</h3><p>${a.dynasty} · ${a.years}</p></div></a>`).join('')}</div></section>`;
+}
+function renderHome() {
+  return `<section class="hero" id="hero" aria-label="卷首精读" aria-roledescription="轮播" tabindex="0">${heroInner()}</section>
+   <section class="wrap selection" id="selection" aria-label="精选赏析">${homeBlock()}</section>
+   ${homeAuthors()}<section class="wrap home-themes"><div class="section-head">${sectionTitle('专题共读')}<div class="section-actions">${further('全部专题','topics')}</div></div>
+     <div class="topic-grid">${[TOPICS[0],TOPICS[4]].map(topicCard).join('')}</div></section>`;
+}
+function switchHero(delta,restore) {
+  const hero=$('#hero');
+  if (!hero) return;
+  heroPos=(heroPos+delta+featured.length)%featured.length;
+  hero.innerHTML=heroInner();
+  if(homeCategory==='全部') $('#home-cards').innerHTML=homeCards();
+  if (restore) $(`[data-action="${restore}"]`,hero)?.focus({preventScroll:true});
+}
+
+/* Each footnote belongs to the current essay. Its number is set once, independent of opened annotations. */
+function refList(item) {
+  const strings = item.lines ? [...item.reading,...item.focus] :
+    [item.overview,item.origins,...item.events.map(e=>e[2]), item.peer?.[1]||''];
+  const used=[item.src||item.ref,...strings.flatMap(s=>[...s.matchAll(/\[(\w+)\]/g)].map(m=>m[1]))];
+  if (item.anthology) used.push('tang');
+  return [...new Set(used)];
+}
+function footnote(key, refs) {
+  const s=SOURCES[key];
+  return `<sup><button data-source="${key}" title="${esc(s.title)}" aria-label="出处 ${refs.indexOf(key)+1}，${esc(s.title)}">${refs.indexOf(key)+1}</button></sup>`;
+}
+function rich(s, refs) {
+  // Keep the last two characters and their reference marks on the same line.
+  return esc(s).replace(/([^\s[\]]{1,2})((?:\[\w+\])+)/gu,(_,end,marks)=>
+    `<span class="bound-ref">${end}${marks.replace(/\[(\w+)\]/g,(_m,key)=>footnote(key,refs))}</span>`);
+}
+function sourceRow(k,n) {
+  const r=SOURCES[k];
+  return `<li><span class="ref-no">${pad(n)}</span><div><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)} ${icon('go',16)}</a><p>${r.origin}</p><p>${r.where}</p></div></li>`;
+}
+function bibliography(refs) {
+  return `<details class="refs"><summary>${icon('note',18)}资料与出处 <span>${refs.length}</span>${icon('down',17)}</summary>
+   <ol>${refs.map((k,i)=>sourceRow(k,i+1)).join('')}</ol></details>`;
+}
+function toolbar(backText,where,custom='') {
+  return `<div class="subnav"><a href="${where}" class="text-link" data-back>${icon('back',18)}${knownStack.length && knownStack.at(-1)!==where?'返回':backText}</a>${custom}</div>`;
+}
+function overline(label) {
+  return `<div class="eyeline"><span class="hair"></span>${label}</div>`;
+}
+function scaleControls() {
+  return `<div class="type-controls" role="group" aria-label="赏析字号">
+  <button data-action="smaller" aria-label="减小字号" ${textSize===0?'disabled':''}>${icon('minus',15)}</button>
+  <span aria-live="polite" aria-label="字号">字<span class="sr">${['小','标准','大','特大'][textSize]}</span></span>
+  <button data-action="larger" aria-label="增大字号" ${textSize===3?'disabled':''}>${icon('plus',15)}</button></div>`;
+}
+function poemText(p,refs,alt=false) {
+  const cut=p.variant==='stop'&&alt;
+  const longest=Math.max(...p.lines.map(line=>line.length));
+  const measure=longest>14?'long-lines':longest<=12?'short-lines':'';
+  const lines=cut?p.lines.slice(0,2):p.lines.slice();
+  if(p.variant==='edition' && alt) lines[0]='横看成岭侧成峰，到处看山了不同。';
+  return `<div class="poem-heading">
+    <h1 class="${p.title.length>=8?'long-title':''}">${p.title}</h1>
+    ${p.subtitle?`<div class="poem-sub">${p.subtitle}</div>`:''}
+    <a href="#/poet/${p.author}" class="poem-author">${byline(p)} ${icon('next',14)}</a>
+   </div>
+   ${p.preface?`<details class="preface"><summary>词前小序 ${icon('down',15)}</summary><p>${p.preface}</p></details>`:''}
+   <div class="stanzas ${measure} ${p.lines.length>4?'dense':''}">${lines.map((l,i)=>`<div class="couplet${i===p.breakAt?' new-stanza':''}">
+    <button data-line="${i}" title="查看句读" aria-expanded="false" aria-controls="gloss-${i}">${l}</button>
+    <div class="gloss" id="gloss-${i}" hidden>${rich(p.variant==='edition'&&alt&&i===0?'游记所引第二句为“到处看山了不同”。这里保留字句差异，标点、繁简从通行习惯。[suYou][west]':p.focus[i],refs)}</div></div>`).join('')}</div>
+    <p class="hint">${icon('stroke',15)}点诗句看注释</p>
+    ${p.variant?`<div class="variants"><span>${p.variant==='stop'?'结尾试读':'版本对读'}</span>
+      <div>${[p.variant==='stop'?'六句原诗':'通行本',p.variant==='stop'?'只读四句':'游记所引'].map((s,i)=>`<button data-action="variant" data-value="${i}" aria-pressed="${alt===!!i}">${s}</button>`).join('')}</div></div>
+      ${alt?`<p class="variant-tip">${rich(p.variant==='stop'?'此处依苏轼题跋试读，原诗仍为六句。[mo]':'第二句据苏轼游记所引，末句“只缘”沿用通行写法。[suYou][west]',refs)}</p>`:''}`:''}
+    <div class="base-source">原文出处${footnote(alt&&p.variant==='edition'?'suYou':p.src,refs)}${p.anthology?'　《唐诗三百首》'+footnote('tang',refs):''}</div>`;
+}
+function readingItem(p,hint='',context='') {
+  return `<a href="${idLink(p.id,context)}" class="reading-link">${figure(p)}<span><strong>${bookTitle(p)}</strong>
+    <small>${hint||byline(p)}</small></span>${icon('next',16)}</a>`;
+}
+function readAfter(p) {
+  const t=topics[page.context];
+  if(t?.ids.includes(p.id)) {
+    const n=t.ids.indexOf(p.id), next=t.ids[n+1];
+    return `<div class="continue">
+     <div class="mini-heading">专题 · ${t.title}<span>${n+1} / ${t.ids.length}</span></div>
+     ${next?readingItem(texts[next],t.lead[n+1],t.id):`<a class="return-link" href="#/topic/${t.id}">${icon('back',16)} 回看本专题的 ${t.ids.length} 首作品</a>`}</div>`;
+  }
+  return `<div class="continue"><div class="mini-heading">接着读</div><div class="related">${p.related.map(id=>readingItem(texts[id])).join('')}</div></div>`;
+}
+function renderPoem(p) {
+  const a=AUTHORS[p.author],refs=refList(p);
+  return `<div class="wrap reading-wrap">
+   ${toolbar(page.context?'返回专题':'返回',page.context?'#/topic/'+page.context:'#/library',`<div class="reader-tools">${scaleControls()}<i></i>${mark(p.id,true)}</div>`)}
+   <div class="reading-layout">
+    <section class="original" aria-label="原诗与句读">
+     <div id="poem-text">${poemText(p,refs)}</div>
+     ${figure(p,true)}
+    </section>
+    <article class="essay">
+     <div class="essay-head">${overline('诗词赏析')}
+       <h2>${p.question.split(/(?<=，)/).map(s=>`<span>${esc(s)}</span>`).join('')}</h2>
+       <div class="meta">${p.when}${p.author==='yuefu'||p.when.includes(p.place)?'':'<i></i>'+p.place}<i></i><button data-action="refs">查阅出处（${refs.length}） ${icon('down',13)}</button></div>
+     </div>
+     <div class="prose">${p.reading.map(s=>`<p>${rich(s,refs)}</p>`).join('')}</div>
+     <a href="#/poet/${p.author}" class="meet">${portraitImg(p.author)}
+       <span><small>${p.author==='yuefu'?'歌辞源流':'走近'+a.name}</small><strong>${a.line}</strong></span>${icon('arrow',21)}</a>
+     ${bibliography(refs)}
+     ${readAfter(p)}
+    </article>
+   </div>
+  </div>`;
+}
+function pageHeading(title,lead,tag='') {
+  return `<div class="page-heading">${tag?overline(tag):''}<h1>${title}</h1><p>${lead}</p></div>`;
+}
+function libraryItems() {
+  if (libraryCategory==='唐诗三百首') return POEMS.filter(p=>p.anthology).sort((a,b)=>a.anthology-b.anthology);
+  return index.filter(p=>libraryCategory==='全部'||p.type===libraryCategory);
+}
+function libraryBlock() {
+  const list=libraryItems();
+  return `<div class="filterbar">${tabs([...categories,'唐诗三百首'],libraryCategory,'library-filter')}
+    <div class="layout-buttons" role="group" aria-label="显示方式">${['all','list'].map((v,i)=>`<button aria-pressed="${libraryLayout===v}" aria-label="${i?'列表':'图文'}模式" data-action="layout" data-value="${v}">${icon(v,18)}</button>`).join('')}</div></div>
+    ${libraryCategory==='唐诗三百首'?`<div class="collection-note">依蘅塘退士本目录，选读 ${list.length} 首。<button data-source="tang">查看选本 ${icon('go',14)}</button></div>`:''}
+    ${shelf(list)}`;
+}
+function shelf(list) {
+  return libraryLayout==='all'?`<div class="card-grid">${list.map(p=>card(p)).join('')}</div>`:`<div class="row-list">${list.map(p=>poemRow(p)).join('')}</div>`;
+}
+function renderLibrary() {
+  return `<div class="wrap page">${pageHeading('诗词库',`共 ${POEMS.length} 篇作品，按体裁浏览，也可沿《唐诗三百首》的篇目次序选读。`)}
+   <div id="library-filter">${libraryBlock()}</div></div>`;
+}
+function renderSaved() {
+  return `<div class="wrap page">${pageHeading('我的收藏',`已收藏 ${saved.size} 篇作品，保存在当前浏览器中。`)}
+   ${saved.size?`<div class="card-grid">${[...saved].reverse().map(id=>card(texts[id])).join('')}</div>`:
+   `<div class="empty"><div class="empty-icon">${icon('mark',34)}</div><h2>还没有收藏的作品</h2>
+   <p>读到想重温的诗词时，点一下书签就能留在这里。</p>
+   <a class="primary" href="#/library">去诗词库 ${icon('arrow',18)}</a></div>`}</div>`;
+}
+function portraitImg(key) {
+  return `<img class="portrait-img" src="${art(key)}" alt="" loading="lazy">`;
+}
+function renderAuthors() {
+  return `<div class="wrap page">${pageHeading('诗人志','从读过的书、做过的事，走进诗人笔下的世界。')}
+    <div class="author-grid">${authorEntries.map(([key,a])=>`<a class="author-card" href="#/poet/${key}">
+      ${portraitImg(key)}<div><div class="muted">${key==='yuefu'?'歌辞源流':a.dynasty+' · '+a.years}</div><h2>${a.name}</h2>
+       <p>${a.line}</p><span class="more">${POEMS.filter(p=>p.author===key).length} 篇选读 ${icon('arrow',17)}</span></div>
+      </a>`).join('')}</div></div>`;
+}
+function renderAuthor(k) {
+  const a=AUTHORS[k],refs=refList(a),anon=k==='yuefu';
+  return `<div class="wrap reading-wrap">${toolbar('诗人志','#/poets',scaleControls())}
+    <div class="reading-layout poet-layout">
+     <section class="bio-summary">
+       ${portraitImg(k)}
+       <div><h1>${a.name}</h1><span class="muted">${anon?a.courtesy:a.dynasty+' · '+a.years+'　'+a.courtesy}</span>
+        ${anon?'':`<div class="roles">${a.roles}</div>`}<p>${rich(a.overview,refs)}</p></div>
+     </section>
+     <article class="essay life">${overline(anon?'乐府源流':'诗人小传')}<h2>${a.thread}</h2>
+      <div class="prose"><p>${rich(a.origins,refs)}</p></div>
+      <h3>${anon?'按卷读歌辞':'生平与作品'}</h3>
+      <ol class="timeline">${a.events.map(([year,title,text,...ids])=>`<li>
+       <div class="moment"><time>${year}</time><h4>${title}</h4></div><div class="prose"><p>${rich(text,refs)}</p></div>
+       ${ids.map(id=>readingItem(texts[id],texts[id].quote)).join('')}</li>`).join('')}</ol>
+      ${a.peer?`<aside class="pairing"><a href="#/poet/${a.peer[0]}">同代人 · ${AUTHORS[a.peer[0]].name}${icon('arrow',17)}</a><p>${rich(a.peer[1],refs)}</p></aside>`:''}
+      ${bibliography(refs)}
+     </article></div></div>`;
+}
+function topicCard(t) {
+  const p=texts[t.ids[0]];
+  return `<a href="#/topic/${t.id}" class="topic-card">${figure(p)}
+   <div><span class="muted">专题 ${pad(TOPICS.indexOf(t)+1)}　·　${t.ids.length} 篇</span><h2>${t.title}</h2><p>${t.intro}</p>
+   <span class="more">开始共读 ${icon('arrow',17)}</span></div></a>`;
+}
+function renderTopics() {
+  return `<div class="wrap page">${pageHeading('专题共读','沿着同一个问题，把不同时代的诗词放在一起读。')}
+   <div class="topic-grid">${TOPICS.map(topicCard).join('')}</div></div>`;
+}
+function renderTopic(t) {
+  return `<div class="wrap reading-wrap slim">${toolbar('全部专题','#/topics')}
+   ${pageHeading(t.title,t.intro,`专题 ${pad(TOPICS.indexOf(t)+1)}`)}
+   <ol class="path-list">${t.ids.map((id,n)=>{const p=texts[id];return `<li><a href="${idLink(p.id,t.id)}">${figure(p)}
+    <div class="path-copy"><div class="muted">${pad(n+1)}　·　${byline(p)}</div><h2>${bookTitle(p)}</h2><p>${t.lead[n]}</p></div>
+    ${icon('arrow',23)}</a></li>`}).join('')}</ol></div>`;
+}
+
+function showDialog(content,cls='') {
+  if (!dialog.open) triggerEl=document.activeElement;
+  dialog.className=cls;
+  dialog.innerHTML=`<button aria-label="关闭" class="dialog-x" data-action="close">${icon('close',22)}</button>${content}`;
+  if(!dialog.open) dialog.showModal();
+  document.body.classList.add('locked');
+  dialog.scrollTop=0;
+}
+function hideDialog() {
+  if (!dialog.open) return;
+  dialog.close();
+  document.body.classList.remove('locked');
+}
+dialog.addEventListener('close',()=>{
+  if (!dialog.open) {
+    document.body.classList.remove('locked');
+    if(triggerEl?.isConnected) triggerEl.focus({preventScroll:true});
+    triggerEl=undefined;
+  }
+});
+dialog.addEventListener('click',ev=>{
+  if(ev.target!==dialog) return;
+  const r=dialog.getBoundingClientRect();
+  if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom) hideDialog();
+});
+function showSource(k,from) {
+  const r=SOURCES[k];
+  if(!r) return;
+  const group=from.closest('.bound-ref, .source-options');
+  const items=group ? $$('button[data-source]',group) : [];
+  const switching=from.closest('.source-options');
+  const options=items.length>1?`<div class="source-options" role="group" aria-label="本段出处">
+    <span>本段出处</span>${items.map(b=>{
+      const key=b.dataset.source;
+      const n=b.dataset.number||b.textContent;
+      const label=SOURCES[key].title;
+      return `<button data-source="${key}" data-number="${n}" aria-pressed="${key===k}" aria-label="出处 ${n}，${esc(label)}" title="${esc(label)}">${n} · ${SOURCES[key].type}</button>`;
+    }).join('')}</div>`:'';
+  showDialog(`<div class="source-card">${overline('资料出处 · '+r.type)}
+   <h2 id="dialog-title" aria-live="polite">${r.title}</h2><p class="origin">${r.origin}</p>
+   <p class="source-note">${r.where}</p>
+   ${r.excerpt?`<blockquote class="quotation">${esc(r.excerpt)}<cite>${r.speaker||'原典选句'}</cite></blockquote>`:''}
+   ${options}
+   <a class="primary" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">查看原文 ${icon('go',17)}</a></div>`,'reference-dialog');
+  if(switching) $('.source-options [aria-pressed=true]',dialog)?.focus({preventScroll:true});
+}
+function about() {
+  showDialog(`<div class="about"><h2 id="dialog-title">关于诗外</h2>
+    <p>诗词之外，还有写诗的人和他经历的时代。这里的每篇赏析都从一句诗出发，沿着诗人的自述、同时代的记载和已有的鉴赏文章，回到原作。</p>
+    <h3>选本与字句</h3><p>本辑选读《唐诗三百首》中的五篇，另选韩愈、苏轼、辛弃疾的作品及两篇乐府古辞。原文随所列底本，通用简体字，标点与分行依阅读需要调整。点诗句可看注释。</p>
+    <h3>如何查证</h3><p>赏析是依据所列材料串编的导读，篇中标出原文短引。段末小数字可查看相应书目、取材位置与原文链接。诗里的寄托属于有依据的读法，作品年代不明的仅记时期。</p>
+    <h3>图像与收藏</h3><p>山水与人物均为 AI 生成的示意插图。诗人画像不作考据。采用开源字体 Ma Shan Zheng、Zhi Mang Xing 和 Noto Serif SC。收藏及字号存在此浏览器，网站不要求登录。</p>
+    <details class="refs"><summary>全部参考资料 <span>${Object.keys(SOURCES).length}</span>${icon('down',16)}</summary>
+      <ol>${Object.keys(SOURCES).map((k,i)=>sourceRow(k,i+1)).join('')}</ol></details></div>`,'about-dialog');
+}
+const simplify = value => String(value).toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]/gu,'');
+const searchDB=POEMS.map(p=>{
+  const a=AUTHORS[p.author];
+  return {p,title:simplify([bookTitle(p),p.short,...(p.aliases||[])].join('')),
+    author:simplify([a.name,...a.aliases].join(' ')),
+    verse:simplify((p.preface||'')+p.lines.join('')),
+    all:simplify([bookTitle(p),p.short,...(p.aliases||[]),a.name,...a.aliases,p.type,p.form,p.when,p.place,
+      p.anthology?'唐诗三百首':'',a.dynasty,p.question, p.preface||'', ...p.lines,
+      ...p.reading.map(noRef),...p.focus.map(noRef),...refList(p).map(k=>SOURCES[k].title)].join(' '))};
+});
+function openSearch() {
+  showDialog(`<div class="search-panel">
+    <h2 class="sr" id="dialog-title">搜索诗词、诗人、名句</h2>
+    <form id="search-form"><label>${icon('search',22)}<input id="search-field" autocomplete="off" placeholder="搜索诗词、诗人、名句" aria-label="搜索诗词、诗人、名句" type="search" maxlength="100"></label></form>
+    <div id="results"></div></div>`,'search-dialog');
+  const field=$('#search-field');
+  field.focus();
+  field.addEventListener('input',()=>updateResults(field.value));
+  $('#search-form').addEventListener('submit',ev=>{
+    ev.preventDefault();
+    if(!field.value.trim())return;
+    const first=$('#results a');
+    if(first)first.click();
+  });
+  updateResults('');
+}
+function searchHint(p,pattern,parts) {
+  const line=p.lines.find(l=>simplify(l).includes(pattern));
+  let value=line||p.quote;
+  if(!line && pattern) {
+    const source=p.reading.map(noRef).find(s=>s.includes(pattern)) ||
+      p.focus.map(noRef).find(s=>s.includes(pattern)) ||
+      refList(p).map(k=>SOURCES[k].title).find(s=>s.includes(pattern));
+    if(source) {
+      const pos=source.indexOf(pattern);
+      const start=Math.max(0,pos-7), end=Math.min(source.length,pos+pattern.length+11);
+      value=(start?'…':'')+source.slice(start,end)+(end<source.length?'…':'');
+    }
+  }
+  const text=`${byline(p)}　${value}`;
+  if(!parts.length)return esc(text);
+  // simplify() retains only Unicode letters and numbers, including in multi-term queries.
+  const re=new RegExp(parts.join('|'),'giu');
+  return esc(text).replace(re,word=>`<mark>${word}</mark>`);
+}
+function updateResults(raw) {
+  const q=raw.trim(), pattern=simplify(q);
+  const parts=q.split(/\s+/).map(simplify).filter(Boolean);
+  const matched = pattern?searchDB.filter(i=>parts.every(n=>i.all.includes(n))):[];
+  const rank=i=>i.title===pattern?4:i.title.includes(pattern)?3:i.author.includes(pattern)?2:i.verse.includes(pattern)?1:0;
+  matched.sort((a,b)=>rank(b)-rank(a));
+  const people=pattern?authorEntries.filter(([,a])=>[a.name,...a.aliases].some(n=>simplify(n).includes(pattern))):[];
+  let html='';
+  if(!q) {
+    html=`<div class="search-caption">按诗人找</div>
+       <div class="quick-picks">${authorEntries.map(([key,a])=>`<a href="#/poet/${key}">${a.name}</a>`).join('')}</div>
+       <div class="search-caption">从名句读起</div>`+
+       ['jiangxue','languan','dingfengbo','congjun'].map(id=>readingItem(texts[id],texts[id].quote)).join('');
+  } else if (!matched.length&&!people.length) {
+    html=`<div class="no-match"><p>本辑未收录与“${esc(q)}”匹配的内容</p><p>试试诗名、诗人或一句诗中的几个字。</p><a class="text-link" href="#/library">浏览诗词库 ${icon('arrow',15)}</a></div>`;
+  } else {
+    html=`<div class="search-caption" role="status">${matched.length} 篇作品${people.length?'　·　相关条目 '+people.length:''}</div>`+
+     people.map(([key,a])=>`<a class="result-author" href="#/poet/${key}">${portraitImg(key)}<b>${a.name}</b><span>${a.line}</span>${icon('next',16)}</a>`).join('')+
+     matched.map(({p})=>readingItem(p,searchHint(p,pattern,parts))).join('');
+  }
+  $('#results').innerHTML=html;
+  $('#results').scrollTop=0;
+}
+function navigate() {
+  hideDialog();
+  const old=page;
+  rememberView();
+  page=route();
+  const {view:v,id}=page;
+  const restored=goingBack?savedView.get(page.key):null;
+  if(restored && v==='library'){libraryLayout=restored.libraryLayout;libraryCategory=restored.libraryCategory;}
+  if(restored && v==='home'){heroPos=restored.heroPos;homeCategory=restored.homeCategory;}
+  const renderers={
+    home:renderHome,library:renderLibrary,poets:renderAuthors,topics:renderTopics,saved:renderSaved,
+    poem:()=>renderPoem(texts[id]),poet:()=>renderAuthor(id),topic:()=>renderTopic(topics[id])
+  };
+  const title=({home:'',library:'诗词库',poets:'诗人志',topics:'专题共读',saved:'我的收藏',
+    poem:texts[id]&&bookTitle(texts[id]),poet:AUTHORS[id]?.name,topic:topics[id]?.title})[v];
+  document.title=title?`${title} · 诗外`:'诗外 · 古诗词赏析';
+  document.body.dataset.view=v;
+  document.body.dataset.size=textSize;
+  renderChrome();
+  main.innerHTML=renderers[v]();
+  recoverView(restored);
+  observeOriginal();
+  main.focus({preventScroll:true});
+  const dest=scrollPlaces.get(page.key);
+  const restore=!['poem','poet'].includes(v) && ['poem','poet','topic'].includes(old?.view) && !navigationFresh;
+  const y=(goingBack || restore) && dest ? dest : 0;
+  scrollTo(0,y);
+  goingBack=navigationFresh=false;
+}
+let goingBack=false,navigationFresh=false;
+let knownStack=[];
+function internalLink(ev,anchor) {
+  if (ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||ev.button!==0||anchor.target==='_blank') return;
+  const href=anchor.getAttribute('href');
+  if (href==='#main') {ev.preventDefault(); main.focus();return;}
+  if (!href?.startsWith('#/')) return;
+  ev.preventDefault();
+  hideDialog();
+  if(anchor.hasAttribute('data-back') && knownStack.length) {
+    goingBack=true;
+    history.back();
+    return;
+  }
+  if (href===page.key) { scrollTo(0,0);main.focus({preventScroll:true});return; }
+  if (href==='#/library' && !anchor.hasAttribute('data-back')) libraryCategory=anchor.closest('#selection') ? homeCategory : '全部';
+  navigationFresh=true;
+  location.hash=href;
+}
+function act(key,b) {
+  const v=b.dataset.value;
+  switch(key) {
+    case 'search': openSearch(); break;
+    case 'about': about(); break;
+    case 'close': hideDialog(); break;
+    case 'top': scrollTo(0,0); main.focus({preventScroll:true}); break;
+    case 'prev': case 'next':switchHero(key==='next'?1:-1,key);break;
+    case 'home-filter':
+      homeCategory=v;
+      $('#selection').innerHTML=homeBlock();
+      $('#selection [aria-pressed="true"][data-action="home-filter"]')?.focus({preventScroll:true});
+      break;
+    case 'library-filter': case 'layout':
+      if (key==='layout') libraryLayout=v;
+      else libraryCategory=v;
+      $('#library-filter').innerHTML=libraryBlock();
+      $(`#library-filter [data-action="${key}"][aria-pressed="true"]`)?.focus({preventScroll:true});
+      break;
+    case 'smaller': case 'larger': {
+      textSize=Math.max(0,Math.min(3,textSize+(key==='smaller'?-1:1)));
+      document.body.dataset.size=textSize;
+      writeStorage('scale',textSize);
+      $('.type-controls').outerHTML=scaleControls();
+      $(`.type-controls [data-action="${key}"]:not([disabled])`)?.focus({preventScroll:true});
+      break;
+    }
+    case 'refs': {
+      const refs=$('main .refs');
+      refs.open=true;
+      refs.scrollIntoView({block:'start'});
+      $('summary',refs).focus({preventScroll:true});
+      break;
+    }
+    case 'variant': {
+      const p=texts[page.id];
+      const wasTop=b.getBoundingClientRect().top;
+      $('#poem-text').innerHTML=poemText(p,refList(p),v==='1');
+      const current=$('#poem-text .variants button[aria-pressed="true"]');
+      current.focus({preventScroll:true});
+      if (matchMedia('(max-width: 850px)').matches && current.getBoundingClientRect().top>innerHeight-28) scrollBy(0,current.getBoundingClientRect().top-wasTop);
+      break;
+    }
+  }
+}
+function revealLine(el) {
+  const expanded=el.getAttribute('aria-expanded')==='true';
+  $$('.couplet button[data-line]').forEach(row=>{
+    const on=row===el && !expanded;
+    row.setAttribute('aria-expanded',String(on));
+    row.nextElementSibling.hidden=!on;
+  });
+  if (!expanded && el.nextElementSibling.getBoundingClientRect().bottom>innerHeight-16)
+    el.nextElementSibling.scrollIntoView({block:'nearest'});
+}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button, a');
+  if(!b) return;
+  if(b.tagName==='A') {internalLink(ev,b);return;}
+  if(b.dataset.save) toggleMark(b.dataset.save);
+  else if(b.dataset.source) showSource(b.dataset.source,b);
+  else if(b.dataset.line!==undefined) revealLine(b);
+  else if(b.dataset.action) act(b.dataset.action,b);
+});
+document.addEventListener('keydown',ev=>{
+  if(dialog.open || ev.metaKey || ev.ctrlKey || ev.altKey || ev.target.matches('input,textarea,select,[contenteditable]'))return;
+  if(ev.key==='/') {ev.preventDefault();openSearch();return;}
+  if(page.view==='home'&&ev.target.closest('#hero')&&['ArrowLeft','ArrowRight'].includes(ev.key)) {
+    ev.preventDefault();
+    const forward=ev.key==='ArrowRight';
+    switchHero(forward?1:-1,forward?'next':'prev');
+  }
+});
+document.addEventListener('touchstart',ev=>{
+  touchStart=ev.target.closest('#hero')&&ev.touches.length===1?ev.touches[0]:null;
+},{passive:true});
+document.addEventListener('touchend',ev=>{
+  if(!touchStart || !ev.changedTouches.length)return;
+  const t=ev.changedTouches[0],x=t.clientX-touchStart.clientX,y=t.clientY-touchStart.clientY;
+  if (Math.abs(x)>55&&Math.abs(x)>Math.abs(y)*1.8) switchHero(x<0?1:-1);
+  touchStart=null;
+},{passive:true});
+window.addEventListener('hashchange',()=>{
+  const hash=location.hash||'#/home';
+  if(knownStack.at(-1)===hash && !navigationFresh) {
+    knownStack.pop();
+    goingBack=true;
+  } else if(page?.key!==hash) {
+    knownStack.push(page.key);
+  }
+  navigate();
+});
+navigate();
+})();
+
+</script>
+</body>
+</html>
